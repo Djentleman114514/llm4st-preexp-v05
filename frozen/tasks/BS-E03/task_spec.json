@@ -1,0 +1,48 @@
+{
+  "task_id": "BS-E03",
+  "split": "eval",
+  "app": "bookstack",
+  "app_version": "WebTestPilot-BookStack",
+  "route": "/user/admin",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "e0_cross_entity_transfer",
+  "tags": [
+    "bookstack",
+    "count_consistency",
+    "cross_entity_transfer"
+  ],
+  "nl_requirement": "登录 BookStack 打开当前用户个人主页，记录「Created Content」中的 Pages 统计数字，并查询该用户实际创建的全部页面列表，验证实际页面条目总数与个人主页 Pages 统计数字严格相等。",
+  "start_url": "${BOOKSTACK_URL}",
+  "roles_and_sessions": [
+    "bookstack_admin"
+  ],
+  "seed_requirements": [
+    "WebTestPilot BookStack 默认初始数据库快照"
+  ],
+  "reset_cmd": "bash shared/bookstack_reset.sh",
+  "page_context_path": "frozen/tasks/BS-E03/page_context.md",
+  "reference_script_path": "frozen/tasks/BS-E03/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "登录 BookStack 打开当前用户个人页读取 Created Content 中的 Pages 统计值"
+    },
+    {
+      "id": "A2",
+      "description": "检索该用户实际创建的全部 Pages 列表并统计条目数"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "个人主页 Pages 统计数字有效可读"
+    },
+    {
+      "id": "R2",
+      "description": "用户实际创建页面条目数与个人主页 Pages 统计数字严格相等"
+    }
+  ],
+  "bookstack_upstream_name": "count_recently_created_pages"
+}

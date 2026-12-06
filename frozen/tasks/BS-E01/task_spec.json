@@ -1,0 +1,49 @@
+{
+  "task_id": "BS-E01",
+  "split": "eval",
+  "app": "bookstack",
+  "app_version": "WebTestPilot-BookStack",
+  "route": "/",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "bookstack",
+    "comment_tree",
+    "invariance",
+    "unseen_family"
+  ],
+  "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
+  "start_url": "${BOOKSTACK_URL}",
+  "roles_and_sessions": [
+    "bookstack_admin"
+  ],
+  "seed_requirements": [
+    "WebTestPilot BookStack 默认初始数据库快照（Page Template 含初始评论树）"
+  ],
+  "reset_cmd": "bash shared/bookstack_reset.sh",
+  "page_context_path": "frozen/tasks/BS-E01/page_context.md",
+  "reference_script_path": "frozen/tasks/BS-E01/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "打开 Page Template 读取初始评论树结构"
+    },
+    {
+      "id": "A2",
+      "description": "填写并提交一条新评论，刷新页面读取最新评论树"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "新发表评论出现在评论树中且内容准确一致"
+    },
+    {
+      "id": "R2",
+      "description": "除新增该 1 条目标评论外，原有评论节点与层级结构完整保留且无重复新增"
+    }
+  ],
+  "bookstack_upstream_name": "comment"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "AN-E14",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/announcement",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "announcement",
+    "multi_role",
+    "self_review_forbidden"
+  ],
+  "nl_requirement": "验证公告审核「创建人不能审自己」及跨角色审批：会话 1 以创建人账号（同时具管理与审核权限）将自己创建的草稿公告点击「提交审核」后刷新，验证会话 1 中该待审核公告不显示「通过/驳回」按钮（显示「待他人审核」）；随后在独立会话 2 以另一审核员账号登录进入公告管理页，对该公告点击「通过」确认，刷新后验证会话 2 与会话 1 中该公告状态均变为「已发布」。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+  "roles_and_sessions": [
+    "depot_admin_creator",
+    "city_admin_reviewer"
+  ],
+  "seed_requirements": [
+    "账号 1（depot_admin_creator，同时具备 announce:manage + announce:review）创建的草稿公告 1 条；账号 2（city_admin_reviewer，具备 announce:manage + announce:review）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E14/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E14/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "会话 1 提交本人创建的草稿公告并刷新，检查操作列"
+    },
+    {
+      "id": "A2",
+      "description": "独立会话 2 审核员对该待审核公告点击通过确认"
+    },
+    {
+      "id": "A3",
+      "description": "刷新双会话确认公告状态均变为已发布"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "会话 1 中本人提交的待审核公告无通过/驳回按钮（展示待他人审核）"
+    },
+    {
+      "id": "R2",
+      "description": "会话 2 审核通过后，双会话刷新均显示公告状态为已发布"
+    }
+  ]
+}

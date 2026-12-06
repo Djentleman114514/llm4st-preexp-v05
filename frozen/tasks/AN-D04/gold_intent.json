@@ -1,0 +1,34 @@
+{
+  "task_id": "AN-D04",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "岗位目录写权限",
+      "role": "province_admin",
+      "precondition": "具备 system:config 权限",
+      "action": "新建岗位并刷新列表",
+      "expected_result": "新岗位持久化出现在列表中且名称、编码一致",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "低权限角色写拦截",
+      "role": "depot_admin",
+      "precondition": "独立会话，无 system:config 权限",
+      "action": "访问岗位管理页并发起写请求检验",
+      "expected_result": "页面仅只读无写按钮且后端 POST 返回 403",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "object_consistency",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "两角色必须在独立会话下针对同一岗位管理资源检验读写权限边界"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

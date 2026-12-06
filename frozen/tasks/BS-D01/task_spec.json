@@ -1,0 +1,48 @@
+{
+  "task_id": "BS-D01",
+  "split": "dev",
+  "app": "bookstack",
+  "app_version": "WebTestPilot-BookStack",
+  "route": "/",
+  "semantic_type": "state_temporal",
+  "family_relation": "e0_cross_entity_transfer",
+  "tags": [
+    "bookstack",
+    "ordering",
+    "dev_only_family"
+  ],
+  "nl_requirement": "登录 BookStack 后先记录仪表盘「My Recently Viewed」的初始有序列表；进入「Shelves」点击目标书架「Shelf」浏览后返回仪表盘，验证「Shelf」变为「My Recently Viewed」第一项，且其余原有条目的相对顺序保持不变。",
+  "start_url": "${BOOKSTACK_URL}",
+  "roles_and_sessions": [
+    "bookstack_admin"
+  ],
+  "seed_requirements": [
+    "WebTestPilot BookStack 默认初始数据库快照"
+  ],
+  "reset_cmd": "bash shared/bookstack_reset.sh",
+  "page_context_path": "frozen/tasks/BS-D01/page_context.md",
+  "reference_script_path": "frozen/tasks/BS-D01/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "记录仪表盘 My Recently Viewed 初始有序列表"
+    },
+    {
+      "id": "A2",
+      "description": "进入 Shelves 并打开目标 Shelf，再返回仪表盘"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "返回仪表盘后 My Recently Viewed 第 1 项为 Shelf"
+    },
+    {
+      "id": "R2",
+      "description": "除 Shelf 外其余原有条目的相对顺序与初始列表一致且未丢失"
+    }
+  ],
+  "bookstack_upstream_name": "recently_viewed_shelf"
+}

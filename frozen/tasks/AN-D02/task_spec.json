@@ -1,0 +1,51 @@
+{
+  "task_id": "AN-D02",
+  "split": "dev",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/station",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "unseen_family",
+  "tags": [
+    "filter",
+    "reset",
+    "station"
+  ],
+  "nl_requirement": "以省级管理员登录进入收购网点管理页，记录初始网点总数；按城市「聊城市」、区县「东昌府区」及目标关键字联合查询，验证返回网点全部同时满足城市、区县与关键字三项条件且排除干扰网点；随后点击重置，验证筛选项清空且网点总数恢复为初始值。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/station",
+  "roles_and_sessions": [
+    "province_admin"
+  ],
+  "seed_requirements": [
+    "多城市多区县合成收购网点（含目标网点及同城不同区县、同区县不同关键字干扰网点）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-D02/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-D02/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "进入 /config/station 并记录初始网点总数"
+    },
+    {
+      "id": "A2",
+      "description": "选择城市、区县并输入关键字后点击查询"
+    },
+    {
+      "id": "A3",
+      "description": "点击重置按钮恢复列表"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "联合查询结果非空且全部同时满足城市、区县与关键字三项条件，不包含干扰网点"
+    },
+    {
+      "id": "R2",
+      "description": "点击重置后筛选项清空且网点数量恢复为初始总数"
+    }
+  ]
+}

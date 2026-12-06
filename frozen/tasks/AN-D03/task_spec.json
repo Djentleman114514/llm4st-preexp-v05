@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-D03",
+  "split": "dev",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/checkin-rules",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "config",
+    "persistence"
+  ],
+  "nl_requirement": "以库点管理员进入打卡规则配置页，确认当前库点初始摄像头自动打卡方式为「仅预约车辆经过打卡」；切换为「所有车辆经过都不打卡」并点击保存打卡规则；刷新页面后确认选中的规则持久化为「所有车辆经过都不打卡」且页面展示对应暂停自动打卡的说明文案。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/checkin-rules",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "目标库点初始 camera_checkin_mode=booked_only"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-D03/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-D03/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "进入 /config/checkin-rules 读取初始打卡模式"
+    },
+    {
+      "id": "A2",
+      "description": "切换为 disabled（所有车辆经过都不打卡）并点击保存打卡规则"
+    },
+    {
+      "id": "A3",
+      "description": "刷新页面重新读取持久化配置"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "初始读取状态为 booked_only（仅预约车辆经过打卡）"
+    },
+    {
+      "id": "R2",
+      "description": "保存并刷新后选中项持久化为 disabled 且展示暂停摄像头自动打卡说明文案"
+    }
+  ]
+}

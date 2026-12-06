@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E08",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "公告草稿提交审核",
+      "role": "depot_admin_creator",
+      "precondition": "目标公告处于草稿状态",
+      "action": "点击提交审核并刷新",
+      "expected_result": "状态变为待审核，编辑与撤回按钮均不可见",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "公告审核发布",
+      "role": "city_admin_reviewer",
+      "precondition": "公告处于待审核且由他人创建",
+      "action": "在独立会话点击通过发布，会话 1 刷新",
+      "expected_result": "状态变为已发布、隐藏编辑按钮且出现撤回按钮",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "已发布公告撤回回草稿",
+      "role": "depot_admin_creator",
+      "precondition": "目标公告已处于已发布状态",
+      "action": "点击撤回并刷新页面",
+      "expected_result": "状态回退为草稿且恢复编辑与提交审核按钮",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "temporal_order",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "必须先完成 U1 提交审核，U2 审核员才能执行发布"
+    },
+    {
+      "dep_id": "D2",
+      "type": "temporal_order",
+      "from_unit": "U2",
+      "to_unit": "U3",
+      "constraint": "只有 U2 发布进入 published 状态后，U3 才能执行撤回并回到草稿"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

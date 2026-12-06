@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E04",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/quota",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "unseen_family",
+  "tags": [
+    "quota",
+    "numeric_delta",
+    "audit_log"
+  ],
+  "nl_requirement": "以库点管理员登录进入每日放号页，先记录目标日期 D1 的初始线上配额与现场配额，以及另一日期 D2 的初始线上配额；对 D1 点击「加号」，填写线上号增量 +5、现场号增量 0 和调整原因后点击确认调整；刷新页面，验证 D1 线上配额严格等于初始值 +5、D1 现场配额不变、D2 线上配额不变，且打开 D1 的「流水」抽屉能看到对应 +5 调整记录与调整原因。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/quota",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "同一库点连续两日 D1/D2 初始放号记录，且 D1 线上配额 +5 不超库点日上限"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E04/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E04/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "在 /booking/quota 读取 D1 初始线上/现场配额及 D2 初始线上配额"
+    },
+    {
+      "id": "A2",
+      "description": "点击 D1 加号按钮，输入 online_delta=+5, onsite_delta=0 与原因并提交"
+    },
+    {
+      "id": "A3",
+      "description": "刷新页面核对 D1/D2 配额，并打开 D1 流水抽屉"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "刷新后 D1 线上配额严格等于 before + 5，且 D1 现场配额不变"
+    },
+    {
+      "id": "R2",
+      "description": "刷新后 D2 线上配额与初始值完全一致"
+    },
+    {
+      "id": "R3",
+      "description": "D1 流水抽屉包含本次 +5 增量与对应调整原因"
+    }
+  ]
+}

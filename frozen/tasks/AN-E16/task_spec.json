@@ -1,0 +1,51 @@
+{
+  "task_id": "AN-E16",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/permission",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "rbac",
+    "permission",
+    "dirty_reset_save"
+  ],
+  "nl_requirement": "以省级管理员进入角色权限配置页，在左侧选中目标测试岗位，记录初始已选权限数 N 并确认「还原」「保存」初始处于禁用态；勾选 1 项未选权限后确认出现「（有未保存的改动）」、已选数变为 N+1 且「还原」「保存」启用；先点击「还原」验证已选数回到 N 且改动提示消失；再次勾选该权限并点击「保存」，刷新页面重新选中该岗位，验证该权限持久勾选且已选数为 N+1。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/permission",
+  "roles_and_sessions": [
+    "province_admin"
+  ],
+  "seed_requirements": [
+    "province_admin（含 system:config）；独立测试岗位（非管理员自身岗位）且至少 1 项未勾选权限点"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E16/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E16/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "选中目标测试岗位并记录初始已选权限数 N 与按钮禁用态"
+    },
+    {
+      "id": "A2",
+      "description": "勾选 1 项未选权限观察脏状态，再点击还原验证恢复"
+    },
+    {
+      "id": "A3",
+      "description": "再次勾选该权限点击保存，刷新页面重新选中该岗位校验持久化"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "勾选未选权限后显示有未保存改动、计数变为 N+1；点击还原后恢复为 N 且改动提示消失"
+    },
+    {
+      "id": "R2",
+      "description": "再次勾选并保存、刷新重选该岗位后，目标权限保持勾选且已选数为 N+1"
+    }
+  ]
+}

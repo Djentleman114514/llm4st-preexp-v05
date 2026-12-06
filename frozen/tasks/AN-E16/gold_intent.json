@@ -1,0 +1,34 @@
+{
+  "task_id": "AN-E16",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "岗位权限初始基线与还原回退",
+      "role": "province_admin",
+      "precondition": "选中目标岗位，保存/还原按钮初始禁用",
+      "action": "记录初始权限数 N，勾选 1 项权限后点击还原",
+      "expected_result": "勾选时提示未保存改动且计数为 N+1，还原后恢复为 N 且提示消失",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "岗位权限保存持久化",
+      "role": "province_admin",
+      "precondition": "U1 还原完成",
+      "action": "重新勾选该权限点击保存，刷新页面并再次选中该岗位",
+      "expected_result": "目标权限保持勾选且已选数持久化为 N+1",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "temporal_order",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "先验证 U1 本地还原，再执行 U2 保存与刷新持久化验证"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

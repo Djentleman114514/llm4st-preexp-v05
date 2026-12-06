@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E09",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/queue",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "queue",
+    "call_pass",
+    "numeric_delta"
+  ],
+  "nl_requirement": "以同库点登记员（staff_register，具备 register:handle 权限）登录进入排队调度页，先记录排队中车辆 V1 和 V2 的初始状态与过号次数；对 V1 先点击「叫号」确认状态变为已叫号，再对 V1 点击「过号」并刷新页面，验证 V1 过号次数严格等于初始值 +1，且 V2 的状态与过号次数保持不变。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/queue",
+  "roles_and_sessions": [
+    "staff_register"
+  ],
+  "seed_requirements": [
+    "同库点登记员账号 staff_register（具备 queue:view_depot + register:view_queue + register:handle）；同库点 2 辆排队中车辆 V1 与 V2（pass_count 均小于 max_pass_count）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E09/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E09/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "以登记员身份进入 /booking/queue 记录 V1 与 V2 初始状态和 pass_count"
+    },
+    {
+      "id": "A2",
+      "description": "对 V1 执行叫号，待状态更新为已叫号后再对 V1 执行过号"
+    },
+    {
+      "id": "A3",
+      "description": "刷新页面核对 V1 与 V2 的状态及 pass_count"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "叫号后 V1 状态更新为已叫号"
+    },
+    {
+      "id": "R2",
+      "description": "过号并刷新后 V1 pass_count == before + 1"
+    },
+    {
+      "id": "R3",
+      "description": "刷新后 V2 的状态与 pass_count 与初始值完全一致"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "BS-E02",
+  "split": "eval",
+  "app": "bookstack",
+  "app_version": "WebTestPilot-BookStack",
+  "route": "/",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "bookstack",
+    "chronological_order",
+    "unseen_family"
+  ],
+  "nl_requirement": "登录 BookStack 后打开仪表盘「Recent Activity」全量活动列表，提取全部活动条目的时间戳，验证列表包含至少 2 条活动记录且严格按时间由近到远（倒序）单调排列，不存在后一条比前一条更新的乱序项。",
+  "start_url": "${BOOKSTACK_URL}",
+  "roles_and_sessions": [
+    "bookstack_admin"
+  ],
+  "seed_requirements": [
+    "WebTestPilot BookStack 默认初始数据库快照"
+  ],
+  "reset_cmd": "bash shared/bookstack_reset.sh",
+  "page_context_path": "frozen/tasks/BS-E02/page_context.md",
+  "reference_script_path": "frozen/tasks/BS-E02/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "登录 BookStack 定位仪表盘 Recent Activity 列表读取全部条目时间"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "Recent Activity 列表至少包含 2 条带时间戳的活动记录"
+    },
+    {
+      "id": "R2",
+      "description": "相邻任意两条记录的时间满足 time[i] >= time[i+1]（严格倒序）"
+    }
+  ],
+  "bookstack_upstream_name": "recent_activity_all"
+}

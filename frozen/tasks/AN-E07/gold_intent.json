@@ -1,0 +1,59 @@
+{
+  "task_id": "AN-E07",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "企业信用代码格式校验",
+      "role": "depot_admin",
+      "precondition": "打开新增企业弹窗",
+      "action": "输入非 18 位信用代码点击保存",
+      "expected_result": "警告提示 18 位代码格式且未创建记录",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "企业 B 限额基线读取",
+      "role": "depot_admin",
+      "precondition": "库点存在企业 A 与企业 B",
+      "action": "读取企业 B 修改前的年度与每日限额",
+      "expected_result": "获取企业 B 初始数值基线",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "企业 A 限额更新持久化",
+      "role": "depot_admin",
+      "precondition": "打开企业 A 查看及配置",
+      "action": "设置年度上限 500、每日车次上限 8 并保存刷新",
+      "expected_result": "刷新后企业 A 年度上限=500、每日车次上限=8",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U4",
+      "object": "企业 B 限额不变性",
+      "role": "depot_admin",
+      "precondition": "U3 保存刷新后",
+      "action": "读取企业 B 最新限额并与 U2 对比",
+      "expected_result": "企业 B 年度与每日限额均等于 U2 初始值",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "object_consistency",
+      "from_unit": "U2",
+      "to_unit": "U4",
+      "constraint": "U3 仅更新企业 A，U4 读出的企业 B 限额必须等于 U2 初始值"
+    },
+    {
+      "dep_id": "D2",
+      "type": "temporal_order",
+      "from_unit": "U3",
+      "to_unit": "U4",
+      "constraint": "必须在 U3 保存并刷新后核验 U4 不变性"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

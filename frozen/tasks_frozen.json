@@ -1,18 +1,501 @@
 {
-  "version": "v0.5-gate0-draft",
-  "status": "draft_pending_freeze",
+  "version": "v0.5-gate0-r2-audited",
+  "status": "tasks_audited_pending_ref_scripts_seed_and_replay_gate",
   "target_counts": {
     "total": 26,
     "dev": 6,
     "eval": 20,
+    "ainong_total": 21,
+    "bookstack_total": 5,
+    "eval_unseen_family": 18,
+    "eval_e0_cross_entity_transfer": 2,
+    "e2_controlled_tasks": 12,
     "e32_dual_bug_eval": 10,
     "e32_dev_bug": 4
   },
   "frozen_environment": {
     "ainong_git_commit": "4632353f",
-    "bookstack_image_note": "沿用 11.30 公开基准同款本地 Docker 镜像与 reset 脚本",
+    "bookstack_image_note": "复用 11.30 同款本地 BookStack Docker 镜像与 reset-bookstack-db.sh",
     "primary_model": "deepseek-flash",
-    "lightweight_open_model": "TBD_at_gate0_e.g._Qwen2.5-Coder-7B-Instruct"
+    "lightweight_open_model": "Qwen2.5-Coder-7B-Instruct"
   },
-  "tasks": []
+  "isolation_policy": {
+    "heldout_scoring_policy": "留出缺陷定义、补丁与回放结果完全独立于本仓库存放，仅在奖励权重与候选选择冻结后由独立评分端执行",
+    "reward_bugs_location": "e3_memberC/bug_patches/reward_bugs_manifest.json (严禁喂给生成与修复代理)",
+    "agent_input_exporter": "shared/export_agent_inputs.py (仅导出白名单字段，剥离金标、参考脚本、A/R 与缺陷信息)"
+  },
+  "tasks": [
+    {
+      "task_id": "AN-D01",
+      "split": "dev",
+      "app": "ainong",
+      "route": "/login",
+      "semantic_type": "basic_direct",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "anonymous"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": true,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-D01/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-D01/gold_intent.json"
+    },
+    {
+      "task_id": "AN-D02",
+      "split": "dev",
+      "app": "ainong",
+      "route": "/config/station",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "province_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": true,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-D02/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-D02/gold_intent.json"
+    },
+    {
+      "task_id": "AN-D03",
+      "split": "dev",
+      "app": "ainong",
+      "route": "/config/checkin-rules",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": true,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-D03/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-D03/gold_intent.json"
+    },
+    {
+      "task_id": "AN-D04",
+      "split": "dev",
+      "app": "ainong",
+      "route": "/personnel/position",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "province_admin",
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": true,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-D04/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-D04/gold_intent.json"
+    },
+    {
+      "task_id": "AN-D05",
+      "split": "dev",
+      "app": "ainong",
+      "route": "/personnel/staff",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-D05/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-D05/gold_intent.json"
+    },
+    {
+      "task_id": "BS-D01",
+      "split": "dev",
+      "app": "bookstack",
+      "route": "/",
+      "semantic_type": "state_temporal",
+      "family_relation": "e0_cross_entity_transfer",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": "recently_viewed_shelf",
+      "spec_path": "frozen/tasks/BS-D01/task_spec.json",
+      "gold_intent_path": "frozen/tasks/BS-D01/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E01",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/login",
+      "semantic_type": "basic_direct",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "disabled_user"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E01/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E01/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E02",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/order",
+      "semantic_type": "basic_direct",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E02/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E02/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E03",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/personnel/staff",
+      "semantic_type": "basic_direct",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E03/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E03/gold_intent.json"
+    },
+    {
+      "task_id": "BS-E04",
+      "split": "eval",
+      "app": "bookstack",
+      "route": "/",
+      "semantic_type": "basic_direct",
+      "family_relation": "e0_cross_entity_transfer",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": "recent_activity_page_template",
+      "spec_path": "frozen/tasks/BS-E04/task_spec.json",
+      "gold_intent_path": "frozen/tasks/BS-E04/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/quota",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E04/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E04/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/quota",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E05/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E05/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/config/announcement",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E06/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E06/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/personnel/enterprise-customers",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E07/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E07/gold_intent.json"
+    },
+    {
+      "task_id": "BS-E03",
+      "split": "eval",
+      "app": "bookstack",
+      "route": "/user/admin",
+      "semantic_type": "multi_condition_numeric",
+      "family_relation": "e0_cross_entity_transfer",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": "count_recently_created_pages",
+      "spec_path": "frozen/tasks/BS-E03/task_spec.json",
+      "gold_intent_path": "frozen/tasks/BS-E03/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/config/announcement",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin_creator",
+        "city_admin_reviewer"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E08/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E08/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/queue",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "staff_register"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E09/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E09/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E10",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/control",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E10/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E10/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/control",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E11/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E11/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E16",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/personnel/permission",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "province_admin"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E16/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E16/gold_intent.json"
+    },
+    {
+      "task_id": "BS-E02",
+      "split": "eval",
+      "app": "bookstack",
+      "route": "/",
+      "semantic_type": "state_temporal",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberB",
+      "bookstack_upstream_name": "recent_activity_all",
+      "spec_path": "frozen/tasks/BS-E02/task_spec.json",
+      "gold_intent_path": "frozen/tasks/BS-E02/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/config/announcement",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E12/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E12/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/booking/control",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E13/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E13/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E14",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/config/announcement",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "depot_admin_creator",
+        "city_admin_reviewer"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberA",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E14/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E14/gold_intent.json"
+    },
+    {
+      "task_id": "AN-E15",
+      "split": "eval",
+      "app": "ainong",
+      "route": "/personnel/admin-account",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "city_admin",
+        "depot_admin_target"
+      ],
+      "in_e2_controlled": false,
+      "in_e32_dual_bug_subset": false,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": null,
+      "spec_path": "frozen/tasks/AN-E15/task_spec.json",
+      "gold_intent_path": "frozen/tasks/AN-E15/gold_intent.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "split": "eval",
+      "app": "bookstack",
+      "route": "/",
+      "semantic_type": "cross_object_role",
+      "family_relation": "unseen_family",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "in_e2_controlled": true,
+      "in_e32_dual_bug_subset": true,
+      "in_e32_dev_bug": false,
+      "owner_for_gate0": "memberC",
+      "bookstack_upstream_name": "comment",
+      "spec_path": "frozen/tasks/BS-E01/task_spec.json",
+      "gold_intent_path": "frozen/tasks/BS-E01/gold_intent.json"
+    }
+  ]
 }

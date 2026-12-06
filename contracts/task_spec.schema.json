@@ -16,40 +16,128 @@
     "page_context_path",
     "reference_script_path",
     "required_actions",
-    "required_assertions"
+    "required_assertions",
+    "family_relation"
   ],
   "properties": {
-    "task_id": { "type": "string", "description": "全局唯一任务 ID，如 AN-C25 / BS-comment" },
-    "split": { "type": "string", "enum": ["dev", "eval"] },
-    "app": { "type": "string", "enum": ["ainong", "bookstack", "indico", "invoiceninja"] },
-    "app_version": { "type": "string", "description": "Git commit 或镜像 tag，如 AiNong@4632353f" },
+    "task_id": {
+      "type": "string",
+      "description": "全局唯一任务 ID，如 AN-C25 / BS-comment"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "dev",
+        "eval"
+      ]
+    },
+    "app": {
+      "type": "string",
+      "enum": [
+        "ainong",
+        "bookstack",
+        "indico",
+        "invoiceninja"
+      ]
+    },
+    "app_version": {
+      "type": "string",
+      "description": "Git commit 或镜像 tag，如 AiNong@4632353f"
+    },
     "semantic_type": {
       "type": "string",
-      "enum": ["basic_direct", "multi_condition_numeric", "state_temporal", "cross_object_role"]
+      "enum": [
+        "basic_direct",
+        "multi_condition_numeric",
+        "state_temporal",
+        "cross_object_role"
+      ]
     },
-    "tags": { "type": "array", "items": { "type": "string" } },
-    "nl_requirement": { "type": "string", "description": "给模型看的自然语言测试需求原文" },
-    "start_url": { "type": "string" },
-    "roles_and_sessions": { "type": "array", "items": { "type": "string" } },
-    "reset_cmd": { "type": "string", "description": "每次回放前恢复一致初态的命令" },
-    "page_context_path": { "type": "string", "description": "所有实验组共享的客观 DOM/ARIA 摘要路径" },
-    "reference_script_path": { "type": "string", "description": "人工确认可通过正常版的参考脚本路径（严禁提供给生成模型）" },
-    "in_e32_dual_bug_subset": { "type": "boolean", "default": false },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nl_requirement": {
+      "type": "string",
+      "description": "给模型看的自然语言测试需求原文"
+    },
+    "start_url": {
+      "type": "string"
+    },
+    "roles_and_sessions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reset_cmd": {
+      "type": "string",
+      "description": "每次回放前恢复一致初态的命令"
+    },
+    "page_context_path": {
+      "type": "string",
+      "description": "所有实验组共享的客观 DOM/ARIA 摘要路径"
+    },
+    "reference_script_path": {
+      "type": "string",
+      "description": "人工确认可通过正常版的参考脚本路径（严禁提供给生成模型）"
+    },
+    "in_e32_dual_bug_subset": {
+      "type": "boolean",
+      "default": false
+    },
     "required_actions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "description"],
-        "properties": { "id": { "type": "string" }, "description": { "type": "string" } }
+        "required": [
+          "id",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
       }
     },
     "required_assertions": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "description"],
-        "properties": { "id": { "type": "string" }, "description": { "type": "string" } }
+        "required": [
+          "id",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
       }
+    },
+    "family_relation": {
+      "type": "string",
+      "enum": [
+        "unseen_family",
+        "e0_cross_entity_transfer"
+      ],
+      "description": "相对 E0 的任务家族关系；e0_cross_entity_transfer 须在报告中与 unseen_family 分开统计"
+    },
+    "seed_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "种子夹具需预先提供的合成对象/凭据要求"
     }
   }
 }

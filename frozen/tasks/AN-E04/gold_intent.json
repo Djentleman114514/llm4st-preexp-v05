@@ -1,0 +1,66 @@
+{
+  "task_id": "AN-E04",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "D1/D2 初始配额基线",
+      "role": "depot_admin",
+      "precondition": "存在 D1 与 D2 放号记录",
+      "action": "读取 D1 初始线上/现场配额和 D2 初始线上配额",
+      "expected_result": "记录完整调整前数值基线",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "D1 加号增量与现场不变性",
+      "role": "depot_admin",
+      "precondition": "已记录 U1 基线且不超日上限",
+      "action": "对 D1 提交线上 +5、现场 0 与调整原因并刷新",
+      "expected_result": "D1 线上配额 == U1_online + 5 且 D1 现场配额不变",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "D2 配额跨对象不变性",
+      "role": "depot_admin",
+      "precondition": "U2 调整完成并刷新",
+      "action": "读取 D2 线上配额",
+      "expected_result": "D2 线上配额等于 U1 读取的初始值",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U4",
+      "object": "D1 调整流水记录",
+      "role": "depot_admin",
+      "precondition": "U2 调整完成",
+      "action": "打开 D1 流水抽屉",
+      "expected_result": "存在本次 +5 增量及对应调整原因记录",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "state_dependency",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "U2 刷新后的 D1 线上配额必须严格等于 U1 读取值 + 5 且现场配额不变"
+    },
+    {
+      "dep_id": "D2",
+      "type": "object_consistency",
+      "from_unit": "U1",
+      "to_unit": "U3",
+      "constraint": "仅调整 D1，U3 读取的 D2 配额必须等于 U1 初始值"
+    },
+    {
+      "dep_id": "D3",
+      "type": "temporal_order",
+      "from_unit": "U2",
+      "to_unit": "U4",
+      "constraint": "必须在 U2 提交生效后核验 U4 流水记录"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

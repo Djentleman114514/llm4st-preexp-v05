@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E07",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/enterprise-customers",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "unseen_family",
+  "tags": [
+    "enterprise",
+    "validation",
+    "numeric_limit"
+  ],
+  "nl_requirement": "以库点管理员进入企业客户页：先点击「新增企业」输入企业名与非法长度（非 18 位）统一社会信用代码点击保存，验证前端警告提示并拦截建档；随后先查看并记录同库点企业 B 的当前年度售粮上限与每日预约车次上限，再对企业 A 点击「查看及配置」，将年度售粮上限改为 500 吨、每日预约车次上限改为 8 车并保存；刷新页面分别核对企业 A 两项限额精确持久化为 500 和 8，且企业 B 两项限额保持初始值不变。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/enterprise-customers",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "目标库点下预置两家已有企业 A 与企业 B（含已知初始年度/每日限额）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E07/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E07/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "点击新增企业输入非法信用代码点击保存验证拦截"
+    },
+    {
+      "id": "A2",
+      "description": "读取企业 B 初始年度/每日限额"
+    },
+    {
+      "id": "A3",
+      "description": "打开企业 A 查看及配置将年度上限改为 500、每日车次改为 8 并保存，随后刷新分别核对 A 与 B"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "非法信用代码触发 18 位格式警告提示且不创建错误企业记录"
+    },
+    {
+      "id": "R2",
+      "description": "刷新后企业 A 年度售粮上限=500、每日预约车次上限=8"
+    },
+    {
+      "id": "R3",
+      "description": "刷新后企业 B 的年度售粮上限与每日预约车次上限与初始值完全一致"
+    }
+  ]
+}

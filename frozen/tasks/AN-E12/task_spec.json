@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E12",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/announcement",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "announcement",
+    "cross_object_invariance"
+  ],
+  "nl_requirement": "以库点管理员进入公告管理页（存在两条草稿公告 A 与 B），先打开详情或编辑窗记录公告 A 与公告 B 的初始正文；仅编辑公告 A 的正文为新文本并保存，刷新页面后分别核验公告 A 正文持久化更新为新文本，同时公告 B 的正文与修改前初始值完全一致（B_after == B_before）。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "同库点 2 条草稿公告 A 与 B（含不同初始正文）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E12/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E12/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "读取公告 A 与公告 B 的初始正文"
+    },
+    {
+      "id": "A2",
+      "description": "仅编辑公告 A 的正文并保存"
+    },
+    {
+      "id": "A3",
+      "description": "刷新页面后分别读取公告 A 与公告 B 的最新正文"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "刷新后公告 A 正文等于新保存文本"
+    },
+    {
+      "id": "R2",
+      "description": "刷新后公告 B 正文与修改前初始值完全一致"
+    }
+  ]
+}

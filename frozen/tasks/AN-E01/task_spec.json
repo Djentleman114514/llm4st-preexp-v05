@@ -1,0 +1,46 @@
+{
+  "task_id": "AN-E01",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/login",
+  "semantic_type": "basic_direct",
+  "family_relation": "unseen_family",
+  "tags": [
+    "auth",
+    "disabled_account"
+  ],
+  "nl_requirement": "在登录页使用已停用账号（is_active=False）和其原正确密码尝试登录，验证登录被拒绝并给出失败提示、页面停留在 /login，且随后直接导航至受保护页面 /#/booking/order 时被路由守卫重定向回 /login。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/login",
+  "roles_and_sessions": [
+    "disabled_user"
+  ],
+  "seed_requirements": [
+    "is_active=False 的已停用合成账号及原正确密码"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E01/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E01/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "在 /login 输入已停用账号与原正确密码并点击登录"
+    },
+    {
+      "id": "A2",
+      "description": "直接访问受保护路径 /#/booking/order"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "登录失败并展示失败提示，页面停留在 /login"
+    },
+    {
+      "id": "R2",
+      "description": "未获得有效登录态，访问 /#/booking/order 被路由守卫重定向至 /login"
+    }
+  ]
+}

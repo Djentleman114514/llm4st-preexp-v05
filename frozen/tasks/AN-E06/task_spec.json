@@ -1,0 +1,43 @@
+{
+  "task_id": "AN-E06",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/announcement",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "unseen_family",
+  "tags": [
+    "announcement",
+    "multi_filter",
+    "frontend_filter"
+  ],
+  "nl_requirement": "以库点管理员进入公告管理页（页面拉取列表并在前端按条件过滤；种子预置目标公告及三类两两满足的干扰公告），依次组合选择状态「已发布」、类型「收购公告」并输入关键字「夏粮」，验证列表精准展示目标公告：每条结果同时满足状态=已发布、类型=收购公告、标题或来源包含「夏粮」，且所有干扰公告均被排除。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "同库点预置 4 条公告：1 条（已发布+收购公告+含夏粮）目标公告，以及 3 条分别仅满足两条件的干扰公告（草稿+收购公告+夏粮、已发布+政策信息+夏粮、已发布+收购公告+秋粮）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E06/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E06/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "进入 /config/announcement 并设置状态=已发布、类型=收购公告、关键字=夏粮进行组合筛选"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "列表包含全部同时满足三条件的目标公告"
+    },
+    {
+      "id": "R2",
+      "description": "列表所有行均同时满足状态=已发布、类型=收购公告、含关键字夏粮，且不包含草稿收购公告、已发布政策信息、已发布秋粮三类干扰公告"
+    }
+  ]
+}

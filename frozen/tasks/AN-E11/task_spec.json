@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E11",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/control",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "control",
+    "restriction",
+    "release"
+  ],
+  "nl_requirement": "以库点管理员进入预约管控页「预约限制」页签（默认筛选「生效中」），确认存在受限用户 U1 和 U2；仅对 U1 点击「解除」，在弹出的确认输入框中填写必填解除原因后点击「确认解除」；刷新页面后验证在「生效中」筛选下 U1 已消失而 U2 仍在生效中；切换筛选为「全部（含已解除/已过期）」后可看到 U1 状态变为「已解除」。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "目标库点预置两位生效中（is_active=True）受限用户 U1 与 U2"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E11/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E11/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "在预约限制-生效中列表确认 U1 与 U2 均存在"
+    },
+    {
+      "id": "A2",
+      "description": "对 U1 点击解除，在弹窗填写必填解除原因并点击确认解除，随后刷新页面"
+    },
+    {
+      "id": "A3",
+      "description": "先核查生效中列表，再切换到全部（含已解除/已过期）筛选核查 U1 状态"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "刷新后生效中列表不含 U1"
+    },
+    {
+      "id": "R2",
+      "description": "刷新后生效中列表仍保留 U2（未被误解除）"
+    },
+    {
+      "id": "R3",
+      "description": "在全部（含已解除/已过期）列表中 U1 状态标记为已解除"
+    }
+  ]
+}

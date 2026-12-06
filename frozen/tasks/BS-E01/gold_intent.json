@@ -1,0 +1,34 @@
+{
+  "task_id": "BS-E01",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "页面初始评论树基线",
+      "role": "bookstack_admin",
+      "precondition": "已打开 Page Template 页面",
+      "action": "读取当前完整评论树节点与层级",
+      "expected_result": "记录初始评论树快照",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "新增评论后树结构一致性",
+      "role": "bookstack_admin",
+      "precondition": "已记录 U1 初始评论树",
+      "action": "提交一条新评论并刷新页面比对评论树",
+      "expected_result": "评论树等于 U1 初始树且恰好新增该 1 条目标评论，旧评论不丢不重",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "state_dependency",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "U2 刷新后的评论树必须严格等于 U1 初始树 + 恰好 1 条目标评论"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

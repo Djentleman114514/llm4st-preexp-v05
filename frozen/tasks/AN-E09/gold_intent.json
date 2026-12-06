@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E09",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "排队车辆初始状态基线",
+      "role": "staff_register",
+      "precondition": "V1 与 V2 均处于排队中",
+      "action": "读取 V1 和 V2 的初始状态与过号次数",
+      "expected_result": "记录 V1、V2 初始 pass_count 与状态",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "车辆 V1 叫号与过号递增",
+      "role": "staff_register",
+      "precondition": "已记录 U1 基线且具备 register:handle 权限",
+      "action": "对 V1 依次执行叫号与过号并刷新",
+      "expected_result": "叫号后进入已叫号，过号刷新后 V1 pass_count == U1_V1 + 1",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "同队车辆 V2 不变性",
+      "role": "staff_register",
+      "precondition": "U2 操作完成并刷新",
+      "action": "读取 V2 状态与 pass_count",
+      "expected_result": "V2 状态与 pass_count 均等于 U1 初始值",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "state_dependency",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "U2 刷新后的 V1 pass_count 必须等于 U1 读取的 V1 初始值 + 1"
+    },
+    {
+      "dep_id": "D2",
+      "type": "object_consistency",
+      "from_unit": "U1",
+      "to_unit": "U3",
+      "constraint": "仅操作 V1，U3 读出的 V2 状态与 pass_count 必须等于 U1 初始值"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

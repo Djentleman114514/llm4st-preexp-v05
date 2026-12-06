@@ -1,0 +1,101 @@
+{
+  "warning": "仅含开发集调权缺陷与评价集奖励侧 Bug_reward。严禁向任何生成模型、评价模型或修复模型暴露本文件！留出缺陷 Bug_heldout 存放在仓库外的独立评分包中。",
+  "dev_bugs": [
+    {
+      "task_id": "AN-D01",
+      "layer": "backend",
+      "target": "Account login view",
+      "description": "登录接口跳过密码比对，错误密码仍返回 200 并下发 token"
+    },
+    {
+      "task_id": "AN-D02",
+      "layer": "backend",
+      "target": "StationAPI.getList backend queryset",
+      "description": "网点列表查询接口忽略 district（区县）过滤参数，返回同城其他区县干扰网点"
+    },
+    {
+      "task_id": "AN-D03",
+      "layer": "backend",
+      "target": "Depot configuration save endpoint",
+      "description": "保存接口返回 200 但未写入 camera_checkin_mode，刷新后回退为 booked_only"
+    },
+    {
+      "task_id": "AN-D04",
+      "layer": "backend",
+      "target": "RoleViewSet permission check",
+      "description": "后端 RoleViewSet 创建接口漏校验 system:config，库点管理员 POST 返回 201"
+    }
+  ],
+  "eval_reward_bugs": [
+    {
+      "task_id": "AN-E04",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Booking DailyQuota adjust view",
+      "description": "加号接口将 online_quota 直接覆写为 online_delta（5）而非 online_quota + online_delta"
+    },
+    {
+      "task_id": "AN-E05",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Booking DailyQuota adjust view",
+      "description": "后端跳过 next_online >= online_used 下界校验，允许把 online_quota 减为 4"
+    },
+    {
+      "task_id": "AN-E06",
+      "bug_role": "reward",
+      "layer": "frontend",
+      "target": "Frontend/src/views/config/announcement/index.vue:151 (filteredList)",
+      "description": "Vue 本地 filteredList 跳过 filters.category 判定，导致已发布的「政策信息+夏粮」干扰公告混入结果"
+    },
+    {
+      "task_id": "AN-E07",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "EnterpriseCustomer limit save endpoint",
+      "description": "保存限额时忽略 daily_vehicle_limit 字段，刷新后企业 A 每日预约车次上限回退为旧值"
+    },
+    {
+      "task_id": "AN-E08",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Backend/Backend/apps/Yard/views.py:1919 (withdraw)",
+      "description": "withdraw 接口返回 200 但未将 status 从 published 改回 draft，刷新后仍停留在已发布"
+    },
+    {
+      "task_id": "AN-E09",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Booking queue pass action",
+      "description": "过号接口将 pass_count 误加 2（或写死为 1），导致不等于 before + 1"
+    },
+    {
+      "task_id": "AN-E11",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Booking UserRestriction lift view",
+      "description": "解除接口返回成功但未更新 is_active/lifted_at，刷新后 U1 仍在生效中列表"
+    },
+    {
+      "task_id": "AN-E12",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Announcement update view",
+      "description": "编辑公告未按 pk 精确过滤，将同库点草稿公告 B 的 content 一并覆写"
+    },
+    {
+      "task_id": "AN-E13",
+      "bug_role": "reward",
+      "layer": "backend",
+      "target": "Booking RiskEvent handle view",
+      "description": "风险事件处置为 frozen 时仅更新事件状态，漏创建 P1 的 UserRestriction 记录"
+    },
+    {
+      "task_id": "BS-E01",
+      "bug_role": "reward",
+      "layer": "app",
+      "target": "WebTestPilot official BookStack comment bug",
+      "description": "WebTestPilot 官方 BookStack comment 注入缺陷（评论树新增或层级异常）"
+    }
+  ]
+}

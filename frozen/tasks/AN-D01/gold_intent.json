@@ -1,0 +1,26 @@
+{
+  "task_id": "AN-D01",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "登录表单空密码校验",
+      "role": "anonymous",
+      "precondition": "处于 /login 且未登录",
+      "action": "仅填有效手机号、密码留空点击登录",
+      "expected_result": "显示密码必填提示且停留在 /login",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "账号错误密码认证拦截",
+      "role": "anonymous",
+      "precondition": "种子账号存在且已知其正确密码",
+      "action": "填有效手机号与错误密码点击登录",
+      "expected_result": "登录失败并显示错误提示、停留在 /login 且未写入有效认证 token",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

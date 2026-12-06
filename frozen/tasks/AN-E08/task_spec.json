@@ -1,0 +1,56 @@
+{
+  "task_id": "AN-E08",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/config/announcement",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "announcement",
+    "state_machine",
+    "publish_withdraw"
+  ],
+  "nl_requirement": "验证公告「草稿 → 提交审核 → 审核发布 → 撤回回草稿」完整状态机：会话 1 以创建人（depot_admin_creator）登录进入公告管理页，确认目标公告初始为「草稿」且可见「编辑」与「提交审核」按钮，点击「提交审核」并刷新验证变为「待审核」且编辑/撤回按钮均不可见；独立会话 2 以审核员（city_admin_reviewer）登录对该待审核公告点击「通过」确认发布；回到会话 1 刷新，验证状态变为「已发布」、编辑按钮隐藏且出现「撤回」按钮；再由会话 1 点击「撤回」并刷新，验证状态回到「草稿」且重新恢复「编辑」与「提交审核」按钮。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+  "roles_and_sessions": [
+    "depot_admin_creator",
+    "city_admin_reviewer"
+  ],
+  "seed_requirements": [
+    "由 depot_admin_creator 创建的草稿公告 1 条；独立审核员账号 city_admin_reviewer（具 announce:review）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E08/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E08/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "会话 1 确认目标公告为草稿后点击提交审核并刷新"
+    },
+    {
+      "id": "A2",
+      "description": "独立会话 2 审核员对该待审核公告点击通过发布"
+    },
+    {
+      "id": "A3",
+      "description": "会话 1 刷新确认已发布且出现撤回按钮，点击撤回并再次刷新"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "提交审核刷新后状态为待审核，且不显示编辑和撤回按钮"
+    },
+    {
+      "id": "R2",
+      "description": "审核员通过后会话 1 刷新显示已发布、隐藏编辑按钮且显示撤回按钮"
+    },
+    {
+      "id": "R3",
+      "description": "点击撤回并刷新后状态回到草稿，且重新恢复编辑与提交审核按钮"
+    }
+  ]
+}

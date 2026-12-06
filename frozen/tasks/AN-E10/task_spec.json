@@ -1,0 +1,51 @@
+{
+  "task_id": "AN-E10",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/control",
+  "semantic_type": "state_temporal",
+  "family_relation": "unseen_family",
+  "tags": [
+    "control",
+    "noshow",
+    "state_transition"
+  ],
+  "nl_requirement": "以库点管理员进入预约管控页切换到「爽约记录」页签，先记录初始爽约条数；点击「人工标记爽约」，填入必填的预约单数字 ID、选填关联的承运单数字 ID、选择爽约原因「未到场」并填写必填说明后点击「确认标记」；刷新页面验证爽约记录总数严格等于初始值 +1，且新增记录准确展示目标承运单号、判定方式为「人工」、爽约原因为「未到场」。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "目标库点预置一对匹配的未爽约预约单（含数字 appointment_id）与承运单（含 order_id、order_no）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E10/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E10/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "进入预约管控-爽约记录页签并记录初始条数"
+    },
+    {
+      "id": "A2",
+      "description": "点击人工标记爽约，填入必填预约单数字 ID、关联承运单 ID、选择原因未到场并填写说明后点击确认标记"
+    },
+    {
+      "id": "A3",
+      "description": "刷新页面校验爽约总数与新增条目字段"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "刷新后爽约记录总数 == before + 1"
+    },
+    {
+      "id": "R2",
+      "description": "新增条目展示目标承运单号、判定方式为人工、爽约原因为未到场"
+    }
+  ]
+}

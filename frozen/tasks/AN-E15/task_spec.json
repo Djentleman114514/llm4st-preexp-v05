@@ -1,0 +1,52 @@
+{
+  "task_id": "AN-E15",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/admin-account",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "admin_account",
+    "reset_password",
+    "multi_session"
+  ],
+  "nl_requirement": "以市级管理员在会话 1 进入下级账号管理页，定位目标收储点管理员账号点击「重置密码」，在弹窗中依次填写「你的密码」（当前市级管理员本人密码）、至少 8 位的新密码及确认新密码，点击「确认重置」提交成功；随后在独立浏览器会话 2 打开登录页，先用该下级账号的原旧密码登录验证被拒绝并停留在 /login，再用新密码登录验证成功进入后台。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/admin-account",
+  "roles_and_sessions": [
+    "city_admin",
+    "depot_admin_target"
+  ],
+  "seed_requirements": [
+    "夹具明确提供 city_admin 登录密码（用于弹窗「你的密码」二次校验）与本市下级 depot_admin_target 的账号及原旧密码"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E15/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E15/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "会话 1 市级管理员进入 /personnel/admin-account 对目标下级账号点重置密码，填本人密码、≥8 位新密码与确认新密码后点击确认重置"
+    },
+    {
+      "id": "A2",
+      "description": "独立会话 2 依次用下级账号的旧密码与新密码尝试登录"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "重置密码提交成功无报错"
+    },
+    {
+      "id": "R2",
+      "description": "独立会话中旧密码登录失败且停留在 /login"
+    },
+    {
+      "id": "R3",
+      "description": "独立会话中新密码登录成功进入后台"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "task_id": "AN-E13",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "风险事件 E1 冻结及跨页签联动",
+      "role": "depot_admin",
+      "precondition": "E1 待处置且 P1 无生效限制",
+      "action": "对 E1 填处置说明执行冻结，刷新切换全部核查状态，再切预约限制页核查 P1",
+      "expected_result": "E1 状态为已冻结且 P1 出现在生效中预约限制列表",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "风险事件 E2 确认且无限制副作用",
+      "role": "depot_admin",
+      "precondition": "E2 待处置且 P2 无生效限制",
+      "action": "对 E2 填处置说明执行确认，刷新切换全部核查状态，再切预约限制页核查 P2",
+      "expected_result": "E2 状态为已确认且 P2 不在生效中预约限制列表",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "object_consistency",
+      "from_unit": "U1",
+      "to_unit": "U2",
+      "constraint": "U1 冻结仅限制 P1，U2 确认不得为 P2 创建预约限制"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

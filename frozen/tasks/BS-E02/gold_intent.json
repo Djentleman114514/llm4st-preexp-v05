@@ -1,0 +1,17 @@
+{
+  "task_id": "BS-E02",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "Recent Activity 倒序一致性",
+      "role": "bookstack_admin",
+      "precondition": "已登录 BookStack 且存在多条活动记录",
+      "action": "提取全部活动时间戳并逐对检验时间顺序",
+      "expected_result": "条目数 >= 2 且相邻时间单调不增（严格倒序）",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

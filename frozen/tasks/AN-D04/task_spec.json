@@ -1,0 +1,48 @@
+{
+  "task_id": "AN-D04",
+  "split": "dev",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/position",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "rbac",
+    "multi_role",
+    "position"
+  ],
+  "nl_requirement": "验证岗位管理的角色写权限隔离：先以省级管理员（含 system:config）进入岗位管理页，新建一个现场岗位并刷新确认创建成功；再切换独立浏览器会话以库点管理员（无 system:config）访问岗位管理页，验证页面仅只读无写入口，且直接调用新增岗位写接口返回 403。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/position",
+  "roles_and_sessions": [
+    "province_admin",
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "province_admin（含 system:config）与 depot_admin（含 user:manage，无 system:config）双账号凭据"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-D04/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-D04/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "省级管理员进入 /personnel/position 新建一个岗位并刷新列表"
+    },
+    {
+      "id": "A2",
+      "description": "独立会话登录库点管理员检查岗位管理页只读状态及写接口 403 响应"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "省级管理员新建的岗位在刷新后可见且名称、编码准确"
+    },
+    {
+      "id": "R2",
+      "description": "库点管理员无新增/编辑写按钮（或提示只读权限），且直接 POST 新增岗位接口返回 403"
+    }
+  ]
+}

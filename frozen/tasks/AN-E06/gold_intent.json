@@ -1,0 +1,17 @@
+{
+  "task_id": "AN-E06",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "公告列表三条件交集筛选",
+      "role": "depot_admin",
+      "precondition": "预置目标公告及三类两两满足的干扰公告",
+      "action": "同时按状态=已发布、类型=收购公告、关键字=夏粮筛选",
+      "expected_result": "返回结果精确等于三条件交集，完整排除三类干扰公告",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

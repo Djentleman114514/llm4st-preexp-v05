@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E12",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "公告 A/B 初始正文基线",
+      "role": "depot_admin",
+      "precondition": "同库点存在草稿公告 A 与 B",
+      "action": "读取公告 A 和公告 B 的初始正文",
+      "expected_result": "记录 A、B 初始正文文本",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "公告 A 正文编辑持久化",
+      "role": "depot_admin",
+      "precondition": "已记录 U1 基线",
+      "action": "仅修改公告 A 正文保存并刷新读取 A",
+      "expected_result": "公告 A 正文更新为新文本",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "公告 B 跨对象不变性",
+      "role": "depot_admin",
+      "precondition": "U2 保存并刷新后",
+      "action": "读取公告 B 最新正文",
+      "expected_result": "公告 B 正文严格等于 U1 初始正文",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "object_consistency",
+      "from_unit": "U1",
+      "to_unit": "U3",
+      "constraint": "U2 仅修改 A，U3 读取的 B 正文必须严格等于 U1 初始值"
+    },
+    {
+      "dep_id": "D2",
+      "type": "temporal_order",
+      "from_unit": "U2",
+      "to_unit": "U3",
+      "constraint": "必须在 U2 保存刷新后核验 U3 不变性"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

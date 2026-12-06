@@ -1,0 +1,43 @@
+{
+  "task_id": "AN-E05",
+  "intent_units": [
+    {
+      "unit_id": "U1",
+      "object": "加号原因必填拦截",
+      "role": "depot_admin",
+      "precondition": "打开 online_used=6, online_quota=8 的加号弹窗",
+      "action": "设 online_delta=-1、调整原因留空点击确认调整",
+      "expected_result": "拦截提交并提示请填写调整原因",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U2",
+      "object": "配额缩减下界拒绝",
+      "role": "depot_admin",
+      "precondition": "online_used=6, online_quota=8",
+      "action": "填原因并设 online_delta=-4 点击确认调整",
+      "expected_result": "拒绝缩减至已预约数以下并给出错误提示",
+      "is_critical": true
+    },
+    {
+      "unit_id": "U3",
+      "object": "非法缩减后配额持久化不变",
+      "role": "depot_admin",
+      "precondition": "U1、U2 拦截完成后",
+      "action": "刷新页面读取目标日期 online_quota",
+      "expected_result": "online_quota 严格保持初始值 8",
+      "is_critical": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dep_id": "D1",
+      "type": "state_dependency",
+      "from_unit": "U2",
+      "to_unit": "U3",
+      "constraint": "U2 非法缩减被拒后，U3 刷新读出的 online_quota 必须仍等于初始值 8"
+    }
+  ],
+  "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",
+  "reviewed_by": []
+}

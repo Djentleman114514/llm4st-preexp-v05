@@ -1,0 +1,47 @@
+{
+  "task_id": "AN-E02",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/order",
+  "semantic_type": "basic_direct",
+  "family_relation": "unseen_family",
+  "tags": [
+    "order",
+    "search",
+    "detail"
+  ],
+  "nl_requirement": "以库点管理员登录进入承运单管理页，按目标车牌号查询承运单，验证列表中精准呈现对应车牌与农户姓名且不混入其他车牌；点击进入该承运单明细页，确认明细页展示的车牌号、农户姓名与净重（kg）与列表及种子单据一致。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/order",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "至少 2 条不同车牌的承运单，其中目标承运单含明确农户姓名与净重（kg）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E02/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E02/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "在 /booking/order 输入目标车牌号执行查询"
+    },
+    {
+      "id": "A2",
+      "description": "点击目标承运单进入明细页 /booking/order/:id"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "列表查询结果仅包含目标车牌记录且农户姓名准确，不混入其他车牌"
+    },
+    {
+      "id": "R2",
+      "description": "明细页展示的车牌号、农户姓名与净重（kg）与目标单据准确一致"
+    }
+  ]
+}

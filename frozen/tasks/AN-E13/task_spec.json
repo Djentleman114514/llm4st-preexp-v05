@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E13",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/booking/control",
+  "semantic_type": "cross_object_role",
+  "family_relation": "unseen_family",
+  "tags": [
+    "control",
+    "risk_freeze_linkage",
+    "negative_invariance"
+  ],
+  "nl_requirement": "以库点管理员进入预约管控页「风险事件」页签（默认筛选「待处置」；预置两条待处置风险事件 E1 对应当事人 P1、E2 对应当事人 P2）：先对 E1 点击「冻结」，在弹窗填写必填处置说明并点击「仍然冻结」；再对 E2 点击「确认」，在弹窗填写必填处置说明并点击「确认」；刷新页面后将风险事件状态筛选切换为「全部」，验证 E1 状态为「已冻结」、E2 状态为「已确认」；随后切换到「预约限制」页签（生效中），验证 P1 已新增生效中的预约限制，同时确认 P2 不在预约限制列表中。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "目标库点预置 2 条待处置（status=open）且绑定库点与当事人的风险事件：E1（当事人 P1）与 E2（当事人 P2），初始均无预约限制"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E13/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E13/reference.spec.mjs",
+  "in_e2_controlled": true,
+  "in_e32_dual_bug_subset": true,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "在风险事件页签对 E1 点冻结、填必填处置说明并点仍然冻结；对 E2 点确认、填必填处置说明并点确认"
+    },
+    {
+      "id": "A2",
+      "description": "刷新页面并将风险事件状态筛选切换为全部，核查 E1 与 E2 状态"
+    },
+    {
+      "id": "A3",
+      "description": "切换到预约限制（生效中）页签分别核查 P1 与 P2"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "刷新并切换状态筛选为全部后，E1 状态为已冻结、E2 状态为已确认"
+    },
+    {
+      "id": "R2",
+      "description": "预约限制（生效中）列表出现 P1 的限制记录"
+    },
+    {
+      "id": "R3",
+      "description": "预约限制（生效中）列表不包含 P2（确认风险不创建限制）"
+    }
+  ]
+}

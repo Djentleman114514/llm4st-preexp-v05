@@ -1,0 +1,47 @@
+{
+  "task_id": "AN-D01",
+  "split": "dev",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/login",
+  "semantic_type": "basic_direct",
+  "family_relation": "unseen_family",
+  "tags": [
+    "auth",
+    "validation",
+    "negative"
+  ],
+  "nl_requirement": "在登录页验证密码必填与错误密码拦截：先仅输入有效手机号、密码留空点击登录，确认页面拦截提交并提示密码必填且停留在 /login；随后输入该手机号与错误密码点击登录，确认登录失败并提示错误、停留在 /login 且未写入有效登录态。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/login",
+  "roles_and_sessions": [
+    "anonymous"
+  ],
+  "seed_requirements": [
+    "有效合成账号的手机号与正确密码（用于构造错误密码对照）"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-D01/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-D01/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "打开 /login，输入有效手机号并将密码留空后点击登录"
+    },
+    {
+      "id": "A2",
+      "description": "输入有效手机号与错误密码后点击登录"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "空密码提交时显示密码必填校验提示且 URL 停留在 /login"
+    },
+    {
+      "id": "R2",
+      "description": "错误密码提交后登录失败并显示错误提示、URL 停留在 /login 且未写入有效认证 token"
+    }
+  ]
+}

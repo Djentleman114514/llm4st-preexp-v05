@@ -1,0 +1,51 @@
+{
+  "task_id": "AN-D05",
+  "split": "dev",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/staff",
+  "semantic_type": "multi_condition_numeric",
+  "family_relation": "unseen_family",
+  "tags": [
+    "staff",
+    "multi_filter",
+    "reset"
+  ],
+  "nl_requirement": "以库点管理员登录进入员工管理页，先记录初始员工总数；组合选择指定现场岗位并输入目标员工姓名/手机号关键字点击查询，验证返回结果全部同时满足岗位与关键字条件且排除其他岗位干扰员工；随后点击重置，验证筛选项清空且员工总数恢复为初始值。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/staff",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "本库点预置多名不同岗位（如登记员、打卡员）和不同姓名/手机号的现场员工"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-D05/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-D05/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "进入 /personnel/staff 读取初始员工总数"
+    },
+    {
+      "id": "A2",
+      "description": "选择目标岗位并输入关键字点击查询"
+    },
+    {
+      "id": "A3",
+      "description": "点击重置恢复全部员工列表"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "组合查询结果非空且每条记录同时满足目标岗位与关键字条件，不含其他岗位干扰员工"
+    },
+    {
+      "id": "R2",
+      "description": "点击重置后筛选项清空且列表总数恢复为初始值"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "version": "v0.5-gate0-r2-audited",
+  "tasks": [
+    {
+      "task_id": "AN-D01",
+      "split": "dev",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/login",
+      "start_url": "${AINONG_FRONTEND_URL}/#/login",
+      "roles_and_sessions": [
+        "anonymous"
+      ],
+      "nl_requirement": "在登录页验证密码必填与错误密码拦截：先仅输入有效手机号、密码留空点击登录，确认页面拦截提交并提示密码必填且停留在 /login；随后输入该手机号与错误密码点击登录，确认登录失败并提示错误、停留在 /login 且未写入有效登录态。",
+      "page_context_path": "frozen/tasks/AN-D01/page_context.md"
+    },
+    {
+      "task_id": "AN-D02",
+      "split": "dev",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/station",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/station",
+      "roles_and_sessions": [
+        "province_admin"
+      ],
+      "nl_requirement": "以省级管理员登录进入收购网点管理页，记录初始网点总数；按城市「聊城市」、区县「东昌府区」及目标关键字联合查询，验证返回网点全部同时满足城市、区县与关键字三项条件且排除干扰网点；随后点击重置，验证筛选项清空且网点总数恢复为初始值。",
+      "page_context_path": "frozen/tasks/AN-D02/page_context.md"
+    },
+    {
+      "task_id": "AN-D03",
+      "split": "dev",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/checkin-rules",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/checkin-rules",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入打卡规则配置页，确认当前库点初始摄像头自动打卡方式为「仅预约车辆经过打卡」；切换为「所有车辆经过都不打卡」并点击保存打卡规则；刷新页面后确认选中的规则持久化为「所有车辆经过都不打卡」且页面展示对应暂停自动打卡的说明文案。",
+      "page_context_path": "frozen/tasks/AN-D03/page_context.md"
+    },
+    {
+      "task_id": "AN-D04",
+      "split": "dev",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/position",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/position",
+      "roles_and_sessions": [
+        "province_admin",
+        "depot_admin"
+      ],
+      "nl_requirement": "验证岗位管理的角色写权限隔离：先以省级管理员（含 system:config）进入岗位管理页，新建一个现场岗位并刷新确认创建成功；再切换独立浏览器会话以库点管理员（无 system:config）访问岗位管理页，验证页面仅只读无写入口，且直接调用新增岗位写接口返回 403。",
+      "page_context_path": "frozen/tasks/AN-D04/page_context.md"
+    },
+    {
+      "task_id": "AN-D05",
+      "split": "dev",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/staff",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/staff",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员登录进入员工管理页，先记录初始员工总数；组合选择指定现场岗位并输入目标员工姓名/手机号关键字点击查询，验证返回结果全部同时满足岗位与关键字条件且排除其他岗位干扰员工；随后点击重置，验证筛选项清空且员工总数恢复为初始值。",
+      "page_context_path": "frozen/tasks/AN-D05/page_context.md"
+    },
+    {
+      "task_id": "BS-D01",
+      "split": "dev",
+      "app": "bookstack",
+      "app_version": "WebTestPilot-BookStack",
+      "route": "/",
+      "start_url": "${BOOKSTACK_URL}",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "nl_requirement": "登录 BookStack 后先记录仪表盘「My Recently Viewed」的初始有序列表；进入「Shelves」点击目标书架「Shelf」浏览后返回仪表盘，验证「Shelf」变为「My Recently Viewed」第一项，且其余原有条目的相对顺序保持不变。",
+      "page_context_path": "frozen/tasks/BS-D01/page_context.md"
+    },
+    {
+      "task_id": "AN-E01",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/login",
+      "start_url": "${AINONG_FRONTEND_URL}/#/login",
+      "roles_and_sessions": [
+        "disabled_user"
+      ],
+      "nl_requirement": "在登录页使用已停用账号（is_active=False）和其原正确密码尝试登录，验证登录被拒绝并给出失败提示、页面停留在 /login，且随后直接导航至受保护页面 /#/booking/order 时被路由守卫重定向回 /login。",
+      "page_context_path": "frozen/tasks/AN-E01/page_context.md"
+    },
+    {
+      "task_id": "AN-E02",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/order",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/order",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员登录进入承运单管理页，按目标车牌号查询承运单，验证列表中精准呈现对应车牌与农户姓名且不混入其他车牌；点击进入该承运单明细页，确认明细页展示的车牌号、农户姓名与净重（kg）与列表及种子单据一致。",
+      "page_context_path": "frozen/tasks/AN-E02/page_context.md"
+    },
+    {
+      "task_id": "AN-E03",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/staff",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/staff",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员登录进入员工管理页，点击新增员工，填写新的 11 位手机号、真实姓名并选择现场岗位后保存；刷新页面并按该手机号搜索，验证新员工持久存在、手机号、真实姓名、所选岗位与所属收储点均准确展示。",
+      "page_context_path": "frozen/tasks/AN-E03/page_context.md"
+    },
+    {
+      "task_id": "BS-E04",
+      "split": "eval",
+      "app": "bookstack",
+      "app_version": "WebTestPilot-BookStack",
+      "route": "/",
+      "start_url": "${BOOKSTACK_URL}",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "nl_requirement": "登录 BookStack 后先在仪表盘「Recent Activity」记录「Page Template」的操作用户与时间戳；随后打开「Page Template」页面查看右侧「Details」元数据，验证其创建者与时间戳与仪表盘活动记录一致。",
+      "page_context_path": "frozen/tasks/BS-E04/page_context.md"
+    },
+    {
+      "task_id": "AN-E04",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/quota",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/quota",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员登录进入每日放号页，先记录目标日期 D1 的初始线上配额与现场配额，以及另一日期 D2 的初始线上配额；对 D1 点击「加号」，填写线上号增量 +5、现场号增量 0 和调整原因后点击确认调整；刷新页面，验证 D1 线上配额严格等于初始值 +5、D1 现场配额不变、D2 线上配额不变，且打开 D1 的「流水」抽屉能看到对应 +5 调整记录与调整原因。",
+      "page_context_path": "frozen/tasks/AN-E04/page_context.md"
+    },
+    {
+      "task_id": "AN-E05",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/quota",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/quota",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入每日放号页，找到已预约线上数 online_used=6、线上配额 online_quota=8 的目标日期记录：先打开「加号」弹窗，填 online_delta=-1 但留空调整原因点击确认调整，验证前端拦截提交并提示「请填写调整原因」；再填写调整原因并把 online_delta 设为 -4（使结果 4 < 已预约数 6）点击确认调整，验证请求被拒绝/提示不可减到已预约数以下，刷新页面确认 online_quota 严格保持为 8。",
+      "page_context_path": "frozen/tasks/AN-E05/page_context.md"
+    },
+    {
+      "task_id": "AN-E06",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/announcement",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入公告管理页（页面拉取列表并在前端按条件过滤；种子预置目标公告及三类两两满足的干扰公告），依次组合选择状态「已发布」、类型「收购公告」并输入关键字「夏粮」，验证列表精准展示目标公告：每条结果同时满足状态=已发布、类型=收购公告、标题或来源包含「夏粮」，且所有干扰公告均被排除。",
+      "page_context_path": "frozen/tasks/AN-E06/page_context.md"
+    },
+    {
+      "task_id": "AN-E07",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/enterprise-customers",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/enterprise-customers",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入企业客户页：先点击「新增企业」输入企业名与非法长度（非 18 位）统一社会信用代码点击保存，验证前端警告提示并拦截建档；随后先查看并记录同库点企业 B 的当前年度售粮上限与每日预约车次上限，再对企业 A 点击「查看及配置」，将年度售粮上限改为 500 吨、每日预约车次上限改为 8 车并保存；刷新页面分别核对企业 A 两项限额精确持久化为 500 和 8，且企业 B 两项限额保持初始值不变。",
+      "page_context_path": "frozen/tasks/AN-E07/page_context.md"
+    },
+    {
+      "task_id": "BS-E03",
+      "split": "eval",
+      "app": "bookstack",
+      "app_version": "WebTestPilot-BookStack",
+      "route": "/user/admin",
+      "start_url": "${BOOKSTACK_URL}",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "nl_requirement": "登录 BookStack 打开当前用户个人主页，记录「Created Content」中的 Pages 统计数字，并查询该用户实际创建的全部页面列表，验证实际页面条目总数与个人主页 Pages 统计数字严格相等。",
+      "page_context_path": "frozen/tasks/BS-E03/page_context.md"
+    },
+    {
+      "task_id": "AN-E08",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/announcement",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+      "roles_and_sessions": [
+        "depot_admin_creator",
+        "city_admin_reviewer"
+      ],
+      "nl_requirement": "验证公告「草稿 → 提交审核 → 审核发布 → 撤回回草稿」完整状态机：会话 1 以创建人（depot_admin_creator）登录进入公告管理页，确认目标公告初始为「草稿」且可见「编辑」与「提交审核」按钮，点击「提交审核」并刷新验证变为「待审核」且编辑/撤回按钮均不可见；独立会话 2 以审核员（city_admin_reviewer）登录对该待审核公告点击「通过」确认发布；回到会话 1 刷新，验证状态变为「已发布」、编辑按钮隐藏且出现「撤回」按钮；再由会话 1 点击「撤回」并刷新，验证状态回到「草稿」且重新恢复「编辑」与「提交审核」按钮。",
+      "page_context_path": "frozen/tasks/AN-E08/page_context.md"
+    },
+    {
+      "task_id": "AN-E09",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/queue",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/queue",
+      "roles_and_sessions": [
+        "staff_register"
+      ],
+      "nl_requirement": "以同库点登记员（staff_register，具备 register:handle 权限）登录进入排队调度页，先记录排队中车辆 V1 和 V2 的初始状态与过号次数；对 V1 先点击「叫号」确认状态变为已叫号，再对 V1 点击「过号」并刷新页面，验证 V1 过号次数严格等于初始值 +1，且 V2 的状态与过号次数保持不变。",
+      "page_context_path": "frozen/tasks/AN-E09/page_context.md"
+    },
+    {
+      "task_id": "AN-E10",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/control",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入预约管控页切换到「爽约记录」页签，先记录初始爽约条数；点击「人工标记爽约」，填入必填的预约单数字 ID、选填关联的承运单数字 ID、选择爽约原因「未到场」并填写必填说明后点击「确认标记」；刷新页面验证爽约记录总数严格等于初始值 +1，且新增记录准确展示目标承运单号、判定方式为「人工」、爽约原因为「未到场」。",
+      "page_context_path": "frozen/tasks/AN-E10/page_context.md"
+    },
+    {
+      "task_id": "AN-E11",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/control",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入预约管控页「预约限制」页签（默认筛选「生效中」），确认存在受限用户 U1 和 U2；仅对 U1 点击「解除」，在弹出的确认输入框中填写必填解除原因后点击「确认解除」；刷新页面后验证在「生效中」筛选下 U1 已消失而 U2 仍在生效中；切换筛选为「全部（含已解除/已过期）」后可看到 U1 状态变为「已解除」。",
+      "page_context_path": "frozen/tasks/AN-E11/page_context.md"
+    },
+    {
+      "task_id": "AN-E16",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/permission",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/permission",
+      "roles_and_sessions": [
+        "province_admin"
+      ],
+      "nl_requirement": "以省级管理员进入角色权限配置页，在左侧选中目标测试岗位，记录初始已选权限数 N 并确认「还原」「保存」初始处于禁用态；勾选 1 项未选权限后确认出现「（有未保存的改动）」、已选数变为 N+1 且「还原」「保存」启用；先点击「还原」验证已选数回到 N 且改动提示消失；再次勾选该权限并点击「保存」，刷新页面重新选中该岗位，验证该权限持久勾选且已选数为 N+1。",
+      "page_context_path": "frozen/tasks/AN-E16/page_context.md"
+    },
+    {
+      "task_id": "BS-E02",
+      "split": "eval",
+      "app": "bookstack",
+      "app_version": "WebTestPilot-BookStack",
+      "route": "/",
+      "start_url": "${BOOKSTACK_URL}",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "nl_requirement": "登录 BookStack 后打开仪表盘「Recent Activity」全量活动列表，提取全部活动条目的时间戳，验证列表包含至少 2 条活动记录且严格按时间由近到远（倒序）单调排列，不存在后一条比前一条更新的乱序项。",
+      "page_context_path": "frozen/tasks/BS-E02/page_context.md"
+    },
+    {
+      "task_id": "AN-E12",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/announcement",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入公告管理页（存在两条草稿公告 A 与 B），先打开详情或编辑窗记录公告 A 与公告 B 的初始正文；仅编辑公告 A 的正文为新文本并保存，刷新页面后分别核验公告 A 正文持久化更新为新文本，同时公告 B 的正文与修改前初始值完全一致（B_after == B_before）。",
+      "page_context_path": "frozen/tasks/AN-E12/page_context.md"
+    },
+    {
+      "task_id": "AN-E13",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/booking/control",
+      "start_url": "${AINONG_FRONTEND_URL}/#/booking/control",
+      "roles_and_sessions": [
+        "depot_admin"
+      ],
+      "nl_requirement": "以库点管理员进入预约管控页「风险事件」页签（默认筛选「待处置」；预置两条待处置风险事件 E1 对应当事人 P1、E2 对应当事人 P2）：先对 E1 点击「冻结」，在弹窗填写必填处置说明并点击「仍然冻结」；再对 E2 点击「确认」，在弹窗填写必填处置说明并点击「确认」；刷新页面后将风险事件状态筛选切换为「全部」，验证 E1 状态为「已冻结」、E2 状态为「已确认」；随后切换到「预约限制」页签（生效中），验证 P1 已新增生效中的预约限制，同时确认 P2 不在预约限制列表中。",
+      "page_context_path": "frozen/tasks/AN-E13/page_context.md"
+    },
+    {
+      "task_id": "AN-E14",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/config/announcement",
+      "start_url": "${AINONG_FRONTEND_URL}/#/config/announcement",
+      "roles_and_sessions": [
+        "depot_admin_creator",
+        "city_admin_reviewer"
+      ],
+      "nl_requirement": "验证公告审核「创建人不能审自己」及跨角色审批：会话 1 以创建人账号（同时具管理与审核权限）将自己创建的草稿公告点击「提交审核」后刷新，验证会话 1 中该待审核公告不显示「通过/驳回」按钮（显示「待他人审核」）；随后在独立会话 2 以另一审核员账号登录进入公告管理页，对该公告点击「通过」确认，刷新后验证会话 2 与会话 1 中该公告状态均变为「已发布」。",
+      "page_context_path": "frozen/tasks/AN-E14/page_context.md"
+    },
+    {
+      "task_id": "AN-E15",
+      "split": "eval",
+      "app": "ainong",
+      "app_version": "AiNong@4632353f",
+      "route": "/personnel/admin-account",
+      "start_url": "${AINONG_FRONTEND_URL}/#/personnel/admin-account",
+      "roles_and_sessions": [
+        "city_admin",
+        "depot_admin_target"
+      ],
+      "nl_requirement": "以市级管理员在会话 1 进入下级账号管理页，定位目标收储点管理员账号点击「重置密码」，在弹窗中依次填写「你的密码」（当前市级管理员本人密码）、至少 8 位的新密码及确认新密码，点击「确认重置」提交成功；随后在独立浏览器会话 2 打开登录页，先用该下级账号的原旧密码登录验证被拒绝并停留在 /login，再用新密码登录验证成功进入后台。",
+      "page_context_path": "frozen/tasks/AN-E15/page_context.md"
+    },
+    {
+      "task_id": "BS-E01",
+      "split": "eval",
+      "app": "bookstack",
+      "app_version": "WebTestPilot-BookStack",
+      "route": "/",
+      "start_url": "${BOOKSTACK_URL}",
+      "roles_and_sessions": [
+        "bookstack_admin"
+      ],
+      "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
+      "page_context_path": "frozen/tasks/BS-E01/page_context.md"
+    }
+  ]
+}

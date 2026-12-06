@@ -1,0 +1,47 @@
+{
+  "task_id": "AN-E03",
+  "split": "eval",
+  "app": "ainong",
+  "app_version": "AiNong@4632353f",
+  "route": "/personnel/staff",
+  "semantic_type": "basic_direct",
+  "family_relation": "unseen_family",
+  "tags": [
+    "staff",
+    "crud",
+    "persistence"
+  ],
+  "nl_requirement": "以库点管理员登录进入员工管理页，点击新增员工，填写新的 11 位手机号、真实姓名并选择现场岗位后保存；刷新页面并按该手机号搜索，验证新员工持久存在、手机号、真实姓名、所选岗位与所属收储点均准确展示。",
+  "start_url": "${AINONG_FRONTEND_URL}/#/personnel/staff",
+  "roles_and_sessions": [
+    "depot_admin"
+  ],
+  "seed_requirements": [
+    "库点管理员账号（含 user:manage）及可用现场岗位选项"
+  ],
+  "reset_cmd": "bash shared/ainong_reset.sh",
+  "page_context_path": "frozen/tasks/AN-E03/page_context.md",
+  "reference_script_path": "frozen/tasks/AN-E03/reference.spec.mjs",
+  "in_e2_controlled": false,
+  "in_e32_dual_bug_subset": false,
+  "required_actions": [
+    {
+      "id": "A1",
+      "description": "打开新增员工弹窗填写新手机号、姓名、岗位并点击确定"
+    },
+    {
+      "id": "A2",
+      "description": "刷新页面后按新建员工手机号搜索"
+    }
+  ],
+  "required_assertions": [
+    {
+      "id": "R1",
+      "description": "新增员工提交保存成功无报错"
+    },
+    {
+      "id": "R2",
+      "description": "刷新并搜索后列表中存在该员工，手机号、姓名、岗位与所属收储点均与提交一致"
+    }
+  ]
+}
