@@ -16,6 +16,7 @@ if [[ -z "${LLM4ST_BOOKSTACK_ENV_DIR:-}" ]]; then
         git -C "$upstream" fetch --depth=1 origin "$pinned"
     fi
     git -C "$upstream" checkout -q --detach "$pinned"
+    git -C "$upstream" submodule update --init --depth 1 benchmark
     export LLM4ST_BOOKSTACK_ENV_DIR="$upstream/benchmark/bookstack/environment"
 fi
 export LLM4ST_DOCKER_CONTEXT="${LLM4ST_DOCKER_CONTEXT:-$(docker context show)}"
