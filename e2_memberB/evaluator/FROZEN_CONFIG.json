@@ -58,8 +58,21 @@
     "e2_memberB/evaluator/llm_client.py": "2552d2b83511d89e4e1238e9ab1ee069e6acc96a827181daa3ffb355715483b6",
     "e2_memberB/evaluator/e2_evaluators.py": "c605bc9ae498412988123e55812f159215ac705171e86f95f3cfd5646750526c",
     "e2_memberB/evaluator/e2d_evaluator.py": "45f2a94ef18396ab9bef17d1d5a8a73b7fee36978398aac36afb76661c8a2057",
-    "e2_memberB/evaluator/run_batch.py": "3568b7bb6a36911f31a060f72063bdc2c3c728b4dd94da1eb5840dbbef9b1494",
-    "e2_memberB/evaluator/metrics_e2.py": "8ea11bc74b4e0444885aa704afb6009be040018dde82c5e714297e9c96033ec8",
+    "e2_memberB/evaluator/schema_validator.py": "50d3ffa8f012618cf1e4622e084bb00db3c6864756910f3114e4b1c4846b3673",
+    "e2_memberB/evaluator/run_batch.py": "f8b19d8d40c498257c82098cca09ed18541e9441d71f698556c78de97dd69eff",
+    "e2_memberB/evaluator/metrics_e2.py": "7772c0ef7f1cee79ef299b3488a03700a9d943bdf340b5012f64bded34bc41d7"
+  },
+  "frozen_evaluator_core_sha256": {
+    "e2_memberB/evaluator/ast_slicer.mjs": "a61d169561da295de4942555bdbdd7d0fdbafe67b190cba9a86876822fd32c4a",
+    "e2_memberB/evaluator/anti_leakage.py": "d253329e3dbec218aacf46e1773a38990bd59dddf612aa8ffbc106d7bb7104e6",
+    "e2_memberB/evaluator/llm_client.py": "2552d2b83511d89e4e1238e9ab1ee069e6acc96a827181daa3ffb355715483b6",
+    "e2_memberB/evaluator/e2_evaluators.py": "c605bc9ae498412988123e55812f159215ac705171e86f95f3cfd5646750526c",
+    "e2_memberB/evaluator/e2d_evaluator.py": "45f2a94ef18396ab9bef17d1d5a8a73b7fee36978398aac36afb76661c8a2057",
     "e2_memberB/evaluator/schema_validator.py": "50d3ffa8f012618cf1e4622e084bb00db3c6864756910f3114e4b1c4846b3673"
-  }
+  },
+  "harness_and_metrics_sha256": {
+    "e2_memberB/evaluator/run_batch.py": "f8b19d8d40c498257c82098cca09ed18541e9441d71f698556c78de97dd69eff",
+    "e2_memberB/evaluator/metrics_e2.py": "7772c0ef7f1cee79ef299b3488a03700a9d943bdf340b5012f64bded34bc41d7"
+  },
+  "post_audit_harness_note": "2026-12-06 post-audit hardening updated only run_batch.py (run_record reconciliation/dedup & replay_clean_pass sync) and metrics_e2.py (strict completeness check, dual any_overlap/exact_set type match, tol=3/5 localization & non-smoke subset). All 6 frozen evaluator core files remain bit-for-bit unchanged."
 }

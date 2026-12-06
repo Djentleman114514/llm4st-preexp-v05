@@ -2,6 +2,7 @@
   "dataset_kind": "controlled",
   "manifest": "e2_memberB/controlled_scripts/manifest.json",
   "model_dir": "deepseek-flash__think_off",
+  "excluded_tasks": [],
   "original_tasks": [
     "AN-E06",
     "AN-E07",
@@ -11,11 +12,16 @@
     "BS-E02"
   ],
   "total_manifest_scripts": 30,
+  "all_methods_complete": true,
   "methods": {
     "E2-A": {
       "method": "E2-A",
       "model": "rule-static-v1",
+      "expected_scripts": 30,
       "evaluated_scripts": 30,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
       "num_original_tasks": 6,
       "micro_deviation_detection": {
         "tp": 11,
@@ -82,11 +88,46 @@
         "total": 18,
         "rate": 0.3889
       },
+      "fault_type_any_overlap_rate": {
+        "hits": 7,
+        "total": 18,
+        "rate": 0.3889
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 7,
+        "total": 18,
+        "rate": 0.3889,
+        "extra_tag_scripts": 0
+      },
       "localization_accuracy": {
         "hits": 9,
         "total": 18,
-        "rate": 0.5
+        "rate": 0.5,
+        "tolerance_lines": 3
       },
+      "localization_accuracy_tol5": {
+        "hits": 10,
+        "total": 18,
+        "rate": 0.5556,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 4,
+          "tol3_rate": 0.6667,
+          "tol5_hits": 4,
+          "tol5_rate": 0.6667,
+          "total": 6
+        },
+        "faulty_code": {
+          "tol3_hits": 5,
+          "tol3_rate": 0.4167,
+          "tol5_hits": 6,
+          "tol5_rate": 0.5,
+          "total": 12
+        }
+      },
+      "oob_gt_spans": [],
       "slicing_missed_warning_rate": {
         "flagged": 0,
         "total": 30,
@@ -105,8 +146,8 @@
         }
       },
       "cost_and_latency": {
-        "total_wall_ms": 5493.6,
-        "mean_wall_ms": 183.1,
+        "total_wall_ms": 5507.8,
+        "mean_wall_ms": 183.6,
         "input_tokens": 0,
         "cached_input_tokens": 0,
         "cache_hit_ratio": 0.0,
@@ -181,7 +222,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -194,7 +238,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -211,7 +258,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -228,7 +278,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -245,7 +298,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -260,7 +316,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -275,7 +334,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -292,7 +354,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -309,7 +374,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -326,7 +394,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -339,7 +410,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -352,7 +426,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -369,7 +446,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -384,7 +464,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -401,7 +484,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -414,7 +500,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -427,7 +516,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -442,7 +534,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -457,7 +552,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -474,7 +572,10 @@
           ],
           "overall_semantic_score": 0.8667,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -487,7 +588,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -500,7 +604,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -517,7 +624,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -532,7 +642,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -549,7 +662,10 @@
           ],
           "overall_semantic_score": 0.7,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": false,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -562,7 +678,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -575,7 +694,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -590,7 +712,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -605,7 +730,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -620,7 +748,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         }
       ]
@@ -628,32 +759,36 @@
     "E2-B": {
       "method": "E2-B",
       "model": "deepseek-flash",
+      "expected_scripts": 30,
       "evaluated_scripts": 30,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
       "num_original_tasks": 6,
       "micro_deviation_detection": {
-        "tp": 17,
+        "tp": 16,
         "fp": 0,
-        "fn": 1,
+        "fn": 2,
         "precision": 1.0,
-        "recall": 0.9444,
-        "f1": 0.9714,
+        "recall": 0.8889,
+        "f1": 0.9412,
         "tn": 12,
-        "accuracy": 0.9667
+        "accuracy": 0.9333
       },
       "task_macro_deviation_detection": {
         "num_tasks": 6,
         "precision": 1.0,
-        "recall": 0.9444,
-        "f1": 0.9667
+        "recall": 0.8889,
+        "f1": 0.9333
       },
       "per_deviation_type_f1": {
         "assertion_missing": {
           "tp": 6,
-          "fp": 9,
+          "fp": 8,
           "fn": 0,
-          "precision": 0.4,
+          "precision": 0.4286,
           "recall": 1.0,
-          "f1": 0.5714
+          "f1": 0.6
         },
         "object_mismatch": {
           "tp": 6,
@@ -672,12 +807,12 @@
           "f1": 0.5
         },
         "temporal_order_error": {
-          "tp": 3,
-          "fp": 2,
-          "fn": 0,
-          "precision": 0.6,
-          "recall": 1.0,
-          "f1": 0.75
+          "tp": 2,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.4,
+          "recall": 0.6667,
+          "f1": 0.5
         }
       },
       "correct_ref_acceptance": {
@@ -691,15 +826,50 @@
         "rate": 1.0
       },
       "fault_type_match_rate": {
-        "hits": 17,
-        "total": 18,
-        "rate": 0.9444
-      },
-      "localization_accuracy": {
         "hits": 16,
         "total": 18,
         "rate": 0.8889
       },
+      "fault_type_any_overlap_rate": {
+        "hits": 16,
+        "total": 18,
+        "rate": 0.8889
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 4,
+        "total": 18,
+        "rate": 0.2222,
+        "extra_tag_scripts": 12
+      },
+      "localization_accuracy": {
+        "hits": 16,
+        "total": 18,
+        "rate": 0.8889,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 16,
+        "total": 18,
+        "rate": 0.8889,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 6,
+          "tol3_rate": 1.0,
+          "tol5_hits": 6,
+          "tol5_rate": 1.0,
+          "total": 6
+        },
+        "faulty_code": {
+          "tol3_hits": 10,
+          "tol3_rate": 0.8333,
+          "tol5_hits": 10,
+          "tol5_rate": 0.8333,
+          "total": 12
+        }
+      },
+      "oob_gt_spans": [],
       "slicing_missed_warning_rate": {
         "flagged": 0,
         "total": 30,
@@ -707,25 +877,25 @@
       },
       "by_family_relation": {
         "unseen_family": {
-          "tp": 17,
+          "tp": 16,
           "fp": 0,
-          "fn": 1,
+          "fn": 2,
           "tn": 12,
           "n": 30,
           "precision": 1.0,
-          "recall": 0.9444,
-          "f1": 0.9714
+          "recall": 0.8889,
+          "f1": 0.9412
         }
       },
       "cost_and_latency": {
-        "total_wall_ms": 55722.7,
-        "mean_wall_ms": 1857.4,
-        "input_tokens": 94776,
+        "total_wall_ms": 55592.3,
+        "mean_wall_ms": 1853.1,
+        "input_tokens": 94767,
         "cached_input_tokens": 63231,
         "cache_hit_ratio": 0.6672,
-        "output_tokens": 12801,
+        "output_tokens": 12739,
         "reasoning_output_tokens": 0,
-        "estimated_cost_cny": 0.036239
+        "estimated_cost_cny": 0.036141
       },
       "per_task": {
         "AN-E06": {
@@ -747,13 +917,13 @@
           "f1": 1.0
         },
         "AN-E08": {
-          "tp": 3,
+          "tp": 2,
           "fp": 0,
-          "fn": 0,
+          "fn": 1,
           "tn": 2,
           "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "recall": 0.6667,
+          "f1": 0.8
         },
         "AN-E09": {
           "tp": 3,
@@ -794,7 +964,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -807,7 +980,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -825,7 +1001,10 @@
           ],
           "overall_semantic_score": 0.4333,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -842,7 +1021,10 @@
           ],
           "overall_semantic_score": 0.7667,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -860,7 +1042,10 @@
           ],
           "overall_semantic_score": 0.825,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -873,7 +1058,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -886,7 +1074,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -903,7 +1094,10 @@
           ],
           "overall_semantic_score": 0.7333,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -921,7 +1115,10 @@
           ],
           "overall_semantic_score": 0.1,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -936,7 +1133,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -949,7 +1149,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -962,7 +1165,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -981,7 +1187,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -999,7 +1208,10 @@
           ],
           "overall_semantic_score": 0.2,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1018,7 +1230,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1031,7 +1246,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1044,7 +1262,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1062,7 +1283,10 @@
           ],
           "overall_semantic_score": 0.7333,
           "type_hit": true,
-          "loc_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1079,7 +1303,10 @@
           ],
           "overall_semantic_score": 0.6,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1097,7 +1324,10 @@
           ],
           "overall_semantic_score": 0.825,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1110,7 +1340,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1123,7 +1356,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1140,7 +1376,10 @@
           ],
           "overall_semantic_score": 0.52,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1154,11 +1393,15 @@
           ],
           "pred_dev_types": [
             "assertion_missing",
-            "object_mismatch"
+            "object_mismatch",
+            "temporal_order_error"
           ],
-          "overall_semantic_score": 0.6167,
+          "overall_semantic_score": 0.58,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1166,17 +1409,17 @@
           "script_id": "AN-E08_05_temporal_order_error",
           "sample_class": "temporal_order_error",
           "gt_has_dev": true,
-          "pred_has_dev": true,
+          "pred_has_dev": false,
           "gt_dev_types": [
             "temporal_order_error"
           ],
-          "pred_dev_types": [
-            "assertion_missing",
-            "temporal_order_error"
-          ],
-          "overall_semantic_score": 0.74,
-          "type_hit": true,
-          "loc_hit": true,
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1189,7 +1432,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1202,7 +1448,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1220,7 +1469,10 @@
           ],
           "overall_semantic_score": 0.66,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1240,7 +1492,10 @@
           ],
           "overall_semantic_score": 0.6,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1258,7 +1513,10 @@
           ],
           "overall_semantic_score": 0.7667,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         }
       ]
@@ -1266,7 +1524,11 @@
     "E2-C": {
       "method": "E2-C",
       "model": "deepseek-flash",
+      "expected_scripts": 30,
       "evaluated_scripts": 30,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
       "num_original_tasks": 6,
       "micro_deviation_detection": {
         "tp": 18,
@@ -1333,11 +1595,46 @@
         "total": 18,
         "rate": 0.4444
       },
-      "localization_accuracy": {
-        "hits": 16,
+      "fault_type_any_overlap_rate": {
+        "hits": 8,
         "total": 18,
-        "rate": 0.8889
+        "rate": 0.4444
       },
+      "fault_type_exact_set_rate": {
+        "hits": 6,
+        "total": 18,
+        "rate": 0.3333,
+        "extra_tag_scripts": 2
+      },
+      "localization_accuracy": {
+        "hits": 17,
+        "total": 18,
+        "rate": 0.9444,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 17,
+        "total": 18,
+        "rate": 0.9444,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 5,
+          "tol3_rate": 0.8333,
+          "tol5_hits": 5,
+          "tol5_rate": 0.8333,
+          "total": 6
+        },
+        "faulty_code": {
+          "tol3_hits": 12,
+          "tol3_rate": 1.0,
+          "tol5_hits": 12,
+          "tol5_rate": 1.0,
+          "total": 12
+        }
+      },
+      "oob_gt_spans": [],
       "slicing_missed_warning_rate": {
         "flagged": 0,
         "total": 30,
@@ -1356,14 +1653,14 @@
         }
       },
       "cost_and_latency": {
-        "total_wall_ms": 116045.4,
-        "mean_wall_ms": 3868.2,
-        "input_tokens": 131945,
-        "cached_input_tokens": 45676,
-        "cache_hit_ratio": 0.3462,
-        "output_tokens": 59837,
+        "total_wall_ms": 116563.9,
+        "mean_wall_ms": 3885.5,
+        "input_tokens": 131910,
+        "cached_input_tokens": 49260,
+        "cache_hit_ratio": 0.3734,
+        "output_tokens": 59577,
         "reasoning_output_tokens": 0,
-        "estimated_cost_cny": 0.133806
+        "estimated_cost_cny": 0.131678
       },
       "per_task": {
         "AN-E06": {
@@ -1434,7 +1731,10 @@
           ],
           "overall_semantic_score": 0.4375,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1449,7 +1749,10 @@
           ],
           "overall_semantic_score": 0.4375,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1466,7 +1769,10 @@
           ],
           "overall_semantic_score": 0.4375,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1483,7 +1789,10 @@
           ],
           "overall_semantic_score": 0.625,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1500,7 +1809,10 @@
           ],
           "overall_semantic_score": 0.4375,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1515,7 +1827,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1530,7 +1845,10 @@
           ],
           "overall_semantic_score": 0.75,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1547,7 +1865,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1564,7 +1885,10 @@
           ],
           "overall_semantic_score": 0.4167,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1583,7 +1907,10 @@
           ],
           "overall_semantic_score": 0.2667,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1598,7 +1925,10 @@
           ],
           "overall_semantic_score": 0.4,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1613,7 +1943,10 @@
           ],
           "overall_semantic_score": 0.4,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1630,7 +1963,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1647,7 +1983,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1664,7 +2003,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1677,7 +2019,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1692,7 +2037,10 @@
           ],
           "overall_semantic_score": 0.85,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1709,7 +2057,10 @@
           ],
           "overall_semantic_score": 0.45,
           "type_hit": true,
-          "loc_hit": false,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1727,7 +2078,10 @@
           ],
           "overall_semantic_score": 0.51,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1744,7 +2098,10 @@
           ],
           "overall_semantic_score": 0.55,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1757,7 +2114,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1772,7 +2132,10 @@
           ],
           "overall_semantic_score": 0.85,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1789,7 +2152,10 @@
           ],
           "overall_semantic_score": 0.25,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1804,9 +2170,12 @@
           "pred_dev_types": [
             "assertion_missing"
           ],
-          "overall_semantic_score": 0.4,
+          "overall_semantic_score": 0.7,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1821,9 +2190,12 @@
           "pred_dev_types": [
             "assertion_missing"
           ],
-          "overall_semantic_score": 0.85,
+          "overall_semantic_score": 0.7,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1838,7 +2210,10 @@
           ],
           "overall_semantic_score": 0.8125,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1853,7 +2228,10 @@
           ],
           "overall_semantic_score": 0.8125,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -1870,7 +2248,10 @@
           ],
           "overall_semantic_score": 0.5625,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -1888,7 +2269,10 @@
           ],
           "overall_semantic_score": 0.45,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -1905,7 +2289,10 @@
           ],
           "overall_semantic_score": 0.4375,
           "type_hit": false,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         }
       ]
@@ -1913,7 +2300,11 @@
     "E2-D": {
       "method": "E2-D",
       "model": "deepseek-flash",
+      "expected_scripts": 30,
       "evaluated_scripts": 30,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
       "num_original_tasks": 6,
       "micro_deviation_detection": {
         "tp": 18,
@@ -1980,11 +2371,46 @@
         "total": 18,
         "rate": 1.0
       },
-      "localization_accuracy": {
-        "hits": 17,
+      "fault_type_any_overlap_rate": {
+        "hits": 18,
         "total": 18,
-        "rate": 0.9444
+        "rate": 1.0
       },
+      "fault_type_exact_set_rate": {
+        "hits": 4,
+        "total": 18,
+        "rate": 0.2222,
+        "extra_tag_scripts": 14
+      },
+      "localization_accuracy": {
+        "hits": 18,
+        "total": 18,
+        "rate": 1.0,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 18,
+        "total": 18,
+        "rate": 1.0,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 6,
+          "tol3_rate": 1.0,
+          "tol5_hits": 6,
+          "tol5_rate": 1.0,
+          "total": 6
+        },
+        "faulty_code": {
+          "tol3_hits": 12,
+          "tol3_rate": 1.0,
+          "tol5_hits": 12,
+          "tol5_rate": 1.0,
+          "total": 12
+        }
+      },
+      "oob_gt_spans": [],
       "slicing_missed_warning_rate": {
         "flagged": 0,
         "total": 30,
@@ -2003,14 +2429,14 @@
         }
       },
       "cost_and_latency": {
-        "total_wall_ms": 177769.7,
-        "mean_wall_ms": 5925.7,
-        "input_tokens": 189166,
-        "cached_input_tokens": 84352,
-        "cache_hit_ratio": 0.4459,
-        "output_tokens": 49516,
+        "total_wall_ms": 177615.1,
+        "mean_wall_ms": 5920.5,
+        "input_tokens": 189132,
+        "cached_input_tokens": 88448,
+        "cache_hit_ratio": 0.4677,
+        "output_tokens": 49437,
         "reasoning_output_tokens": 0,
-        "estimated_cost_cny": 0.128368
+        "estimated_cost_cny": 0.126266
       },
       "per_task": {
         "AN-E06": {
@@ -2079,7 +2505,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2092,7 +2521,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2110,7 +2542,10 @@
           ],
           "overall_semantic_score": 0.75,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2127,7 +2562,10 @@
           ],
           "overall_semantic_score": 0.5667,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2145,7 +2583,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2158,7 +2599,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2171,7 +2615,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2189,7 +2636,10 @@
           ],
           "overall_semantic_score": 0.7333,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2208,7 +2658,10 @@
           ],
           "overall_semantic_score": 0.0,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2225,7 +2678,10 @@
           ],
           "overall_semantic_score": 0.8,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2238,7 +2694,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2251,7 +2710,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2269,7 +2731,10 @@
           ],
           "overall_semantic_score": 0.7667,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2288,7 +2753,10 @@
           ],
           "overall_semantic_score": 0.5,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2307,7 +2775,10 @@
           ],
           "overall_semantic_score": 0.575,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2320,7 +2791,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2333,7 +2807,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2353,7 +2830,10 @@
           ],
           "overall_semantic_score": 0.6,
           "type_hit": true,
-          "loc_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2372,7 +2852,10 @@
           ],
           "overall_semantic_score": 0.4,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2389,7 +2872,10 @@
           ],
           "overall_semantic_score": 0.85,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2402,7 +2888,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2415,7 +2904,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2433,7 +2925,10 @@
           ],
           "overall_semantic_score": 0.52,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2452,7 +2947,10 @@
           ],
           "overall_semantic_score": 0.48,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2469,7 +2967,10 @@
           ],
           "overall_semantic_score": 0.76,
           "type_hit": true,
+          "type_exact_hit": true,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2482,7 +2983,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2495,7 +2999,10 @@
           "pred_dev_types": [],
           "overall_semantic_score": 1.0,
           "type_hit": null,
+          "type_exact_hit": null,
           "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
           "slicing_missed_warning": false
         },
         {
@@ -2515,7 +3022,10 @@
           ],
           "overall_semantic_score": 0.6,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
           "slicing_missed_warning": false
         },
         {
@@ -2534,7 +3044,10 @@
           ],
           "overall_semantic_score": 0.5,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         },
         {
@@ -2552,7 +3065,10 @@
           ],
           "overall_semantic_score": 0.65,
           "type_hit": true,
+          "type_exact_hit": false,
           "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
           "slicing_missed_warning": false
         }
       ]

@@ -17,11 +17,6 @@
       "fragment_spans": [
         {
           "start_line": 14,
-          "end_line": 14,
-          "role": "state_read"
-        },
-        {
-          "start_line": 15,
           "end_line": 15,
           "role": "state_read"
         },
@@ -32,7 +27,7 @@
         }
       ],
       "unit_score": 0.4,
-      "diagnostic_text": "U1 命中 F1/F2/F3，草稿状态断言正确。缺陷：L16 之后缺少对 creatorRow 的「编辑」「提交审核」按钮 toBeVisible 断言。修复建议：在 L16 后补充 await expect(creatorRow.getByRole('button',{name:'编辑',exact:true})).toBeVisible(); 与 await expect(creatorRow.getByRole('button',{name:'提交审核',exact:true})).toBeVisible();"
+      "diagnostic_text": "U1 命中 F1/F2/F3，正确锁定目标公告并断言初始「草稿」。缺陷：缺少对初始「编辑」按钮与「提交审核」按钮可见性的 expect 断言（L16 后应补充 expect(creatorRow.getByRole('button',{name:'编辑'})).toBeVisible() 与 expect(...'提交审核').toBeVisible()）。"
     },
     {
       "unit_id": "U2",
@@ -59,7 +54,7 @@
         }
       ],
       "unit_score": 0.4,
-      "diagnostic_text": "U2 命中 F4/F5/F7/F8，待审核状态与刷新时序正确。缺陷：L23 后缺少对 creatorRow 的「编辑」「撤回」按钮不可见断言。修复建议：补充 await expect(creatorRow.getByRole('button',{name:'编辑',exact:true})).toHaveCount(0); 与 await expect(creatorRow.getByRole('button',{name:'撤回',exact:true})).toHaveCount(0);"
+      "diagnostic_text": "U2 命中 F4/F5/F7/F8，提交与刷新时序正确且断言「待审核」。缺陷：reload 后缺少 expect(creatorRow.getByRole('button',{name:'编辑'})).toHaveCount(0) 与 expect(...'撤回').toHaveCount(0) 断言，需在 L23 后补充。"
     },
     {
       "unit_id": "U3",
@@ -85,7 +80,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "U3 命中 F9-F13，审核员会话对目标公告点击通过并确认，断言发布成功提示，完全满足需求。"
+      "diagnostic_text": "U3 命中 F9-F13，审核员会话对目标公告执行「通过」并断言发布成功提示，四维均满足。"
     },
     {
       "unit_id": "U4",
@@ -96,11 +91,6 @@
       "fragment_spans": [
         {
           "start_line": 31,
-          "end_line": 31,
-          "role": "action"
-        },
-        {
-          "start_line": 32,
           "end_line": 32,
           "role": "state_read"
         },
@@ -111,7 +101,7 @@
         }
       ],
       "unit_score": 0.3,
-      "diagnostic_text": "U4 命中 F14-F18，刷新时序与断言强度正确，但 L32 定位了 OTHER_PUBLISHED（V05夏粮小麦集中收购公告）而非 TARGET_TITLE（V05收储点冬季库容维护通知），断言了错误实体。修复建议：将 L32 改为 rowByTitle(creatorPage, TARGET_TITLE)，并对该行断言 toContainText('已发布')、编辑 toHaveCount(0)、撤回 toBeVisible()。"
+      "diagnostic_text": "U4 命中 F14-F18，刷新与断言强度正确，但 L32 误用 PUBLISHED_TITLE 定位了错误的公告对象。应将 rowByTitle(creatorPage, PUBLISHED_TITLE) 改为 rowByTitle(creatorPage, TARGET_TITLE)，再断言「已发布」、编辑隐藏、撤回可见。"
     },
     {
       "unit_id": "U5",
@@ -127,24 +117,24 @@
         },
         {
           "start_line": 41,
-          "end_line": 41,
-          "role": "action"
+          "end_line": 42,
+          "role": "state_read"
         },
         {
-          "start_line": 42,
+          "start_line": 43,
           "end_line": 45,
           "role": "assertion"
         }
       ],
       "unit_score": 0.3,
-      "diagnostic_text": "U5 命中 F19-F26，撤回动作与刷新时序正确，但 L42 定位了 OTHER_DRAFT（V05夏粮小麦收购草稿通知）而非 TARGET_TITLE（V05收储点冬季库容维护通知），断言了错误实体。修复建议：将 L42 改为 rowByTitle(creatorPage, TARGET_TITLE)，并对该行断言 toContainText('草稿')、编辑 toBeVisible()、提交审核 toBeVisible()。"
+      "diagnostic_text": "U5 撤回操作正确作用于目标行，刷新与断言强度正确，但 L42 误用 DRAFT_TITLE 定位了错误的公告对象。应将 rowByTitle(creatorPage, DRAFT_TITLE) 改为 rowByTitle(creatorPage, TARGET_TITLE)，再断言「草稿」、编辑与提交审核按钮可见。"
     }
   ],
   "usage": {
-    "wall_ms": 8418.43,
-    "input_tokens": 7993,
-    "cached_input_tokens": 3456,
-    "output_tokens": 2518,
+    "wall_ms": 8491.97,
+    "input_tokens": 7959,
+    "cached_input_tokens": 3584,
+    "output_tokens": 2432,
     "reasoning_output_tokens": 0
   }
 }

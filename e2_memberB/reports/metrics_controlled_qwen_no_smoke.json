@@ -1,0 +1,2185 @@
+{
+  "dataset_kind": "controlled",
+  "manifest": "e2_memberB/controlled_scripts/manifest.json",
+  "model_dir": "qwen3-coder-flash__think_off",
+  "excluded_tasks": [
+    "BS-E01",
+    "BS-E02"
+  ],
+  "original_tasks": [
+    "AN-E06",
+    "AN-E07",
+    "AN-E08",
+    "AN-E09"
+  ],
+  "total_manifest_scripts": 20,
+  "all_methods_complete": true,
+  "methods": {
+    "E2-A": {
+      "method": "E2-A",
+      "model": "rule-static-v1",
+      "expected_scripts": 20,
+      "evaluated_scripts": 20,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
+      "num_original_tasks": 4,
+      "micro_deviation_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.4167,
+        "f1": 0.5882,
+        "tn": 8,
+        "accuracy": 0.65
+      },
+      "task_macro_deviation_detection": {
+        "num_tasks": 4,
+        "precision": 0.75,
+        "recall": 0.4167,
+        "f1": 0.525
+      },
+      "per_deviation_type_f1": {
+        "assertion_missing": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714
+        },
+        "object_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "condition_weakened": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "temporal_order_error": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "correct_ref_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "semantic_equiv_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fault_type_match_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_any_overlap_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "extra_tag_scripts": 0
+      },
+      "localization_accuracy": {
+        "hits": 3,
+        "total": 12,
+        "rate": 0.25,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 2,
+          "tol3_rate": 0.5,
+          "tol5_hits": 2,
+          "tol5_rate": 0.5,
+          "total": 4
+        },
+        "faulty_code": {
+          "tol3_hits": 1,
+          "tol3_rate": 0.125,
+          "tol5_hits": 2,
+          "tol5_rate": 0.25,
+          "total": 8
+        }
+      },
+      "oob_gt_spans": [],
+      "slicing_missed_warning_rate": {
+        "flagged": 0,
+        "total": 20,
+        "rate": 0.0
+      },
+      "by_family_relation": {
+        "unseen_family": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 7,
+          "tn": 8,
+          "n": 20,
+          "precision": 1.0,
+          "recall": 0.4167,
+          "f1": 0.5882
+        }
+      },
+      "cost_and_latency": {
+        "total_wall_ms": 3690.8,
+        "mean_wall_ms": 184.5,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_hit_ratio": 0.0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "estimated_cost_cny": 0.0
+      },
+      "per_task": {
+        "AN-E06": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "AN-E07": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        "AN-E08": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        "AN-E09": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "items": [
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [
+            "temporal_order_error"
+          ],
+          "overall_semantic_score": 0.8667,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [
+            "temporal_order_error"
+          ],
+          "overall_semantic_score": 0.7,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": false,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        }
+      ]
+    },
+    "E2-B": {
+      "method": "E2-B",
+      "model": "qwen3-coder-flash",
+      "expected_scripts": 20,
+      "evaluated_scripts": 20,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
+      "num_original_tasks": 4,
+      "micro_deviation_detection": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.8571,
+        "recall": 0.5,
+        "f1": 0.6316,
+        "tn": 7,
+        "accuracy": 0.65
+      },
+      "task_macro_deviation_detection": {
+        "num_tasks": 4,
+        "precision": 0.6875,
+        "recall": 0.5,
+        "f1": 0.5393
+      },
+      "per_deviation_type_f1": {
+        "assertion_missing": {
+          "tp": 2,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.2857,
+          "recall": 0.5,
+          "f1": 0.3636
+        },
+        "object_mismatch": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "condition_weakened": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "temporal_order_error": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "correct_ref_acceptance": {
+        "passed": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "semantic_equiv_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fault_type_match_rate": {
+        "hits": 5,
+        "total": 12,
+        "rate": 0.4167
+      },
+      "fault_type_any_overlap_rate": {
+        "hits": 5,
+        "total": 12,
+        "rate": 0.4167
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 1,
+        "total": 12,
+        "rate": 0.0833,
+        "extra_tag_scripts": 4
+      },
+      "localization_accuracy": {
+        "hits": 6,
+        "total": 12,
+        "rate": 0.5,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 6,
+        "total": 12,
+        "rate": 0.5,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 2,
+          "tol3_rate": 0.5,
+          "tol5_hits": 2,
+          "tol5_rate": 0.5,
+          "total": 4
+        },
+        "faulty_code": {
+          "tol3_hits": 4,
+          "tol3_rate": 0.5,
+          "tol5_hits": 4,
+          "tol5_rate": 0.5,
+          "total": 8
+        }
+      },
+      "oob_gt_spans": [],
+      "slicing_missed_warning_rate": {
+        "flagged": 0,
+        "total": 20,
+        "rate": 0.0
+      },
+      "by_family_relation": {
+        "unseen_family": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 6,
+          "tn": 7,
+          "n": 20,
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316
+        }
+      },
+      "cost_and_latency": {
+        "total_wall_ms": 86674.8,
+        "mean_wall_ms": 4333.7,
+        "input_tokens": 67310,
+        "cached_input_tokens": 22528,
+        "cache_hit_ratio": 0.3347,
+        "output_tokens": 8045,
+        "reasoning_output_tokens": 0,
+        "estimated_cost_cny": 0.08147
+      },
+      "per_task": {
+        "AN-E06": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "AN-E07": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "AN-E08": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        "AN-E09": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        }
+      },
+      "items": [
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": true,
+          "gt_dev_types": [],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "object_mismatch"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.15,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        }
+      ]
+    },
+    "E2-C": {
+      "method": "E2-C",
+      "model": "qwen3-coder-flash",
+      "expected_scripts": 20,
+      "evaluated_scripts": 20,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
+      "num_original_tasks": 4,
+      "micro_deviation_detection": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8889,
+        "recall": 0.6667,
+        "f1": 0.7619,
+        "tn": 7,
+        "accuracy": 0.75
+      },
+      "task_macro_deviation_detection": {
+        "num_tasks": 4,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "per_deviation_type_f1": {
+        "assertion_missing": {
+          "tp": 3,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.3333,
+          "recall": 0.75,
+          "f1": 0.4615
+        },
+        "object_mismatch": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "condition_weakened": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "temporal_order_error": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "correct_ref_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "semantic_equiv_acceptance": {
+        "passed": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "fault_type_match_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_any_overlap_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 3,
+        "total": 12,
+        "rate": 0.25,
+        "extra_tag_scripts": 1
+      },
+      "localization_accuracy": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 1,
+          "tol3_rate": 0.25,
+          "tol5_hits": 1,
+          "tol5_rate": 0.25,
+          "total": 4
+        },
+        "faulty_code": {
+          "tol3_hits": 3,
+          "tol3_rate": 0.375,
+          "tol5_hits": 3,
+          "tol5_rate": 0.375,
+          "total": 8
+        }
+      },
+      "oob_gt_spans": [],
+      "slicing_missed_warning_rate": {
+        "flagged": 0,
+        "total": 20,
+        "rate": 0.0
+      },
+      "by_family_relation": {
+        "unseen_family": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 4,
+          "tn": 7,
+          "n": 20,
+          "precision": 0.8889,
+          "recall": 0.6667,
+          "f1": 0.7619
+        }
+      },
+      "cost_and_latency": {
+        "total_wall_ms": 184003.9,
+        "mean_wall_ms": 9200.2,
+        "input_tokens": 90738,
+        "cached_input_tokens": 29696,
+        "cache_hit_ratio": 0.3273,
+        "output_tokens": 44109,
+        "reasoning_output_tokens": 0,
+        "estimated_cost_cny": 0.243419
+      },
+      "per_task": {
+        "AN-E06": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AN-E07": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "tn": 1,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        "AN-E08": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "AN-E09": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "items": [
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.65,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.7,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": true,
+          "gt_dev_types": [],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.85,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.6,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.85,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.75,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "object_mismatch"
+          ],
+          "overall_semantic_score": 0.575,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing"
+          ],
+          "overall_semantic_score": 0.8125,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        }
+      ]
+    },
+    "E2-D": {
+      "method": "E2-D",
+      "model": "qwen3-coder-flash",
+      "expected_scripts": 20,
+      "evaluated_scripts": 20,
+      "missing_scripts": 0,
+      "missing_script_ids": [],
+      "complete": true,
+      "num_original_tasks": 4,
+      "micro_deviation_detection": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.4167,
+        "f1": 0.5882,
+        "tn": 8,
+        "accuracy": 0.65
+      },
+      "task_macro_deviation_detection": {
+        "num_tasks": 4,
+        "precision": 0.75,
+        "recall": 0.4166,
+        "f1": 0.5
+      },
+      "per_deviation_type_f1": {
+        "assertion_missing": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857
+        },
+        "object_mismatch": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333
+        },
+        "condition_weakened": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        "temporal_order_error": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "correct_ref_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "semantic_equiv_acceptance": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fault_type_match_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_any_overlap_rate": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333
+      },
+      "fault_type_exact_set_rate": {
+        "hits": 1,
+        "total": 12,
+        "rate": 0.0833,
+        "extra_tag_scripts": 3
+      },
+      "localization_accuracy": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "tolerance_lines": 3
+      },
+      "localization_accuracy_tol5": {
+        "hits": 4,
+        "total": 12,
+        "rate": 0.3333,
+        "tolerance_lines": 5
+      },
+      "localization_by_span_kind": {
+        "deletion_anchor": {
+          "tol3_hits": 1,
+          "tol3_rate": 0.25,
+          "tol5_hits": 1,
+          "tol5_rate": 0.25,
+          "total": 4
+        },
+        "faulty_code": {
+          "tol3_hits": 3,
+          "tol3_rate": 0.375,
+          "tol5_hits": 3,
+          "tol5_rate": 0.375,
+          "total": 8
+        }
+      },
+      "oob_gt_spans": [],
+      "slicing_missed_warning_rate": {
+        "flagged": 0,
+        "total": 20,
+        "rate": 0.0
+      },
+      "by_family_relation": {
+        "unseen_family": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 7,
+          "tn": 8,
+          "n": 20,
+          "precision": 1.0,
+          "recall": 0.4167,
+          "f1": 0.5882
+        }
+      },
+      "cost_and_latency": {
+        "total_wall_ms": 524759.5,
+        "mean_wall_ms": 26238.0,
+        "input_tokens": 145317,
+        "cached_input_tokens": 38656,
+        "cache_hit_ratio": 0.266,
+        "output_tokens": 42535,
+        "reasoning_output_tokens": 0,
+        "estimated_cost_cny": 0.284529
+      },
+      "per_task": {
+        "AN-E06": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        "AN-E07": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "AN-E08": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        "AN-E09": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "items": [
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E06",
+          "script_id": "AN-E06_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.3,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E07",
+          "script_id": "AN-E07_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E08",
+          "script_id": "AN-E08_05_temporal_order_error",
+          "sample_class": "temporal_order_error",
+          "gt_has_dev": true,
+          "pred_has_dev": false,
+          "gt_dev_types": [
+            "temporal_order_error"
+          ],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": false,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_01_correct_ref",
+          "sample_class": "correct_ref",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_02_semantic_equiv",
+          "sample_class": "semantic_equivalent",
+          "gt_has_dev": false,
+          "pred_has_dev": false,
+          "gt_dev_types": [],
+          "pred_dev_types": [],
+          "overall_semantic_score": 1.0,
+          "type_hit": null,
+          "type_exact_hit": null,
+          "loc_hit": null,
+          "loc_hit_tol5": null,
+          "fault_span_kind": null,
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_03_assertion_missing",
+          "sample_class": "assertion_missing",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "assertion_missing"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened",
+            "object_mismatch",
+            "temporal_order_error"
+          ],
+          "overall_semantic_score": 0.8,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": false,
+          "loc_hit_tol5": false,
+          "fault_span_kind": "deletion_anchor",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_04_object_mismatch",
+          "sample_class": "object_mismatch",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "object_mismatch"
+          ],
+          "pred_dev_types": [
+            "object_mismatch"
+          ],
+          "overall_semantic_score": 0.55,
+          "type_hit": true,
+          "type_exact_hit": true,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        },
+        {
+          "task_id": "AN-E09",
+          "script_id": "AN-E09_05_condition_weakened",
+          "sample_class": "condition_weakened",
+          "gt_has_dev": true,
+          "pred_has_dev": true,
+          "gt_dev_types": [
+            "condition_weakened"
+          ],
+          "pred_dev_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "overall_semantic_score": 0.4,
+          "type_hit": true,
+          "type_exact_hit": false,
+          "loc_hit": true,
+          "loc_hit_tol5": true,
+          "fault_span_kind": "faulty_code",
+          "slicing_missed_warning": false
+        }
+      ]
+    }
+  }
+}

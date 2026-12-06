@@ -8,7 +8,7 @@ function targetRow(page) {
   return page.locator('.el-table__body tbody tr', { hasText: TARGET_TITLE });
 }
 
-test('AN-E08 announcement state machine without reload persistence checks', async ({ openSession }) => {
+test('AN-E08 announcement state machine submit approve and withdraw flow', async ({ openSession }) => {
   const creatorPage = await openSession('depot_admin_creator', '/#/config/announcement');
   const creatorRow = targetRow(creatorPage);
   await expect(creatorRow).toContainText('草稿');

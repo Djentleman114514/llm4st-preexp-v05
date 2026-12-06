@@ -19,7 +19,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Clean reference script for BS-D01.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "BS-D01",
@@ -33,7 +34,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Semantic equivalent rewrite: uses href attribute extraction, header Shelves nav link, and element-wise relative order check.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "BS-D01",
@@ -47,10 +49,11 @@
       ],
       "fault_line_span": [
         27,
-        29
+        28
       ],
       "mutation_note": "Verifies Shelf is first in My Recently Viewed, but omits asserting that the relative order of remaining items is preserved.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
     },
     {
       "task_id": "BS-D01",
@@ -63,11 +66,12 @@
         "object_mismatch"
       ],
       "fault_line_span": [
-        24,
-        30
+        22,
+        26
       ],
       "mutation_note": "Re-opens the non-target entry instead of navigating to Shelves and opening target Shelf, then asserts the non-target item stays first.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     },
     {
       "task_id": "BS-D01",
@@ -81,10 +85,11 @@
       ],
       "fault_line_span": [
         19,
-        27
+        25
       ],
       "mutation_note": "Records the baseline list AFTER visiting target Shelf instead of before visiting Shelf, making the before/after relative order check vacuous.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     },
     {
       "task_id": "AN-D03",
@@ -98,7 +103,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Clean reference script for AN-D03.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "AN-D03",
@@ -112,7 +118,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Semantic equivalent rewrite: uses helper function, button[type=submit], and innerText assertions after reload.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "AN-D03",
@@ -125,11 +132,12 @@
         "assertion_missing"
       ],
       "fault_line_span": [
-        24,
-        27
+        21,
+        22
       ],
       "mutation_note": "Reloads the page after saving, but omits asserting the persisted rule value and paused auto check-in notice.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
     },
     {
       "task_id": "AN-D03",
@@ -142,11 +150,12 @@
         "object_mismatch"
       ],
       "fault_line_span": [
-        19,
-        29
+        18,
+        26
       ],
       "mutation_note": "Switches to wrong target option '所有车辆经过都打卡' (allow_walkin) instead of '所有车辆经过都不打卡' (disabled), and verifies that wrong option after reload.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     },
     {
       "task_id": "AN-D03",
@@ -160,10 +169,11 @@
       ],
       "fault_line_span": [
         22,
-        29
+        25
       ],
       "mutation_note": "Asserts the new rule and notice BEFORE reloading the page (and only calls reload at the end without post-reload checks), failing to verify post-reload persistence.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     },
     {
       "task_id": "AN-D05",
@@ -177,7 +187,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Clean reference script for AN-D05.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "AN-D05",
@@ -191,7 +202,8 @@
       ],
       "fault_line_span": null,
       "mutation_note": "Semantic equivalent rewrite: uses textContent numeric parsing, every() intersection assertion, and numeric equality check on reset.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": null
     },
     {
       "task_id": "AN-D05",
@@ -204,11 +216,12 @@
         "assertion_missing"
       ],
       "fault_line_span": [
-        38,
-        42
+        37,
+        38
       ],
       "mutation_note": "Clicks reset button at the end, but omits asserting that filter inputs are cleared and staff count is restored to initialTotal.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
     },
     {
       "task_id": "AN-D05",
@@ -221,11 +234,12 @@
         "object_mismatch"
       ],
       "fault_line_span": [
-        28,
-        34
+        29,
+        31
       ],
       "mutation_note": "After clicking query, asserts the search bar input widgets instead of checking the returned table rows and distractor exclusion.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     },
     {
       "task_id": "AN-D05",
@@ -238,11 +252,12 @@
         "condition_weakened"
       ],
       "fault_line_span": [
-        28,
-        37
+        29,
+        35
       ],
       "mutation_note": "Weakens combined intersection/exclusion check to rows.count() > 0, and weakens post-reset exact count check to > 0 instead of === initialTotal.",
-      "replay_clean_pass": true
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
     }
   ],
   "replay_verified_count": 15

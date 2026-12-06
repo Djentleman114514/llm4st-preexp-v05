@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Metrics calculator for Member B E2 experiments (controlled & real sets evaluated separately).
 
-Computes all required V0.5 metrics:
+Computes all required V0.5 metrics with strict completeness reconciliation:
+  - Explicit missing_scripts / missing_script_ids tracking (--strict fails on any missing output)
   - Script-level AND task-level aggregated deviation detection Precision / Recall / F1
-    (never misreporting 60 derived scripts as 60 independent tasks!)
+    (never misreporting derived scripts as independent tasks!)
   - Per-category deviation detection F1 (assertion_missing, object_mismatch, condition_weakened, temporal_order_error)
-  - Exact deviation-type match rate on faulty scripts
+  - BOTH deviation-type match definitions reported side-by-side:
+      * fault_type_any_overlap_rate (predicted types intersect ground-truth types)
+      * fault_type_exact_set_rate   (predicted type set == ground-truth type set, plus extra-tag count)
   - Correct reference acceptance rate & semantic-equivalent acceptance rate (false-positive check)
-  - Deviation localization accuracy (whether predicted fragment_spans overlap ground-truth faulty line range)
+  - Bounds-checked deviation localization accuracy at tolerance=3 (strict) AND tolerance=5,
+    split by faulty_code vs deletion_anchor
   - Slicing missed warning rate (slicing_missed_warning)
   - Token, cache-hit, wall-clock latency, and estimated CNY cost breakdown per method & model
-  - Strict separation of unseen_family vs e0_cross_entity_transfer
+  - Strict separation of unseen_family vs e0_cross_entity_transfer, plus optional --exclude-tasks
 """
 
 import argparse
@@ -21,6 +25,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from llm_client import estimate_cost_cny  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def safe_div(a: float, b: float) -> float:
@@ -45,9 +51,17 @@ def spans_overlap(pred_spans: list[dict], gt_span: list[int] | None, tolerance: 
     return False
 
 
-def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods: list[str]) -> dict:
+def compute_metrics(
+    manifest_path: Path,
+    eval_dir: Path,
+    model_dir: str,
+    methods: list[str],
+    exclude_tasks: set[str] | None = None,
+) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     items = manifest.get("items") or []
+    if exclude_tasks:
+        items = [it for it in items if it["task_id"] not in exclude_tasks]
     dataset_kind = manifest.get("dataset_kind", "controlled")
     tasks_present = sorted({it["task_id"] for it in items})
 
@@ -62,29 +76,27 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
             mdir = cand1 if cand1.is_dir() else cand2
         else:
             mdir = eval_dir / model_dir / method
-        if not mdir.is_dir():
-            continue
 
         tp = fp = fn = tn = 0
         per_task_counts = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "tn": 0})
         correct_ref_ok = correct_ref_n = 0
         equiv_ok = equiv_n = 0
-        type_match_hits = type_match_n = 0
-        loc_hits = loc_n = 0
+        any_overlap_hits = exact_set_hits = extra_tag_scripts = type_match_n = 0
+        loc3_hits = loc5_hits = loc_n = 0
+        loc_by_kind = defaultdict(lambda: {"tol3_hits": 0, "tol5_hits": 0, "total": 0})
+        oob_gt_spans = []
         slicing_warn_n = 0
         evaluated_n = 0
+        missing_ids = []
 
-        # Per deviation-type binary detection stats across ALL scripts
         dev_types_list = ["assertion_missing", "object_mismatch", "condition_weakened", "temporal_order_error"]
         per_type_cm = {dt: {"tp": 0, "fp": 0, "fn": 0} for dt in dev_types_list}
 
-        # Usage accumulators
         total_wall_ms = 0.0
         total_in = total_cached = total_out = total_reason = 0
         total_cost = 0.0
         actual_model = ""
 
-        # Family relation split
         by_family = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "tn": 0, "n": 0})
 
         item_details = []
@@ -93,6 +105,7 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
             sid = it["script_id"]
             fpath = mdir / f"{tid}__{sid}.json"
             if not fpath.is_file():
+                missing_ids.append(f"{tid}__{sid}")
                 continue
             pred = json.loads(fpath.read_text(encoding="utf-8"))
             evaluated_n += 1
@@ -149,20 +162,44 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
                 elif in_gt and (not in_pred):
                     per_type_cm[dt]["fn"] += 1
 
-            loc_hit = None
-            type_hit = None
+            loc3_hit = None
+            loc5_hit = None
+            type_any_hit = None
+            type_exact_hit = None
             if gt_has_dev:
                 type_match_n += 1
-                type_hit = bool(gt_dev_types & pred_dev_types)
-                if type_hit:
-                    type_match_hits += 1
+                type_any_hit = bool(gt_dev_types & pred_dev_types)
+                type_exact_hit = gt_dev_types == pred_dev_types
+                if type_any_hit:
+                    any_overlap_hits += 1
+                if type_exact_hit:
+                    exact_set_hits += 1
+                if type_any_hit and not type_exact_hit and (pred_dev_types - gt_dev_types):
+                    extra_tag_scripts += 1
+
                 gt_span = it.get("fault_line_span")
                 if gt_span:
+                    # Bounds-check gt_span against actual candidate script line count
+                    spath = Path(it["script_path"])
+                    if not spath.is_absolute():
+                        spath = REPO_ROOT / spath
+                    if spath.is_file():
+                        nlines = len(spath.read_text(encoding="utf-8").splitlines())
+                        if gt_span[0] < 1 or gt_span[1] > nlines or gt_span[0] > gt_span[1]:
+                            oob_gt_spans.append({"script_id": sid, "gt_span": gt_span, "script_lines": nlines})
                     loc_n += 1
-                    # For assertion_missing where code was deleted, accept adjacent line span OR empty/nearby anchor
-                    loc_hit = spans_overlap(pred_fault_spans, gt_span, tolerance=5)
-                    if loc_hit:
-                        loc_hits += 1
+                    loc3_hit = spans_overlap(pred_fault_spans, gt_span, tolerance=3)
+                    loc5_hit = spans_overlap(pred_fault_spans, gt_span, tolerance=5)
+                    if loc3_hit:
+                        loc3_hits += 1
+                    if loc5_hit:
+                        loc5_hits += 1
+                    kind = it.get("fault_span_kind") or "unspecified"
+                    loc_by_kind[kind]["total"] += 1
+                    if loc3_hit:
+                        loc_by_kind[kind]["tol3_hits"] += 1
+                    if loc5_hit:
+                        loc_by_kind[kind]["tol5_hits"] += 1
 
             if pred.get("slicing_missed_warning"):
                 slicing_warn_n += 1
@@ -185,12 +222,14 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
                 "gt_dev_types": sorted(gt_dev_types),
                 "pred_dev_types": sorted(pred_dev_types),
                 "overall_semantic_score": pred.get("overall_semantic_score"),
-                "type_hit": type_hit,
-                "loc_hit": loc_hit,
+                "type_hit": type_any_hit,
+                "type_exact_hit": type_exact_hit,
+                "loc_hit": loc3_hit,
+                "loc_hit_tol5": loc5_hit,
+                "fault_span_kind": it.get("fault_span_kind"),
                 "slicing_missed_warning": bool(pred.get("slicing_missed_warning")),
             })
 
-        # Task-level macro aggregation (mean of per-task P / R / F1 across original tasks)
         task_p_list, task_r_list, task_f1_list = [], [], []
         per_task_summary = {}
         for tid in sorted(per_task_counts.keys()):
@@ -208,18 +247,42 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
             "f1": round(safe_div(sum(task_f1_list), len(task_f1_list)), 4),
         }
 
+        loc_by_kind_out = {}
+        for k, v in loc_by_kind.items():
+            loc_by_kind_out[k] = {
+                "tol3_hits": v["tol3_hits"],
+                "tol3_rate": round(safe_div(v["tol3_hits"], v["total"]), 4),
+                "tol5_hits": v["tol5_hits"],
+                "tol5_rate": round(safe_div(v["tol5_hits"], v["total"]), 4),
+                "total": v["total"],
+            }
+
         results_by_method[method] = {
             "method": method,
             "model": actual_model or ("rule-static-v1" if method == "E2-A" else model_dir),
+            "expected_scripts": len(items),
             "evaluated_scripts": evaluated_n,
+            "missing_scripts": len(missing_ids),
+            "missing_script_ids": missing_ids,
+            "complete": len(missing_ids) == 0,
             "num_original_tasks": len(per_task_counts),
             "micro_deviation_detection": {**prf1(tp, fp, fn), "tn": tn, "accuracy": round(safe_div(tp + tn, evaluated_n), 4)},
             "task_macro_deviation_detection": task_macro,
             "per_deviation_type_f1": {dt: prf1(v["tp"], v["fp"], v["fn"]) for dt, v in per_type_cm.items()},
             "correct_ref_acceptance": {"passed": correct_ref_ok, "total": correct_ref_n, "rate": round(safe_div(correct_ref_ok, correct_ref_n), 4)},
             "semantic_equiv_acceptance": {"passed": equiv_ok, "total": equiv_n, "rate": round(safe_div(equiv_ok, equiv_n), 4)},
-            "fault_type_match_rate": {"hits": type_match_hits, "total": type_match_n, "rate": round(safe_div(type_match_hits, type_match_n), 4)},
-            "localization_accuracy": {"hits": loc_hits, "total": loc_n, "rate": round(safe_div(loc_hits, loc_n), 4)},
+            "fault_type_match_rate": {"hits": any_overlap_hits, "total": type_match_n, "rate": round(safe_div(any_overlap_hits, type_match_n), 4)},
+            "fault_type_any_overlap_rate": {"hits": any_overlap_hits, "total": type_match_n, "rate": round(safe_div(any_overlap_hits, type_match_n), 4)},
+            "fault_type_exact_set_rate": {
+                "hits": exact_set_hits,
+                "total": type_match_n,
+                "rate": round(safe_div(exact_set_hits, type_match_n), 4),
+                "extra_tag_scripts": extra_tag_scripts,
+            },
+            "localization_accuracy": {"hits": loc3_hits, "total": loc_n, "rate": round(safe_div(loc3_hits, loc_n), 4), "tolerance_lines": 3},
+            "localization_accuracy_tol5": {"hits": loc5_hits, "total": loc_n, "rate": round(safe_div(loc5_hits, loc_n), 4), "tolerance_lines": 5},
+            "localization_by_span_kind": loc_by_kind_out,
+            "oob_gt_spans": oob_gt_spans,
             "slicing_missed_warning_rate": {"flagged": slicing_warn_n, "total": evaluated_n, "rate": round(safe_div(slicing_warn_n, evaluated_n), 4)},
             "by_family_relation": {
                 fam: {**v, **prf1(v["tp"], v["fp"], v["fn"])} for fam, v in by_family.items()
@@ -242,8 +305,10 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
         "dataset_kind": dataset_kind,
         "manifest": str(manifest_path),
         "model_dir": model_dir,
+        "excluded_tasks": sorted(exclude_tasks) if exclude_tasks else [],
         "original_tasks": tasks_present,
         "total_manifest_scripts": len(items),
+        "all_methods_complete": all(v["complete"] for v in results_by_method.values()),
         "methods": results_by_method,
     }
 
@@ -254,16 +319,30 @@ def main() -> int:
     cli.add_argument("--eval-dir", required=True, type=Path)
     cli.add_argument("--model-dir", required=True, help="Model subdirectory under eval-dir (e.g. deepseek-flash__think_off)")
     cli.add_argument("--methods", nargs="+", default=["E2-A", "E2-B", "E2-C", "E2-D"])
+    cli.add_argument("--exclude-tasks", nargs="*", default=None, help="Optional task_ids to exclude (e.g. BS-E01 BS-E02)")
+    cli.add_argument("--strict", action="store_true", help="Exit non-zero if any manifest item is missing or any gt_span is out of bounds")
     cli.add_argument("--out", type=Path, default=None)
     args = cli.parse_args()
 
-    summary = compute_metrics(args.manifest, args.eval_dir, args.model_dir, args.methods)
+    excl = set(args.exclude_tasks) if args.exclude_tasks else None
+    summary = compute_metrics(args.manifest, args.eval_dir, args.model_dir, args.methods, exclude_tasks=excl)
     text = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
+
+    if args.strict:
+        problems = []
+        for m, v in summary["methods"].items():
+            if v["missing_scripts"] > 0:
+                problems.append(f"{m}: missing {v['missing_scripts']} scripts: {v['missing_script_ids'][:5]}")
+            if v["oob_gt_spans"]:
+                problems.append(f"{m}: {len(v['oob_gt_spans'])} out-of-bounds gt_spans")
+        if problems:
+            print("[STRICT RECONCILIATION FAILED]\n" + "\n".join(problems), file=sys.stderr)
+            return 2
     return 0
 
 

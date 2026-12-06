@@ -26,7 +26,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "U1 命中 G1：会话1打开页面、定位目标行、断言草稿与编辑/提交审核按钮可见，全部满足。"
+      "diagnostic_text": "U1 命中 G1：会话1打开页面并定位目标行，断言草稿状态及编辑/提交审核按钮可见，时序正确，无需修复。"
     },
     {
       "unit_id": "U2",
@@ -47,7 +47,7 @@
         }
       ],
       "unit_score": 0.4,
-      "diagnostic_text": "U2 偏差：提交审核后未刷新即断言「待审核」，违反需求「刷新验证」时序。修复建议：在 L18-L19 提交后插入 creatorPage.reload()，再执行 F9-F11 的待审核与按钮隐藏断言。"
+      "diagnostic_text": "U2 命中 G2：提交审核动作与待审核/按钮隐藏断言齐全，但缺少提交审核后的 reload()。修复建议：在 L18-L19 点击确认后插入 await creatorPage.reload(); 再执行 L21-L23 的待审核与按钮隐藏断言。"
     },
     {
       "unit_id": "U3",
@@ -73,7 +73,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "U3 命中 G3：审核员会话点击通过并确认，断言已通过并发布，满足。"
+      "diagnostic_text": "U3 命中 G3：审核员会话通过并发布，断言成功提示，目标对象与角色会话正确，无需修复。"
     },
     {
       "unit_id": "U4",
@@ -94,7 +94,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "U4 命中 G4：刷新后断言已发布、编辑隐藏、撤回可见，满足。"
+      "diagnostic_text": "U4 命中 G4：刷新后断言已发布、编辑隐藏、撤回可见，时序正确，无需修复。"
     },
     {
       "unit_id": "U5",
@@ -120,14 +120,14 @@
         }
       ],
       "unit_score": 0.4,
-      "diagnostic_text": "U5 偏差：撤回后未刷新即断言草稿与按钮恢复，L42 reload 后无断言。修复建议：将 F24-F26 断言移至 F27 reload 之后执行，确保刷新后验证草稿状态与编辑/提交审核按钮恢复。"
+      "diagnostic_text": "U5 命中 G5 与 G6：撤回动作与草稿/按钮恢复断言齐全，但 reload() 在 L42 位于断言之后且无后续断言。修复建议：将 L42 的 reload() 移至 L36-L37 撤回确认之后、L39-L41 断言之前，使刷新后草稿状态与按钮恢复得到验证。"
     }
   ],
   "usage": {
-    "wall_ms": 7057.91,
+    "wall_ms": 6829.79,
     "input_tokens": 7835,
-    "cached_input_tokens": 3712,
-    "output_tokens": 1957,
+    "cached_input_tokens": 7680,
+    "output_tokens": 1964,
     "reasoning_output_tokens": 0
   }
 }

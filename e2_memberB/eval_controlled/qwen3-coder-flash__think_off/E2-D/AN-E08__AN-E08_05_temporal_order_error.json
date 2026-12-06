@@ -41,7 +41,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "该单元完整覆盖了初始状态验证，包括公告状态为「草稿」以及「编辑」和「提交审核」按钮可见性，所有断言均符合预期。"
+      "diagnostic_text": "已正确执行创建人登录并验证目标公告处于「草稿」状态，且「编辑」与「提交审核」按钮可见。"
     },
     {
       "unit_id": "U2",
@@ -82,7 +82,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "该单元完整覆盖了提交审核后的状态变更与按钮隐藏验证，所有断言均符合预期。"
+      "diagnostic_text": "已正确执行提交审核操作，并验证状态变更为「待审核」，且编辑和撤回按钮不可见。"
     },
     {
       "unit_id": "U3",
@@ -118,7 +118,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "该单元完整覆盖了审核员登录并点击「通过」确认发布的全过程，所有断言均符合预期。"
+      "diagnostic_text": "已正确执行审核员登录并点击「通过」操作，确认公告发布成功。"
     },
     {
       "unit_id": "U4",
@@ -149,7 +149,7 @@
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "该单元完整覆盖了刷新后状态变更与按钮变化验证，所有断言均符合预期。"
+      "diagnostic_text": "已正确执行刷新操作并验证公告状态为「已发布」，编辑按钮隐藏，撤回按钮出现。"
     },
     {
       "unit_id": "U5",
@@ -187,17 +187,22 @@
           "start_line": 41,
           "end_line": 41,
           "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
         }
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "该单元完整覆盖了撤回操作后的状态还原与按钮恢复验证，所有断言均符合预期。"
+      "diagnostic_text": "已正确执行撤回操作并验证状态回到「草稿」，且编辑和提交审核按钮恢复可见。"
     }
   ],
   "usage": {
-    "wall_ms": 28456.73,
+    "wall_ms": 28117.57,
     "input_tokens": 8358,
-    "cached_input_tokens": 3840,
-    "output_tokens": 2716,
+    "cached_input_tokens": 0,
+    "output_tokens": 2780,
     "reasoning_output_tokens": 0
   }
 }
