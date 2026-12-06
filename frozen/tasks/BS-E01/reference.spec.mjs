@@ -30,7 +30,10 @@ test('BS-E01 a new root comment preserves existing comments and hierarchy', asyn
 
   const text = 'I like this template';
   await page.getByRole('button', { name: 'Add Comment', exact: true }).click();
-  await page.frameLocator('iframe[title="Rich Text Area"]').locator('body').fill(text);
+  const editor = page.frameLocator('iframe[title="Rich Text Area"]').locator('body[contenteditable="true"]');
+  await expect(editor).toBeVisible();
+  await editor.pressSequentially(text);
+  await expect(editor).toHaveText(text);
   await page.getByRole('button', { name: 'Save Comment', exact: true }).click();
   await expect(page.locator('.comment-box[id] .content').getByText(text, { exact: true })).toBeVisible();
   await page.reload();
