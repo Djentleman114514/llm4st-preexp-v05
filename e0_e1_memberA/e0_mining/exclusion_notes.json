@@ -1,0 +1,5 @@
+{
+  "bookstack_e0_used": "已进 E0 的 10 条官方任务；V0.5 冻结集只能选未用家族（comment / recent_activity_all）",
+  "ainong_e0_used": "早期 DS/Qwen 91 条 V0.2 任务编号（C01–C95 区间）；V0.5 的 21 条 AN-* 已按家族避开",
+  "todo": "逐编号映射仍需 oasis 导出的 runs.csv；在拿到前，任何「零泄漏」结论只能按家族级声明"
+}

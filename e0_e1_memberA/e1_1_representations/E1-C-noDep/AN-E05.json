@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E05",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"每日放号页 D1（2026-12-08）的放号计划\", \"role\": \"库点管理员\", \"precondition\": \"已以库点管理员登录并进入每日放号页，D1 存在既有放号计划：两个时间段，线上合计 6、现场合计 2，当日最大车辆配额 11\", \"action\": \"定位 D1（2026-12-08）行并点击该行的「编辑」按钮\", \"expected_result\": \"弹出标题为「编辑 2026-12-08 的放号」的对话框，配额汇总显示线上 0 / 6、现场 0 / 2、合计 8 / 11\"}, {\"unit_id\": \"U2\", \"object\": \"D1 编辑弹窗中的两个时间段线上配额\", \"role\": \"库点管理员\", \"precondition\": \"D1 编辑弹窗已打开，两个时间段线上配额分别为 4 和 2（合计 6）\", \"action\": \"将两个时间段的线上配额改为合计 14（例如 8 和 6），点击「确定」\", \"expected_result\": \"保存被拒绝，弹窗未关闭，并出现提示信息说明线上配额合计超过当日最大车辆配额 11\"}, {\"unit_id\": \"U3\", \"object\": \"D1 编辑弹窗中的两个时间段线上配额\", \"role\": \"库点管理员\", \"precondition\": \"D1 编辑弹窗仍打开，线上配额合计为 14 的非法状态\", \"action\": \"将两个时间段的线上配额改为合计 8（例如 6 和 2），点击「确定」\", \"expected_result\": \"保存成功，编辑弹窗关闭，返回每日放号列表\"}, {\"unit_id\": \"U4\", \"object\": \"每日放号列表中 D1（2026-12-08）的配额\", \"role\": \"库点管理员\", \"precondition\": \"D1 线上配额已保存为合计 8\", \"action\": \"刷新页面后查看 D1（2026-12-08）行的线上号与现场号配额\", \"expected_result\": \"D1 行线上号配额显示为 8，现场号配额仍显示为 2\"}, {\"unit_id\": \"U5\", \"object\": \"每日放号列表中相邻日期 D2（2026-12-09）的配额\", \"role\": \"库点管理员\", \"precondition\": \"D1 线上配额已保存为合计 8，D2 为干扰对象，其初始线上配额为 5、现场配额为 1\", \"action\": \"刷新页面后查看 D2（2026-12-09）行的线上号与现场号配额\", \"expected_result\": \"D2 行线上号配额保持初始值 5，现场号配额保持初始值 1，未受 D1 修改影响\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10112,
+    "completion_tokens": 638,
+    "total_tokens": 10750,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 4736
+  }
+}

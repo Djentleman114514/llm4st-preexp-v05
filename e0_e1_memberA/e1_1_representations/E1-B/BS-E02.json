@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E02",
+  "group": "E1-B",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"steps\": [{\"step\": 1, \"precondition\": \"已以管理员角色登录 BookStack，并停留在首页仪表盘\", \"action\": \"定位「Recent Activity」卡片（#recent-activity），读取其下 .activity-list 中全部 .activity-list-item 条目，逐条记录活动描述文本、目标对象链接文本与相对时间（small 文本）\", \"expected\": \"「Recent Activity」卡片可见，活动条目数量为 6 条，每条均包含活动描述、目标对象链接与相对时间文本\"}, {\"step\": 2, \"precondition\": \"已读取全部活动条目\", \"action\": \"提取各条目的相对时间文本，判断是否存在至少两种不同的时间显示值\", \"expected\": \"相对时间集合为 {20 hours ago, 1 day ago, 1 year ago}，不同时间显示值数量为 3，满足至少两条可区分时间的活动\"}, {\"step\": 3, \"precondition\": \"已读取全部活动条目及其相对时间\", \"action\": \"按页面显示顺序（从上到下）将相对时间映射为精度等级：小时级 < 天级 < 年级，逐对比较相邻条目\", \"expected\": \"相邻条目时间等级序列为 20 hours ago、20 hours ago、20 hours ago、1 day ago、1 year ago、1 year ago，任意相邻对满足前者等级不旧于后者（即时间从新到旧），时间相同的相邻条目（前三条 20 hours ago、后两条 1 year ago）被允许\"}, {\"step\": 4, \"precondition\": \"已读取全部活动条目\", \"action\": \"核对每条活动条目的目标对象链接文本与活动描述\", \"expected\": \"第 1 条为 created shelf 指向 Shelf，第 2 条为 created page 指向 Page，第 3 条为 created page 指向 Page Template，第 4 条为 commented on 指向 Page Template，第 5 条为 created page 指向 Page 1，第 6 条为 created page 指向 Page，与页面显示一致\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4258,
+    "completion_tokens": 447,
+    "total_tokens": 4705,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096
+    },
+    "prompt_cache_hit_tokens": 4096,
+    "prompt_cache_miss_tokens": 162
+  }
+}

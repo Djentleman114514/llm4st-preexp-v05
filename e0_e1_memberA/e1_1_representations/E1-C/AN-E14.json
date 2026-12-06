@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E14",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"公告「V05-E14 测试公告」（创建人视角，草稿状态）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"会话 1 已以创建人账号登录并进入公告管理页 /#/config/announcement，目标公告状态为「草稿」，创建人为该账号\", \"action\": \"在目标公告行点击「提交审核」\", \"expected_result\": \"目标公告状态由「草稿」变为「待审核」\"}, {\"unit_id\": \"U2\", \"object\": \"公告「V05-E14 测试公告」（创建人视角，待审核状态）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"U1 已完成，目标公告处于「待审核」\", \"action\": \"刷新公告管理页\", \"expected_result\": \"目标公告行状态显示「待审核」，操作列显示「待他人审核」文本，且不出现「通过」按钮与「驳回」按钮\"}, {\"unit_id\": \"U3\", \"object\": \"公告「V05-E14 测试公告」（另一审核员视角，待审核状态）\", \"role\": \"另一审核员（非创建人）\", \"precondition\": \"U1 已完成，目标公告处于「待审核」；会话 2 以另一审核员账号登录并进入公告管理页\", \"action\": \"在目标公告行点击「通过」并在确认弹窗中确认\", \"expected_result\": \"目标公告状态变为「已发布」\"}, {\"unit_id\": \"U4\", \"object\": \"公告「V05-E14 测试公告」（另一审核员视角）\", \"role\": \"另一审核员（非创建人）\", \"precondition\": \"U3 已完成\", \"action\": \"刷新公告管理页\", \"expected_result\": \"目标公告行状态显示「已发布」\"}, {\"unit_id\": \"U5\", \"object\": \"公告「V05-E14 测试公告」（创建人视角）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"U3 已完成，会话 1 仍处于登录状态\", \"action\": \"在会话 1 刷新公告管理页\", \"expected_result\": \"目标公告行状态显示「已发布」\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"U2 的「待审核」状态与「待他人审核」展示必须建立在 U1 提交审核成功之后\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U1\", \"to_unit\": \"U3\", \"type\": \"object_consistency\", \"constraint\": \"U3 审批的必须是 U1 中由创建人提交审核的同一公告「V05-E14 测试公告」\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U1\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 的「通过」操作要求目标公告已处于 U1 产生的「待审核」状态\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 刷新后看到的「已发布」必须由 U3 的通过操作产生\"}, {\"dep_id\": \"D5\", \"from_unit\": \"U3\", \"to_unit\": \"U5\", \"type\": \"state_dependency\", \"constraint\": \"U5 在会话 1 中看到的「已发布」必须由 U3 的通过操作产生\"}, {\"dep_id\": \"D6\", \"from_unit\": \"U4\", \"to_unit\": \"U5\", \"type\": \"object_consistency\", \"constraint\": \"U4 与 U5 校验的必须是同一公告「V05-E14 测试公告」，且两会话状态一致为「已发布」\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10808,
+    "completion_tokens": 897,
+    "total_tokens": 11705,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "prompt_cache_hit_tokens": 8064,
+    "prompt_cache_miss_tokens": 2744
+  }
+}

@@ -1,0 +1,5 @@
+batch,model,app,started_tasks,replayed,artifacts,note,source
+DS-早期先导,deepseek（4 轮，配置有变化）,ainong,48,,partial,四轮先导合计 48 次生成；配置不一致，只作分组描述,AiNong-E2E-V0.2-DeepSeek-实验报告.md
+DS-V0.2 正式批,deepseek（thinking 开，output 32000）,ainong,91,49,full,GSR 49/91、严格回放 20/91、FIAR 22/91、内评曾判成功 57/91；导出 59 份最终脚本,AiNong-E2E-V0.2-DeepSeek-实验报告.md
+Qwen3.7-Plus-V0.2,qwen3.7-plus（thinking 开）,ainong,91,61,full,内评曾判成功 54/91（59.34%）；已回放 61 条,AiNong-E2E-V0.2-Qwen3.7-Plus-实验报告.md
+BookStack-WebTestPilot,Direct / V1-Full 两组,bookstack,10,360,summary_only,10 条官方任务 × 3 次生成 × 3 次重放 × 2 组 = 360 次；V1 正常版稳定通过 28/30、查错率 60.0%,实验报告简要版.md

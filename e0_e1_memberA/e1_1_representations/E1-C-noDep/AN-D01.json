@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D01",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"登录表单密码字段\", \"role\": \"管理员\", \"precondition\": \"处于 /#/login 登录页，用户名与密码均为空\", \"action\": \"在用户名输入框填入有效手机号，密码输入框保持为空，点击登录按钮\", \"expected_result\": \"页面拦截提交，密码字段处出现密码必填提示，且页面 URL 仍停留在 /#/login\"}, {\"unit_id\": \"U2\", \"object\": \"登录表单密码字段\", \"role\": \"管理员\", \"precondition\": \"处于 /#/login 登录页，用户名与密码均为空\", \"action\": \"在用户名输入框填入有效手机号，密码输入框填入错误密码，点击登录按钮\", \"expected_result\": \"登录失败，页面出现错误提示，URL 仍停留在 /#/login，且未写入有效登录态\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1498,
+    "completion_tokens": 200,
+    "total_tokens": 1698,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 218
+  }
+}

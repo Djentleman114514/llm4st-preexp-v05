@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E01",
+  "group": "E1-A",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "登录 BookStack 并打开「Page Template」页面，记录初始评论树，发表新评论后刷新校验评论树严格等于初始树且恰好新增该条评论的测试计划\n\n1. 前置条件：数据库与会话已复位，处于未登录状态。\n   操作：以管理员角色登录 BookStack。\n   预期结果：登录成功，页面顶部导航出现「Admin」用户标识，可访问后台内容。\n\n2. 前置条件：已以管理员角色登录。\n   操作：通过顶部导航进入「Books」，打开「Book」书籍，进入「Page Template」页面（URL 为 /books/book/page/page-template）。\n   预期结果：页面标题显示「Page Template」，页面描述显示「Page Description Template」，页面正文区域可见。\n\n3. 前置条件：已打开「Page Template」页面。\n   操作：定位并展开该页面的评论区，读取当前完整评论树，逐条记录每个评论节点的文本内容、层级深度与父子关系，形成初始评论树快照（记为 T0）。\n   预期结果：成功采集到初始评论树 T0，节点数量、各节点文本与层级关系均被完整记录，作为后续比对的基准。\n\n4. 前置条件：已记录初始评论树 T0。\n   操作：在评论输入框中输入内容「I like this template」，点击保存/提交按钮发表评论。\n   预期结果：评论提交成功，页面出现成功提示或评论区即时显示该条新评论，且新评论文本为「I like this template」。\n\n5. 前置条件：新评论已提交。\n   操作：刷新当前「Page Template」页面，重新读取完整评论树，形成刷新后评论树快照（记为 T1）。\n   预期结果：页面刷新成功，评论区正常加载，评论树 T1 可被完整读取。\n\n6. 前置条件：已获得 T0 与 T1。\n   操作：将 T1 与 T0 逐节点比对，校验 T0 中的每个原有评论节点在 T1 中均存在，且文本内容与层级关系完全一致，无丢失、无重复。\n   预期结果：T1 完整包含 T0 的全部原有评论节点，各节点文本与层级关系与 T0 严格一致，原有评论无丢失、无重复。\n\n7. 前置条件：已完成原有节点比对。\n   操作：在 T1 中排除 T0 的全部原有节点，检查剩余新增节点。\n   预期结果：剩余新增节点恰好为一条，其文本内容为「I like this template」，无其他多余新增评论。\n\n8. 前置条件：已完成新增节点检查。\n   操作：综合第 6、7 步结果，判定 T1 是否严格等于「T0 + 恰好一条文本为『I like this template』的新评论」。\n   预期结果：判定成立，即刷新后的评论树严格等于初始评论树且恰好新增该条目标评论，测试通过。",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4428,
+    "completion_tokens": 615,
+    "total_tokens": 5043,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224
+    },
+    "prompt_cache_hit_tokens": 4224,
+    "prompt_cache_miss_tokens": 204
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "source": "report_recompute",
+  "generated_from": [
+    "AiNong-E2E-V0.2-DeepSeek-实验报告.md",
+    "AiNong-E2E-V0.2-Qwen3.7-Plus-实验报告.md",
+    "实验报告简要版.md"
+  ],
+  "independence_note": "本表不做逐 run 重标；凡报告未公开的字段留空，不填补、不推算。",
+  "ds_v02": {
+    "started": 91,
+    "gsr": {
+      "value": 49,
+      "denominator": 91
+    },
+    "strict_replay_pass": {
+      "value": 20,
+      "denominator": 91
+    },
+    "fiar": {
+      "value": 22,
+      "denominator": 91
+    },
+    "fiar_on_replayed": {
+      "value": 22,
+      "denominator": 49
+    },
+    "internal_judged_success": {
+      "value": 57,
+      "denominator": 91
+    },
+    "icr_pct": 62.14,
+    "acr_pct": 72.45,
+    "rcr_pct": 56.29,
+    "final_scripts": 59,
+    "obligation_items": {
+      "total": 183,
+      "actions": {
+        "total": 66,
+        "satisfied": 44,
+        "unsatisfied": 20,
+        "insufficient_evidence": 2
+      },
+      "assertions": {
+        "total": 117,
+        "satisfied": 66,
+        "unsatisfied": 51
+      }
+    },
+    "gap": {
+      "acr_minus_rcr_pp": 16.16,
+      "internal_vs_fiar_pp": 38.46
+    }
+  },
+  "qwen_v02": {
+    "started": 91,
+    "internal_judged_success": {
+      "value": 54,
+      "denominator": 91
+    },
+    "replayed": 61
+  },
+  "bookstack": {
+    "tasks": 10,
+    "replays": 360,
+    "v1_full_normal_pass": {
+      "value": 28,
+      "denominator": 30
+    },
+    "v1_full_bug_detection_pct": 60.0
+  },
+  "failure_taxonomy_observed": {
+    "syntax_broken_by_splicing": 10,
+    "generation_timeout_600s": 31,
+    "internal_eval_protocol_mismatch": 1,
+    "credential_path_parsed_as_json": "C75 等，未计数",
+    "note": "分类口径来自报告「故障诊断与逐条记录」一节，仅作 E0 动机使用"
+  }
+}

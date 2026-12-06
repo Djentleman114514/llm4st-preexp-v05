@@ -3,39 +3,46 @@
   "intent_units": [
     {
       "unit_id": "U1",
-      "object": "加号原因必填拦截",
+      "object": "D1 与 D2 的配额初始值",
       "role": "depot_admin",
-      "precondition": "打开 online_used=6, online_quota=8 的加号弹窗",
-      "action": "设 online_delta=-1、调整原因留空点击确认调整",
-      "expected_result": "拦截提交并提示请填写调整原因",
+      "precondition": "库点已有 D1（两段，线上 6、现场 2）与 D2（线上 5、现场 1）",
+      "action": "在列表读取两个日期的线上/现场配额",
+      "expected_result": "记录 D1 = 0/6 与 0/2，D2 = 0/5 与 0/1",
       "is_critical": true
     },
     {
       "unit_id": "U2",
-      "object": "配额缩减下界拒绝",
+      "object": "时间段合计超过当日最大时保存被拒",
       "role": "depot_admin",
-      "precondition": "online_used=6, online_quota=8",
-      "action": "填原因并设 online_delta=-4 点击确认调整",
-      "expected_result": "拒绝缩减至已预约数以下并给出错误提示",
+      "precondition": "当日最大车辆配额为 11",
+      "action": "编辑 D1，把两段线上配额改为合计 14 后点确定",
+      "expected_result": "保存被拒绝并给出超上限提示，D1 数据不变",
       "is_critical": true
     },
     {
       "unit_id": "U3",
-      "object": "非法缩减后配额持久化不变",
+      "object": "改为合法合计后保存生效",
       "role": "depot_admin",
-      "precondition": "U1、U2 拦截完成后",
-      "action": "刷新页面读取目标日期 online_quota",
-      "expected_result": "online_quota 严格保持初始值 8",
+      "precondition": "U2 已被拒绝",
+      "action": "把两段线上配额改为合计 8 并保存，刷新页面",
+      "expected_result": "D1 线上 0/8、现场 0/2；D2 仍为初始 0/5",
       "is_critical": true
     }
   ],
   "dependencies": [
     {
       "dep_id": "D1",
-      "type": "state_dependency",
+      "type": "temporal_order",
       "from_unit": "U2",
       "to_unit": "U3",
-      "constraint": "U2 非法缩减被拒后，U3 刷新读出的 online_quota 必须仍等于初始值 8"
+      "constraint": "必须先完成一次被拒绝的超上限保存，再执行合法保存"
+    },
+    {
+      "dep_id": "D2",
+      "type": "state_dependency",
+      "from_unit": "U1",
+      "to_unit": "U3",
+      "constraint": "U3 刷新后 D2 的数值必须等于 U1 记录的初始值，证明编辑只作用于 D1"
     }
   ],
   "equivalent_notes": "允许等价选择器与等价断言写法；dependencies 仅计跨意图单元依赖（无自环），单元内部前后约束归入预期结果与业务断言。",

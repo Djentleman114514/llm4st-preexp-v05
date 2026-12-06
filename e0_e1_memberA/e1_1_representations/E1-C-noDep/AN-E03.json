@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E03",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"员工管理页新增员工弹窗\", \"role\": \"库点管理员\", \"precondition\": \"库点管理员已登录并进入员工管理页，页面显示现有员工列表\", \"action\": \"点击“新增员工”按钮\", \"expected_result\": \"弹出标题为“新增员工”的对话框，包含姓名、手机号、岗位输入项，收储点显示为当前库点且不可编辑\"}, {\"unit_id\": \"U2\", \"object\": \"新增员工表单\", \"role\": \"库点管理员\", \"precondition\": \"新增员工弹窗已打开\", \"action\": \"在姓名输入框填写真实姓名，在手机号输入框填写新的 11 位手机号，在岗位下拉中选择现场岗位，然后点击“确定”\", \"expected_result\": \"弹窗关闭并提示保存成功，员工列表中出现该手机号对应的新员工记录\"}, {\"unit_id\": \"U3\", \"object\": \"新员工记录持久化\", \"role\": \"库点管理员\", \"precondition\": \"已成功新增该员工\", \"action\": \"刷新页面，在搜索框输入该新员工的手机号并点击“查询”\", \"expected_result\": \"搜索结果中仅出现该手机号对应的员工记录，证明刷新后数据仍持久存在\"}, {\"unit_id\": \"U4\", \"object\": \"新员工记录字段展示\", \"role\": \"库点管理员\", \"precondition\": \"已按新员工手机号完成搜索\", \"action\": \"查看搜索结果行的姓名、手机号/账号、岗位、所属收储点列\", \"expected_result\": \"该行手机号与新增时填写的 11 位手机号一致，姓名与填写的真实姓名一致，岗位显示所选现场岗位，所属收储点显示当前库点（东昌府区运河粮库）\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 8928,
+    "completion_tokens": 405,
+    "total_tokens": 9333,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 3552
+  }
+}

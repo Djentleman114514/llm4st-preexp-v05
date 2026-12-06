@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E02",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"仪表盘 Recent Activity 活动列表\", \"role\": \"Admin\", \"precondition\": \"已以 Admin 身份登录 BookStack，处于首页仪表盘，Recent Activity 卡片可见\", \"action\": \"读取 Recent Activity 卡片内全部活动条目，记录每条的活动描述、关联对象名称与相对时间文本\", \"expected_result\": \"成功读取到全部活动条目，每条均包含活动描述、关联对象名称与相对时间文本，且条目数量与页面显示一致（页面上下文为 6 条）\"}, {\"unit_id\": \"U2\", \"object\": \"Recent Activity 活动条目的相对时间\", \"role\": \"Admin\", \"precondition\": \"已读取 Recent Activity 全部活动条目及其相对时间\", \"action\": \"比较各活动条目的相对时间文本，判断是否存在至少两种可区分的时间值\", \"expected_result\": \"至少存在两条相对时间不同的活动条目（页面上下文含 20 hours ago、1 day ago、1 year ago 三种可区分时间）\"}, {\"unit_id\": \"U3\", \"object\": \"Recent Activity 活动条目的时间排序\", \"role\": \"Admin\", \"precondition\": \"已读取 Recent Activity 全部活动条目及其相对时间\", \"action\": \"按页面显示精度将相邻条目的相对时间从新到旧逐一比较\", \"expected_result\": \"活动条目按相对时间从新到旧排列，即相邻条目中后一条的时间不早于前一条；时间显示相同的相邻条目视为满足顺序要求\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4289,
+    "completion_tokens": 336,
+    "total_tokens": 4625,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096
+    },
+    "prompt_cache_hit_tokens": 4096,
+    "prompt_cache_miss_tokens": 193
+  }
+}

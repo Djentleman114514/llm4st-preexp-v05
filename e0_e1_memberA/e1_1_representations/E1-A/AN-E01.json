@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E01",
+  "group": "E1-A",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "测试计划：停用账号登录被拒与受保护路由守卫验证\n\n1. 前置条件：数据库与浏览器会话已复位，当前处于未登录状态，页面为 /#/login。\n操作：打开登录页，等待登录表单渲染完成。\n预期结果：页面 URL 为 /#/login；可见「欢迎回来」标题、用户名输入框、密码输入框、「登录」按钮。\n\n2. 前置条件：同上一步。\n操作：在用户名输入框填入已停用账号（is_active=False）的用户名，在密码输入框填入该账号原正确密码。\n预期结果：用户名输入框与密码输入框分别显示所填内容，两字段均非空。\n\n3. 前置条件：同上一步。\n操作：点击「登录」按钮。\n预期结果：登录请求被拒绝，页面出现登录失败提示（错误提示文案可见）；页面 URL 仍为 /#/login，未跳转到任何后台页面。\n\n4. 前置条件：同上一步，仍停留在 /#/login。\n操作：确认当前未建立登录态（页面仍展示登录表单，未出现后台布局或用户信息）。\n预期结果：登录表单仍可见，说明停用账号未获得任何会话。\n\n5. 前置条件：同上一步。\n操作：在浏览器地址栏直接导航至受保护页面 /#/booking/order。\n预期结果：路由守卫拦截，最终 URL 被重定向回 /#/login；页面展示登录表单（「欢迎回来」标题与「登录」按钮可见），未渲染 /#/booking/order 的页面内容。",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2473,
+    "completion_tokens": 332,
+    "total_tokens": 2805,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1193
+  }
+}
