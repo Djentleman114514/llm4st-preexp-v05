@@ -1,0 +1,157 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_01_correct_ref",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F5：正确打开 Page Template 并在任何修改前读取完整评论树基线 original，含层级断言，时序与目标均正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F6-F13：以精确文本 'I like this template' 输入并保存，保存后断言该评论内容可见，目标与内容逐字匹配。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F14-F16：reload 后重新采集 updated，并以 toEqual 精确断言目标评论恰好一条（parent:null），满足刷新后恰好新增且不重复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F3/F12/F14/F15/F17：基线 original 在修改前读取，reload 后 updated 与 original 通过 toEqual 严格深度比较（排除目标评论），完整验证原有评论树不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6263.75,
+    "input_tokens": 5940,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1704,
+    "reasoning_output_tokens": 0
+  }
+}

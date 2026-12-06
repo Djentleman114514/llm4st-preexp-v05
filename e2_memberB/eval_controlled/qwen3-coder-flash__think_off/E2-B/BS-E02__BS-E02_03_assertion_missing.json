@@ -1,0 +1,34 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_03_assertion_missing",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：确认至少有两条可区分时间的活动，并按页面显示精度验证活动从新到旧排列。脚本实际行为：仅验证了活动条目数量>=2且时间文本能解析为有限数字，但未验证时间排序逻辑（从新到旧）。偏差根因：缺少对时间戳排序正确性的断言，违反了‘按页面显示精度验证活动从新到旧排列’的核心要求。修复方向：应增加对 ages 数组是否按降序排列的验证，例如 expect(ages).toEqual(ages.slice().sort((a,b) => b-a))。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2677.15,
+    "input_tokens": 3197,
+    "cached_input_tokens": 768,
+    "output_tokens": 242,
+    "reasoning_output_tokens": 0
+  }
+}

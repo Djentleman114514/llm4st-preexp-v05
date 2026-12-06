@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_05_temporal_order_error",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中仅执行了输入非法企业名称的操作，未包含触发警告或拦截建档的断言。 | 该片段展示了输入非法长度统一社会信用代码（12345）后点击保存，系统显示前端警告提示，并且企业未被创建，符合U1的预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中读取了企业B的限额信息，但未进行断言确认其是否为初始值，因此无法完全满足U2要求。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段完整执行了修改企业A限额并保存的操作，包括填写上限值、点击保存按钮，并验证了保存成功的提示和对话框隐藏，符合U3预期。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过断言验证了企业A的年度售粮上限为500吨、每日预约车次上限为8车，符合U4要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过断言验证了企业B的限额在刷新后仍保持初始值，符合U5要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8580.25,
+    "input_tokens": 4719,
+    "cached_input_tokens": 1792,
+    "output_tokens": 2267,
+    "reasoning_output_tokens": 0
+  }
+}

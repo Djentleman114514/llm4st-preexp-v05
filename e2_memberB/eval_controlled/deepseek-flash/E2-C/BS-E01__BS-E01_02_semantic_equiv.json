@@ -1,0 +1,172 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_02_semantic_equiv",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含打开会话并点击「Page Template」链接的导航动作，但未断言 URL 为 /books/book/page/page-template、标题/内容包含「Page Template」或评论区域可见。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 45,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中调用了 snapshotComments(page) 获取刷新后的评论树，但未展示初始基线快照的获取过程，无法确认基线记录是否完整。 | 片段调用 snapshotComments 获取初始评论树，但仅断言长度 >= 2（弱化断言），未验证快照包含评论文本与父子层级关系。 | 片段引用了 beforeTree 作为基线，但未展示其获取或保存过程，无法确认基线快照的完整结构。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了点击 Add Comment、定位富文本编辑器、输入 newCommentText 并点击 Save Comment 的动作，但仅断言编辑器可见，未断言评论提交成功或新评论文本严格等于「I like this template」。 | 片段仅断言包含 newCommentText 的评论可见，但未展示发表评论的动作，且未验证文本严格等于「I like this template」。 | 片段仅定义新评论文本变量 'I like this template'，未执行发表评论动作，也未断言提交成功或新评论节点出现。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了刷新并断言评论树长度增加 1，但未验证原有评论节点完整保留、无重复丢失，也未断言新增节点恰好一条且文本严格等于目标评论。 | 片段断言新增节点恰好为1个且为根节点，并验证排除新评论后的保留节点与初始基线严格相等，覆盖了刷新后评论树严格等于初始树且仅新增一条目标评论的检查。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4065.3,
+    "input_tokens": 4306,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2225,
+    "reasoning_output_tokens": 0
+  }
+}

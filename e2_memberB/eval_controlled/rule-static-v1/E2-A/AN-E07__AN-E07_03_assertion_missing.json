@@ -1,0 +1,96 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_03_assertion_missing",
+  "method": "E2-A",
+  "model": "rule-static-v1",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "静态规则检查通过（共检测 8 条断言，命中基础关键词与比较规则）。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "静态规则检查通过（共检测 8 条断言，命中基础关键词与比较规则）。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "静态规则检查通过（共检测 8 条断言，命中基础关键词与比较规则）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 182.46,
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0
+  }
+}

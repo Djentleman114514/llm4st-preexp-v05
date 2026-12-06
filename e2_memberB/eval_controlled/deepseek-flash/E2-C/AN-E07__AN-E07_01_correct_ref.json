@@ -1,0 +1,223 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_01_correct_ref",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 65,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了点击新增企业、填写企业名与非法长度信用代码、点击保存的动作，但片段内未见保存后的前端警告提示断言，也未见企业列表未新增记录的断言，无法确认拦截效果。 | 片段仅断言企业 B 存在且非法企业未出现在列表中，未展示前端警告提示的断言，也未展示新增企业动作，无法完整覆盖 U1 的警告提示与拦截建档验证。 | 片段包含前端警告提示可见断言（L42）、关闭弹窗动作（L43）、弹窗隐藏断言（L44）以及企业列表不包含非法企业记录的断言（L45），完整覆盖 U1 的预期检查。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取企业 B 的限额（L47）并断言年度上限为有限正数（L48）、每日车次上限为正整数（L49），满足记录基线值的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 57,
+          "end_line": 58,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中打开配置弹窗后填入 500 与 8，点击保存限额，并断言保存成功提示与弹窗关闭，覆盖 U3 动作与检查。 | 片段定位企业 A 行并点击「查看及配置」打开弹窗（L51-53），但未展示填入 500/8 及保存成功的断言，证据不足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "action"
+        },
+        {
+          "start_line": 64,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了刷新并断言表格包含企业 A，但未断言企业 A 的年度售粮上限为 500、每日预约车次上限为 8，缺少精确持久化校验。 | 片段读取企业 A 的限额并精确断言年度上限为 500、每日车次上限为 8，满足 U4 的持久化精确校验。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 72,
+          "end_line": 72,
+          "role": "state_read"
+        },
+        {
+          "start_line": 73,
+          "end_line": 73,
+          "role": "assertion"
+        },
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取企业 B 的限额并与 beforeB 基线比较，断言年度与每日上限均保持不变，满足 U5 的校验。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4079.18,
+    "input_tokens": 5371,
+    "cached_input_tokens": 512,
+    "output_tokens": 2724,
+    "reasoning_output_tokens": 0
+  }
+}

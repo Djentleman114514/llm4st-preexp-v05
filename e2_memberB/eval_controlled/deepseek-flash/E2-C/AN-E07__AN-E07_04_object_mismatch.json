@@ -1,0 +1,162 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_04_object_mismatch",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.51,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅打开新增企业弹窗并填写企业名称，未填写非法信用代码、未点击保存，也未见警告提示或列表未新增的断言。 | 片段包含输入非法信用代码、点击保存、断言前端警告提示可见、关闭弹窗并断言企业列表不包含该企业记录，完整覆盖U1的预期检查。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取了企业B的限额并断言年度上限大于0，但未展示每日预约车次上限的读取或断言，也未记录两项初始值，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定位企业B行（但U3意图为企业A，存在对象错配风险；不过片段内动作完整：打开配置弹窗、填入500和8、点击保存并断言保存成功提示，局部满足U3动作与断言要求，但对象为企业B而非企业A，需结合上下文判断。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "片段刷新后读取企业B并断言其年度限额为500、每日限额为8，但U5要求企业B保持初始值不变；此处断言值与企业B初始值（应为原值）不符，存在对象/预期值错配。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4161.8,
+    "input_tokens": 4923,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2238,
+    "reasoning_output_tokens": 0
+  }
+}

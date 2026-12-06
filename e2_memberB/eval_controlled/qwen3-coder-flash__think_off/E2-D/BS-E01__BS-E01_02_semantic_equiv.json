@@ -1,0 +1,151 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_02_semantic_equiv",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功定位并执行了打开 Page Template 页面及获取评论树的操作，断言也符合要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功完成新评论的创建与保存过程，并验证了评论内容的显示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功验证刷新后评论树结构变化，包括新增评论数量、原有评论完整性及顺序一致性。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 17861.49,
+    "input_tokens": 6976,
+    "cached_input_tokens": 0,
+    "output_tokens": 1838,
+    "reasoning_output_tokens": 0
+  }
+}

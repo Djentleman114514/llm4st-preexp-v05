@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_03_assertion_missing",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录V1初始状态与过号次数，并对V1进行叫号和过号操作后刷新页面验证其过号次数增加1。脚本完整实现了该意图，包括读取初始状态、执行叫号与过号动作、确认提示信息、刷新页面并再次读取状态，最后通过断言验证过号次数正确增加了1，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2951.45,
+    "input_tokens": 2958,
+    "cached_input_tokens": 768,
+    "output_tokens": 283,
+    "reasoning_output_tokens": 0
+  }
+}

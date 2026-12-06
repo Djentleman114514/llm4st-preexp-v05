@@ -1,0 +1,66 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_01_correct_ref",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 25,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过 openSession 登录并导航到 Page Template 页面，随后用 commentTree 记录初始评论树（id、parent 层级、文本），并断言初始树非空且包含嵌套评论，完整捕获了初始评论树结构。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 34,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击 Add Comment，在富文本 iframe 中输入「I like this template」，校验编辑器内容后点击 Save Comment，并断言新评论文本可见，正确完成了发表目标评论的操作。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在保存后执行 page.reload() 再读取评论树，满足刷新持久化时序要求；断言新增文本的评论恰好一条且 parent 为 null（根评论），并断言其余评论严格等于初始评论树（toEqual 全量比对 id/parent/text），完整验证了原有节点保留、不重复、不丢失且恰好新增一条目标评论。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2285.08,
+    "input_tokens": 3239,
+    "cached_input_tokens": 2432,
+    "output_tokens": 393,
+    "reasoning_output_tokens": 0
+  }
+}

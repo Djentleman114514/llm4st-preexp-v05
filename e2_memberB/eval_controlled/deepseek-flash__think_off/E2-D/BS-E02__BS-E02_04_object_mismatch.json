@@ -1,0 +1,91 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_04_object_mismatch",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.0,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "L7 定位器 '#recently-viewed a.entity-list-item' 指向 My Recently Viewed 而非 Recent Activity。应改为定位 Recent Activity 区块（如 heading 'Recent Activity' 所在容器下的活动条目），并同时读取每条活动的相对时间文本（如 '20 hours ago'、'1 day ago'）。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "L9 数量断言对象错误；L10 应对相对时间文本去重（new Set(times).size > 1）而非对标题去重。需先正确采集 Recent Activity 的相对时间数组。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 13,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "缺少排序断言。应采集 Recent Activity 的相对时间序列，按页面显示精度解析（如 '20 hours ago'、'1 day ago'、'1 year ago'）并验证非递增（允许相等相邻），例如逐对比较 parsed[i] >= parsed[i+1]。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5147.71,
+    "input_tokens": 4426,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1177,
+    "reasoning_output_tokens": 0
+  }
+}

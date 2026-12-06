@@ -1,0 +1,64 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_04_object_mismatch",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 46,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证公告从草稿到提交审核再到发布再到撤回的完整状态流转。脚本准确实现了各阶段的状态检查与操作，包括初始状态校验、提交审核、待审核状态确认、审核通过后状态更新、撤回操作及最终状态回归至草稿，所有步骤均符合需求描述，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3885.02,
+    "input_tokens": 3659,
+    "cached_input_tokens": 0,
+    "output_tokens": 363,
+    "reasoning_output_tokens": 0
+  }
+}

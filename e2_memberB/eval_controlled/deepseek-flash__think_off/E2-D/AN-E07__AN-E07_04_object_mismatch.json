@@ -1,0 +1,155 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_04_object_mismatch",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 G2/G3/G7：新增企业弹窗填写非法信用代码并保存，F10 断言警告提示可见，F12 断言列表不含非法企业名，拦截建档验证完整，时序正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 命中 G4：F13 读取 beforeB，但仅 F14 对 annual 做 >0 弱断言，daily 基线未读取未断言。修复建议：在 F13 后补充 expect(beforeB.daily).toBeGreaterThan(0) 或记录精确值，并确保 beforeB 两项均被保存用于后续不变性比对。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U3 命中 G5/G8：F15 使用 ENTERPRISE_B 定位行并点击配置，修改的是企业 B 而非需求指定的企业 A。修复建议：将 F15 的 hasText 改为 ENTERPRISE_A（东昌府宏丰粮贸有限公司），确保对企业 A 打开配置弹窗并修改 500/8。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U4 命中 G6：reload 后 F24 读取 ENTERPRISE_B 并断言 500/8，验证的是企业 B 而非企业 A。修复建议：F24 改为 readEnterpriseLimits(page, ENTERPRISE_A)，F25/F26 断言企业 A 的 annual===500、daily===8。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.1,
+      "diagnostic_text": "U5 命中 G4/G6：缺少企业 B 不变性断言。修复建议：在 F24 后补充 expect(afterB.annual).toBe(beforeB.annual) 与 expect(afterB.daily).toBe(beforeB.daily)，且 beforeB 需在修改企业 A 之前完整记录两项精确值。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8278.91,
+    "input_tokens": 7274,
+    "cached_input_tokens": 3968,
+    "output_tokens": 2476,
+    "reasoning_output_tokens": 0
+  }
+}

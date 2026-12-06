@@ -1,0 +1,91 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_02_semantic_equiv",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅将 rawTexts 映射为相对时间秒数，未展示获取活动条目文本或条目数量的断言。 | 片段仅打开会话并定位 Recent Activity 的时间节点，未读取活动条目文本或相对时间，也未做数量一致性断言。 | 片段仅读取了 timeNodes 的文本内容，未展示活动条目文本与相对时间的完整获取，也未断言条目数量与页面一致。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "仅定位时间节点，未统计条目数量或验证至少两条时间不同的条目。 | 断言仅检查 rawTexts.length >= 2，未验证至少存在两条相对时间不同的条目，缺少可区分时间的断言。 | 断言 new Set(durations).size >= 2 为 true，表明至少存在两个不同的相对时间值，满足 U2 的可区分时间要求（条目数≥2 由不同时间值间接体现）。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "仅获取时间节点定位器，未提取时间值也未验证从新到旧的排序。 | 循环断言 durations[i] >= durations[i-1]，允许相邻相同，验证了 durations 数组非递减顺序，与从新到旧的时间排序意图一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2681.54,
+    "input_tokens": 3427,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1118,
+    "reasoning_output_tokens": 0
+  }
+}

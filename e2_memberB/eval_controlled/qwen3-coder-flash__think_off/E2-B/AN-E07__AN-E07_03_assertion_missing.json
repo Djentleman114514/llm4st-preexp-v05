@@ -1,0 +1,81 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_03_assertion_missing",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证非法信用代码建档被拦截。脚本通过点击新增企业、填入非法信用代码、点击保存并验证前端警告提示，符合预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：配置企业A的限额并保存。脚本通过点击查看及配置、修改限额并保存，验证了保存成功提示，符合预期。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 48,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新后验证企业A限额持久化。脚本通过刷新页面后重新读取并断言限额值为500和8，符合预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5344.75,
+    "input_tokens": 3460,
+    "cached_input_tokens": 2560,
+    "output_tokens": 487,
+    "reasoning_output_tokens": 0
+  }
+}

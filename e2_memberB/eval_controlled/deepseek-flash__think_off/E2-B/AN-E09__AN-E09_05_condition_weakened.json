@@ -1,0 +1,77 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_05_condition_weakened",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7667,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在操作前读取了 V1 与 V2 的状态和过号次数，并断言两者初始状态均为「排队中」，满足记录初始状态与过号次数的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击「叫号」后，脚本断言提示消息出现且 V1 状态单元格变为「已叫号」，完整实现了叫号并确认状态变更的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "脚本对 V1 执行过号并刷新，但断言被弱化：V1 过号次数仅校验 >= 初始值（需求要求严格等于初始值+1），V2 过号次数仅校验 >= 0（需求要求保持不变），且完全未断言 V2 的状态保持不变。应改为 expect(v1After.passCount).toBe(v1Before.passCount + 1)、expect(v2After.passCount).toBe(v2Before.passCount) 并断言 v2After.status 等于 v2Before.status。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1875.25,
+    "input_tokens": 2902,
+    "cached_input_tokens": 2304,
+    "output_tokens": 469,
+    "reasoning_output_tokens": 0
+  }
+}

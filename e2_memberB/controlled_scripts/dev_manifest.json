@@ -1,0 +1,264 @@
+{
+  "dataset_kind": "dev_calibration",
+  "description": "Member B dev-only controlled calibration set (3 dev tasks x 5 classes = 15 scripts). Strictly used for E2 prompt/slicer/thinking-mode calibration before freezing.",
+  "tasks": [
+    "BS-D01",
+    "AN-D03",
+    "AN-D05"
+  ],
+  "items": [
+    {
+      "task_id": "BS-D01",
+      "script_id": "BS-D01_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/dev/BS-D01/BS-D01_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "e0_cross_entity_transfer",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for BS-D01.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "BS-D01",
+      "script_id": "BS-D01_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/dev/BS-D01/BS-D01_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "e0_cross_entity_transfer",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses href attribute extraction, header Shelves nav link, and element-wise relative order check.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "BS-D01",
+      "script_id": "BS-D01_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/dev/BS-D01/BS-D01_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "e0_cross_entity_transfer",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        27,
+        28
+      ],
+      "mutation_note": "Verifies Shelf is first in My Recently Viewed, but omits asserting that the relative order of remaining items is preserved.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
+    },
+    {
+      "task_id": "BS-D01",
+      "script_id": "BS-D01_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/dev/BS-D01/BS-D01_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "e0_cross_entity_transfer",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        22,
+        26
+      ],
+      "mutation_note": "Re-opens the non-target entry instead of navigating to Shelves and opening target Shelf, then asserts the non-target item stays first.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    },
+    {
+      "task_id": "BS-D01",
+      "script_id": "BS-D01_05_temporal_order_error",
+      "script_path": "e2_memberB/controlled_scripts/dev/BS-D01/BS-D01_05_temporal_order_error.spec.mjs",
+      "sample_class": "temporal_order_error",
+      "family_relation": "e0_cross_entity_transfer",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "temporal_order_error"
+      ],
+      "fault_line_span": [
+        19,
+        25
+      ],
+      "mutation_note": "Records the baseline list AFTER visiting target Shelf instead of before visiting Shelf, making the before/after relative order check vacuous.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    },
+    {
+      "task_id": "AN-D03",
+      "script_id": "AN-D03_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D03/AN-D03_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-D03.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "AN-D03",
+      "script_id": "AN-D03_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D03/AN-D03_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses helper function, button[type=submit], and innerText assertions after reload.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "AN-D03",
+      "script_id": "AN-D03_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D03/AN-D03_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        21,
+        22
+      ],
+      "mutation_note": "Reloads the page after saving, but omits asserting the persisted rule value and paused auto check-in notice.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
+    },
+    {
+      "task_id": "AN-D03",
+      "script_id": "AN-D03_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D03/AN-D03_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        18,
+        26
+      ],
+      "mutation_note": "Switches to wrong target option '所有车辆经过都打卡' (allow_walkin) instead of '所有车辆经过都不打卡' (disabled), and verifies that wrong option after reload.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    },
+    {
+      "task_id": "AN-D03",
+      "script_id": "AN-D03_05_temporal_order_error",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D03/AN-D03_05_temporal_order_error.spec.mjs",
+      "sample_class": "temporal_order_error",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "temporal_order_error"
+      ],
+      "fault_line_span": [
+        22,
+        25
+      ],
+      "mutation_note": "Asserts the new rule and notice BEFORE reloading the page (and only calls reload at the end without post-reload checks), failing to verify post-reload persistence.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    },
+    {
+      "task_id": "AN-D05",
+      "script_id": "AN-D05_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D05/AN-D05_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-D05.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "AN-D05",
+      "script_id": "AN-D05_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D05/AN-D05_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses textContent numeric parsing, every() intersection assertion, and numeric equality check on reset.",
+      "replay_clean_pass": true,
+      "fault_span_kind": null
+    },
+    {
+      "task_id": "AN-D05",
+      "script_id": "AN-D05_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D05/AN-D05_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        37,
+        38
+      ],
+      "mutation_note": "Clicks reset button at the end, but omits asserting that filter inputs are cleared and staff count is restored to initialTotal.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "deletion_anchor"
+    },
+    {
+      "task_id": "AN-D05",
+      "script_id": "AN-D05_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D05/AN-D05_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        29,
+        31
+      ],
+      "mutation_note": "After clicking query, asserts the search bar input widgets instead of checking the returned table rows and distractor exclusion.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    },
+    {
+      "task_id": "AN-D05",
+      "script_id": "AN-D05_05_condition_weakened",
+      "script_path": "e2_memberB/controlled_scripts/dev/AN-D05/AN-D05_05_condition_weakened.spec.mjs",
+      "sample_class": "condition_weakened",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "condition_weakened"
+      ],
+      "fault_line_span": [
+        29,
+        35
+      ],
+      "mutation_note": "Weakens combined intersection/exclusion check to rows.count() > 0, and weakens post-reset exact count check to > 0 instead of === initialTotal.",
+      "replay_clean_pass": true,
+      "fault_span_kind": "faulty_code"
+    }
+  ],
+  "replay_verified_count": 15
+}

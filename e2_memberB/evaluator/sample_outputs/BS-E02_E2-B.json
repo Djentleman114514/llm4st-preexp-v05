@@ -1,0 +1,60 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "smoke_BS-E02_ref",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过 openSession 登录并读取 #recent-activity 下全部活动条目的相对时间文本，断言条目数 >= 2，满足“读取全部活动条目及相对时间、至少两条可区分时间活动”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "age() 将相对时间按页面精度解析为秒数，断言全部可解析、存在至少两个不同时间值，并用 ages 与升序排序结果相等来验证从新到旧排列，允许相同时间相邻，语义强度与需求一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1339.07,
+    "input_tokens": 3033,
+    "cached_input_tokens": 0,
+    "output_tokens": 260,
+    "reasoning_output_tokens": 0
+  }
+}

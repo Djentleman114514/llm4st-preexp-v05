@@ -1,0 +1,112 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_03_assertion_missing",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F4：正确打开 Page Template 并在任何修改前用 commentTree 捕获完整初始评论树 original。基线时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5-F11：精确文本 'I like this template' 输入并保存，保存后断言可见。文本与目标对象精确匹配，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "U3 存在缺陷：reload 后（L33）仅断言新评论可见（L35），未重新调用 commentTree 读取刷新后评论树，也未与 original 做严格相等比较或精确增量（长度 === original.length+1、原有节点逐项保留）校验。修复建议：在 L33 reload 之后新增 const after = await commentTree(page); 并断言 expect(after).toEqual([...original, {text:'I like this template', ...}]) 或至少 expect(after.length).toBe(original.length+1) 且逐项校验 original 全部节点仍存在且不重复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6455.33,
+    "input_tokens": 5422,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1456,
+    "reasoning_output_tokens": 0
+  }
+}

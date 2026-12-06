@@ -1,0 +1,126 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_03_assertion_missing",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.45,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅点击了「新增企业」并定位弹窗，未输入企业名/非法信用代码，也未点击保存或断言警告提示与列表未新增，故证据不足。 | 片段填写企业名与非法长度信用代码后点击保存，断言出现18位统一社会信用代码警告提示，并断言列表未包含该非法企业，覆盖前端拦截与不建档。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了打开企业A配置、填写500和8并点击保存的动作，但片段内未包含保存成功或无校验错误的断言。 | 片段包含保存成功提示与编辑弹窗关闭的断言，可间接佐证企业A限额保存成功，但未展示修改500/8及点击保存的动作，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行刷新页面，读取企业A限额，并精确断言年度上限为500、每日车次上限为8，满足U4要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3892.99,
+    "input_tokens": 4765,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1896,
+    "reasoning_output_tokens": 0
+  }
+}

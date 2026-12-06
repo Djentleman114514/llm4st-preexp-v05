@@ -1,0 +1,45 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.1,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求读取「Recent Activity」中的全部活动条目及其相对时间，并验证至少两条可区分时间的活动。脚本却定位 #recently-viewed a.entity-list-item（My Recently Viewed 区域），业务对象错配；且完全未读取/断言相对时间文本，也未验证时间可区分性，缺少关键断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "需求要求按页面显示精度验证活动从新到旧排列（允许相同时间相邻）。脚本没有任何对活动条目顺序或时间排序的断言，该意图完全缺失。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1276.34,
+    "input_tokens": 2799,
+    "cached_input_tokens": 2432,
+    "output_tokens": 224,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.2,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求类型选择「收购公告」，脚本第18行却选择了「政策信息」，业务对象错配；因此最终断言的目标公告应为「V05夏粮小麦集中收购公告」，脚本却断言 POLICY_TITLE='V05夏粮托市收购政策信息'（第5、11、30行），验证了错误对象。此外脚本未显式断言所有干扰公告（草稿收购公告、已发布政策信息、已发布秋粮玉米公告）被排除，仅靠 toHaveCount(1) 间接覆盖，且该计数基于错误过滤条件。应改为选择「收购公告」并断言目标公告存在、干扰项均不存在。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1788.77,
+    "input_tokens": 2975,
+    "cached_input_tokens": 2432,
+    "output_tokens": 253,
+    "reasoning_output_tokens": 0
+  }
+}

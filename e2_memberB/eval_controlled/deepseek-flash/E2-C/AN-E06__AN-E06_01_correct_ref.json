@@ -1,0 +1,168 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_01_correct_ref",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段以库点管理员打开公告页并断言表格包含目标标题，但未验证当前账号可发布范围显示为「聊城东昌府实验收储点」，缺少该断言。 | 片段仅断言表格包含目标标题，未验证公告数据行存在或账号可发布范围显示为「聊城东昌府实验收储点」。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段遍历行文本并断言每行包含「已发布」，但未展示选择「已发布」筛选动作，且未验证草稿等非已发布公告被排除。 | 片段点击了第一个下拉框并选择「已发布」，执行了状态筛选动作，但片段内未见对筛选结果的断言验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了选择「收购公告」类型的动作，但未在本片段内断言列表所有结果类型均为「收购公告」。 | 片段遍历行文本并断言每行包含「收购公告」，但未展示选择「收购公告」筛选动作，且未验证其他类型公告被排除。 | 片段仅点击了第二个下拉框（类型筛选），但未选择「收购公告」选项，也无结果断言，证据不足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了在搜索框输入「夏粮」的动作，但未在本片段内断言列表结果标题或来源包含「夏粮」。 | 片段遍历行文本并断言每行包含「夏粮」，但未展示输入关键字「夏粮」的搜索动作，且未验证标题或来源包含关键字。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 25,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含选择类型、输入关键字及断言行数为1，但未断言目标公告的具体内容（如标题包含「夏粮」且类型为收购公告），也未验证干扰公告被排除，证据不完整。 | 片段断言表格包含目标标题，遍历所有行文本并断言每行同时包含「已发布」「收购公告」「夏粮」，且断言表格不包含所有干扰公告，完整覆盖组合筛选的精准展示与排除要求。 | 片段包含状态筛选选择「已发布」及打开类型下拉框的动作，属于组合筛选的一部分，但缺少类型与关键字选择及对组合结果的断言验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4855.17,
+    "input_tokens": 4642,
+    "cached_input_tokens": 896,
+    "output_tokens": 2419,
+    "reasoning_output_tokens": 0
+  }
+}

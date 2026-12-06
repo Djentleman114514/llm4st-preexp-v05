@@ -1,0 +1,88 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_05_temporal_order_error",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.825,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 5,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过 openSession 登录并点击 Page Template 链接进入目标页面，随后用 commentTree 采集初始评论树（含 id、parent 层级与文本），完整实现了记录初始评论树结构的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击 Add Comment、在富文本 iframe 中输入「I like this template」并点击 Save Comment，随后断言该评论文本可见，正确实现了发表并保存新评论的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本断言新增评论恰好一条且 parent 为 null，并断言其余评论严格等于初始评论树（toEqual 全量比对 id/parent/text），满足原有节点完整保留、不重复、不丢失的严格校验要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求要求保存刷新后验证评论树，但脚本在刷新前完成全部断言，刷新后未重新读取并断言评论树持久化，时序与持久化验证缺失；应在 page.reload() 后再次采集 commentTree 并重复严格比对断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2120.0,
+    "input_tokens": 3205,
+    "cached_input_tokens": 3071,
+    "output_tokens": 441,
+    "reasoning_output_tokens": 0
+  }
+}

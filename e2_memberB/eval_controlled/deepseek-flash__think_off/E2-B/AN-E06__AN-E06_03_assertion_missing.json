@@ -1,0 +1,57 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_03_assertion_missing",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "脚本正确组合选择了状态「已发布」、类型「收购公告」并输入关键字「夏粮」，但最终仅断言表格包含目标标题，未验证每条结果同时满足状态=已发布、类型=收购公告、标题或来源包含「夏粮」的多条件交集，也未验证所有干扰公告（草稿收购公告、已发布政策信息、已发布秋粮收购公告等）被排除，断言强度明显弱于需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求验证三类两两满足的干扰公告均被排除，脚本完全没有对干扰公告（V05夏粮小麦收购草稿通知、V05夏粮托市收购政策信息、V05秋粮玉米集中收购公告）做排除断言，缺少对错误对象/干扰项的负向校验。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1414.89,
+    "input_tokens": 2860,
+    "cached_input_tokens": 2432,
+    "output_tokens": 312,
+    "reasoning_output_tokens": 0
+  }
+}

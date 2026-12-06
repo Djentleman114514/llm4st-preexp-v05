@@ -1,0 +1,44 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_04_object_mismatch",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录初始评论树并验证新评论添加后结构完整性。脚本通过commentTree()函数提取评论树，并在提交新评论后重新加载页面，使用filter和toEqual进行严格比对，确保新增评论存在且原有评论结构未变，符合语义等价要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2628.19,
+    "input_tokens": 3410,
+    "cached_input_tokens": 0,
+    "output_tokens": 234,
+    "reasoning_output_tokens": 0
+  }
+}

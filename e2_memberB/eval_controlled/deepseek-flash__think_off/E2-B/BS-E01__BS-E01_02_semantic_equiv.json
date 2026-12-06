@@ -1,0 +1,71 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 5,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本登录后导航到 Page Template 页面，并在发表评论前通过 snapshotComments 记录完整评论树（commentId、parentId、body），满足记录初始评论树结构的需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 34,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击 Add Comment，在富文本 iframe 中输入「I like this template」并保存，随后断言新评论可见，完整实现了发表目标评论的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新快照评论树，断言总数恰为 before+1、新增节点恰好 1 条且为根节点（parentId 为 null），并用 toStrictEqual 逐条校验原有节点完整保留、不重复、不丢失，严格等价于需求要求的评论树相等与恰好新增一条。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1822.81,
+    "input_tokens": 3340,
+    "cached_input_tokens": 2432,
+    "output_tokens": 385,
+    "reasoning_output_tokens": 0
+  }
+}

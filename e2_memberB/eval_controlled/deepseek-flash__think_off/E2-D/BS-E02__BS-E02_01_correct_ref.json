@@ -1,0 +1,75 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_01_correct_ref",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F7：打开仪表盘后读取 #recent-activity 全部相对时间，断言条目数>=2、全部可解析、且存在至少两种不同时间值，满足『至少两条可区分时间的活动』要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5 与 F8：将相对时间解析为秒数后，用 expect(ages).toEqual([...ages].sort((a,b)=>a-b)) 精确校验全序列升序（从新到旧），sort 稳定比较允许相等相邻条目，满足页面显示精度的排序验证要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4518.55,
+    "input_tokens": 4717,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1007,
+    "reasoning_output_tokens": 0
+  }
+}

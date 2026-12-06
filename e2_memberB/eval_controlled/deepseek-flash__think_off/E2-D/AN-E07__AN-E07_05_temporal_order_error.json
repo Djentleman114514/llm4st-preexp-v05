@@ -1,0 +1,122 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_05_temporal_order_error",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F5/F7/F8/F9/F10/F11/F12，警告提示与拦截建档均有精确断言，目标对象与非法长度正确，时序正确，满足需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F13，企业 B 基线在修改企业 A 之前读取，目标对象正确，满足需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F14/F15/F17/F18/F19/F20/F21，企业 A 两项限额修改为 500 与 8 并保存，目标与数值正确，满足需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 50,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 54,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 的 A 持久化断言（L51-52）与 B 不变断言（L55-56）均在 reload()（L58）之前执行，刷新后无任何断言，未验证刷新后持久化。修复建议：将 page.reload() 提前至 L50 之前，并在 reload 后重新读取 afterA/afterB 再执行 toBe(500)/toBe(8) 与 B 基线相等断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6740.67,
+    "input_tokens": 7243,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1746,
+    "reasoning_output_tokens": 0
+  }
+}

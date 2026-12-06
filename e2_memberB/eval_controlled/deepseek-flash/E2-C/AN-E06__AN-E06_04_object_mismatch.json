@@ -1,0 +1,173 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_04_object_mismatch",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开了公告管理页并断言表格包含 POLICY_TITLE，也定位了筛选栏下拉框，但未验证状态下拉框默认「全部状态」、类型下拉框默认「全部类型」及搜索框「搜索标题、来源」等控件，断言不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段在第一个下拉框选择了「已发布」，执行了状态筛选动作，但片段内未见对列表过滤结果的断言。 | 片段对每行断言包含「已发布」，可视为状态过滤的局部证据，但未展示选择「已发布」的动作，也未验证草稿等被排除。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段在第二个下拉框选择了「政策信息」而非「收购公告」，与意图类型不符，且片段内无过滤结果断言。 | 片段断言每行包含「政策信息」，与类型过滤相关，但未展示选择「收购公告」的动作，也未验证其他类型被排除。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言每行包含「夏粮」，与关键字过滤相关，但未展示输入「夏粮」的动作，也未验证标题或来源匹配。 | 片段执行了在搜索框输入「夏粮」的动作，并断言表格行数为1，但未验证列表内容是否仅展示标题或来源包含「夏粮」的公告，缺少对过滤结果内容的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅设置了状态「已发布」和类型「政策信息」，缺少关键字「夏粮」输入，且类型与组合条件不符，片段内也无组合过滤结果断言。 | 片段对每行同时断言已发布、政策信息、夏粮，并断言表格包含目标标题，提供组合过滤的局部证据，但未展示三条件设置动作，也未验证干扰公告被排除。 | 片段仅包含关键字「夏粮」的输入和行数断言，未涉及状态「已发布」和类型「收购公告」的组合条件，也未验证目标公告展示及干扰公告排除。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5806.02,
+    "input_tokens": 4553,
+    "cached_input_tokens": 1659,
+    "output_tokens": 2250,
+    "reasoning_output_tokens": 0
+  }
+}

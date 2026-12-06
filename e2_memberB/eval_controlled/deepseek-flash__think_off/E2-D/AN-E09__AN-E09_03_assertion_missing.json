@@ -1,0 +1,132 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_03_assertion_missing",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.6,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U1 仅覆盖 V1 基线（L24-25），缺失 V2（鲁PB0902）初始状态与过号次数的读取与断言。修复建议：在 L24 附近增加 const v2Before = await readVehicleState(page, '鲁PB0902')，并断言其 status 与 passCount 初始值。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F4 叫号动作与 F5/F6 状态断言，目标对象 V1 与状态列匹配，时序正确，满足需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中过号动作、reload 边界与刷新后精确增量断言（L39），时序与强度均正确，满足需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "U4 完全缺失 V2 对照断言。修复建议：在 reload（L37）之后增加 const v2After = await readVehicleState(page,'鲁PB0902')，并断言 v2After.status === v2Before.status 且 v2After.passCount === v2Before.passCount。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6160.98,
+    "input_tokens": 5669,
+    "cached_input_tokens": 3072,
+    "output_tokens": 1678,
+    "reasoning_output_tokens": 0
+  }
+}

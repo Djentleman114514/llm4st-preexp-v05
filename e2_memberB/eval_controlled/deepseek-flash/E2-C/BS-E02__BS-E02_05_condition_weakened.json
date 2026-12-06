@@ -1,0 +1,92 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_05_condition_weakened",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.2667,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段仅从 labels 映射出 ages，属于读取活动条目相对时间的部分动作，但未展示获取全部活动条目及描述文本，也无断言。 | 该片段定位了 Recent Activity 条目并读取其内部文本，但仅读取 small 元素（可能只是相对时间），未展示活动描述文本，也未断言完整性。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "断言 labels.length≥2 覆盖了条目总数≥2 的部分，但未验证至少两条相对时间文本不同，且使用 >= 弱化断言。 | 该片段提取了 ages 数组，可能用于后续计数或去重判断，但片段内未见条目总数≥2或时间可区分的断言。 | 读取了条目文本数组，但片段内未检查条目数量≥2或时间文本是否可区分。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "该片段生成 ages 数组，可能是排序验证的输入，但片段内未见相邻时间单调不增的比较或断言。 | 获取了相对时间文本列表，但片段内未进行相邻条目时间单调不增的比较断言。 | 该断言仅比较首尾两个时间值（ages[0] <= ages[last]），未逐条比较相邻条目，无法验证单调不增的排序；且方向为 ages[0] <= 末项，若 ages 按从新到旧（时间值递减）排列则此断言方向相反，属于条件弱化与顺序错误。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3008.25,
+    "input_tokens": 3386,
+    "cached_input_tokens": 2176,
+    "output_tokens": 1152,
+    "reasoning_output_tokens": 0
+  }
+}
