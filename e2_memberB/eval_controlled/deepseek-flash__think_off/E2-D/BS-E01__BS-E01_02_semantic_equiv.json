@@ -1,0 +1,148 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_02_semantic_equiv",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F4：正确打开 Page Template 并在任何修改前采集 beforeTree 基线，含非空断言，时序正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5-F11：正确输入并保存目标评论，保存后断言可见，内容与目标一致。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F10/F12/F13/F14：刷新后精确断言总数 +1，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F15-F17：精确断言目标评论恰好 1 条且为顶层节点，满足需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F18-F20：数量相等 + 逐项 toStrictEqual 严格比对，完整覆盖原有评论树不变性，满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6318.0,
+    "input_tokens": 6533,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1730,
+    "reasoning_output_tokens": 0
+  }
+}

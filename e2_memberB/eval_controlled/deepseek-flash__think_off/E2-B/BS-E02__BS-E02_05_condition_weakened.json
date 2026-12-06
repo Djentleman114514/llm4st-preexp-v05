@@ -1,0 +1,66 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_05_condition_weakened",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过 openSession 登录并读取 #recent-activity 下全部活动条目的相对时间文本，符合读取全部活动条目及相对时间的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言 labels.length >= 2，确认至少存在两条可区分时间的活动条目，满足需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将相对时间解析为秒数并断言首条年龄 <= 末条年龄，即从新到旧排列；使用 <= 允许相邻条目时间相同，符合页面显示精度与允许相同时间的需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1437.32,
+    "input_tokens": 3007,
+    "cached_input_tokens": 2688,
+    "output_tokens": 322,
+    "reasoning_output_tokens": 0
+  }
+}

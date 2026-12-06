@@ -1,0 +1,109 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_02_semantic_equiv",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本完整覆盖了需求中的所有关键步骤和验证点。从打开页面开始，依次进行状态筛选、类型筛选、关键字输入，并最终通过多个断言确保结果符合预期。所有断言均为强条件判断，且目标对象一致，时序逻辑正确，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 12424.16,
+    "input_tokens": 6132,
+    "cached_input_tokens": 1792,
+    "output_tokens": 1220,
+    "reasoning_output_tokens": 0
+  }
+}

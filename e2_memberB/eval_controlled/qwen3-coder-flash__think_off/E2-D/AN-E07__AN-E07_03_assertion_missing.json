@@ -1,0 +1,146 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_03_assertion_missing",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了新增企业的非法数据录入流程，并通过断言验证了警告提示和未建档行为。所有操作与断言均准确指向目标对象，时序正确，语义强度达标。无需修改。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整实现了企业 A 的限额修改流程，包括定位、打开配置弹窗、设置数值、保存并验证操作完成。所有步骤都精确对应目标对象，断言强度达标，无需修改。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整验证了企业 A 的限额在刷新后仍精确保持为 500 和 8，符合持久化要求。但注意：需求还要求验证企业 B 的限额未变，而当前片段未体现对此的验证，因此应补充相关断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 20364.46,
+    "input_tokens": 7064,
+    "cached_input_tokens": 0,
+    "output_tokens": 2131,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from e2_evaluators import evaluate_script, run_ast_slicer  # noqa: E402
 from e2d_evaluator import build_run_record  # noqa: E402
+from llm_client import resolve_provider_config  # noqa: E402
 from schema_validator import validate_evaluator_output  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -49,7 +50,10 @@ def run_one(
     if not script_path.is_absolute():
         script_path = REPO_ROOT / script_path
 
-    eff_model = "rule-static-v1" if method == "E2-A" else (model or ("deepseek-flash" if provider == "deepseek" else "open_model"))
+    if method == "E2-A":
+        eff_model = "rule-static-v1"
+    else:
+        eff_model = model or resolve_provider_config(provider=provider)["model"]
     eff_thinking = "n/a" if method == "E2-A" else ("off" if method == "E2-C" else thinking_mode)
     model_dir = f"{slugify(eff_model)}__think_{eff_thinking}" if method in ("E2-B", "E2-D") else slugify(eff_model)
     out_path = out_dir / model_dir / method / f"{task_id}__{script_id}.json"

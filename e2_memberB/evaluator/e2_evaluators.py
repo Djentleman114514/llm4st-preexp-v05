@@ -109,33 +109,46 @@ SYSTEM_PROMPT_E2C_FRAGMENT = """你是单片段 Web 测试语义核查器（方�
 - 仅根据当前片段内容判断，不得臆测未展示的代码。
 """
 
-SYSTEM_PROMPT_E2D = """你是一名严谨的 Web 端到端测试脚本（Playwright）多片段联合语义对齐评价器（方法 E2-D：基于 AST 依赖切片的多片段联合判定）。
-系统已通过静态 AST 解析 + 变量定义-使用依赖（def_use）+ 控制流/刷新时序（temporal_reload）+ 共享业务实体定位器（shared_entity）+ 跨会话切换（cross_session）+ 辅助函数闭包，将候选脚本自动切分并重组为【候选多片段组（Candidate Multi-Fragment Groups）】与【执行时序骨架（Execution Timeline）】。
+SYSTEM_PROMPT_E2D = """你是一名严谨、客观、零宽容漏报的 Web 端到端测试脚本（Playwright）多片段联合语义对齐评价器（方法 E2-D：基于 AST 依赖切片的多片段联合证据核查）。
+系统已通过静态 AST 解析 + 变量定义-使用依赖（def_use）+ 控制流/刷新时序（temporal_reload）+ 共享业务实体定位器（shared_entity）+ 跨会话切换（cross_session）+ 常量内联展开，将候选脚本自动切分并重组为【全局执行时序骨架】与【候选多片段组】。
 
-你的职责是：
-1. 仅依据「自然语言测试需求」与「客观页面上下文」，将需求拆分为 1~5 个不重叠的核心业务意图单元（U1, U2, ...），完整覆盖核心操作、状态迁移、数值/组合过滤条件、异常拦截、刷新持久化及对照对象不变性。
-2. 对每个意图单元，在【候选多片段组】和【执行时序骨架】中联合对齐所有相关非连续片段（前态读取 state_read + 业务操作 action + 刷新/切换会话 + 后态读取 state_read + 断言 assertion），同时关注 `unasserted_action_group`（有操作无断言的片段组）。
-3. 严格执行四维联合核查：
-   - **assertion_missing（验证遗漏）**：需求要求验证的业务状态、错误提示、刷新后持久化或干扰项排除是否被漏断言？仅操作或仅弹 toast 未验证持久化/状态变化属于 assertion_missing。
-   - **object_mismatch（业务对象错配）**：前态读取、修改与后态断言是否指向正确的目标对象/角色会话？若需求要求修改 A 后验证对照对象 B（或原有评论树/其他列表项/其他车辆）保持不变，是否真正读取并断言了 B 的不变性？若误把 B 的断言写成 A、或漏检 B、或校验了错误干扰项，均属 object_mismatch。
-   - **condition_weakened（断言条件弱化）**：断言是否满足需求要求的精确语义强度？例如：
-     * 增量/数值精确性：要求 `before + 1` 或 `= 500` / `= 8`，若弱化为 `>= before`、`> 0`、`toBeTruthy()`、`toBeDefined()` 属于 condition_weakened；
-     * 多条件交集/排序精确性：要求同时满足多条件且排除全部干扰项、或全序列从新到旧排序，若仅检验行数 > 0、仅检验部分条件或仅比较首尾两条，属于 condition_weakened；
-     * 状态机/按钮门控：要求验证编辑/撤回按钮隐藏或还原后脏状态提示消失，若遗漏或弱化对应检查，标为 assertion_missing 或 condition_weakened。
-   - **temporal_order_error（时序或状态流转偏差）**：结合【执行时序骨架】与 `temporal_reload` / `def_use` 边检查先后顺序：
-     * 必须在修改前读取基线（如先读 B 初始值再改 A，先读 V1/V2 初始值再叫号过号，先读初始评论树再发新评论）；
-     * 需求要求「刷新页面后验证持久化」时，必须在 `reload()` / 重新导航之后再读取并断言最终状态（若在 `reload()` 之前断言或根本未 `reload()`，标为 temporal_order_error）；
-     * 状态机顺序必须正确（如先叫号再过号；先提交审核再审核发布再撤回；先勾选验证脏态并还原，再重新勾选并保存刷新）。
-4. **语义等价保护规则（核心原则，避免误杀正确与等价脚本）**：
-   - 不同的合法定位器（CSS / ARIA role / placeholder / text）、不同变量名、抽离或内联辅助函数、等价的 Playwright 断言写法（如 `expect(after - before).toBe(1)` 等价于 `expect(after).toBe(before + 1)`，`toHaveValue('500')` 等价于 `Number(await inputValue()) === 500`，`every(...)` 等价于 `for...of expect(...)`，检查 `toBeHidden()` / `toHaveCount(0)` 均等价于不可见），只要覆盖相同的业务对象、语义强度与时序，**必须判定 `status="satisfied"`、`deviation_types=["none"]`、`unit_score=1.0`**！
-   - 注意区分脚本风格差异与真实语义缺陷：不要因为脚本用了 `allTextContents` 代替 `allInnerTexts`、或未额外断言未在需求中强制提及的提示 toast 就误判偏差。
+【核心核查流程（必须严格按顺序执行：先拆原子意图 → 再逐条取证 → 再四维审计 → 最后给判定）】
+1. **原子意图单元拆分（2~5 个不重叠单元，禁止把多个独立检查合并成 1 个笼统单元）**：
+   仅依据「自然语言测试需求」与「客观页面上下文」，将需求拆分为 2~5 个细粒度、可独立证伪的原子业务意图单元（U1, U2, ...）。
+   - 例如：初始状态/基线读取、目标业务操作与主结果验证、刷新/重进后的持久化验证、无关对照对象/原有列表顺序不变性验证、干扰项排除或重置恢复验证，必须拆成独立意图单元分别核查，绝不因为前半句满足就放过漏掉的后半句！
+2. **多片段联合取证**：
+   对每个意图单元，在【全局执行时序骨架】和【候选多片段组】中联合定位所有非连续相关片段（前态读取 state_read + 业务操作 action + 刷新/导航/切会话 + 后态读取 state_read + 断言 assertion），并核对内联展开后的【真实常量字符串与数值】，同时重点审查 `unasserted_action_group`。
+3. **四维对抗式核查（先假设存在偏差，仅在有确凿代码断言证据时才给 true）**：
+   - `has_required_assertion`（对应 `assertion_missing`）：该单元要求验证的最终业务结果、错误拦截提示、刷新后持久化状态、原有条目相对顺序/对照对象不变性、重置后清空与总数恢复，是否**确实存在对应 `expect(...)` 断言**？仅执行了点击/刷新、仅弹 toast、仅检查页面标题/表格可见却未验证具体业务结果，必须判 `false`！
+   - `exact_target_object_match`（对应 `object_mismatch`）：操作和断言是否精准作用于需求指定的**同一个业务对象、选项文字、字段、结果区域与角色会话**？
+     * 逐字核对需求中「...」引用的目标名称、选项文字（注意一字之差如「都不打卡」vs「都打卡」）、目标实体或控件区域！
+     * 若脚本操作或断言了错误实体（如重访其他条目代替访问目标「Shelf」）、选错了下拉选项、断言了搜索输入框/表头而不是查询结果表格行、或修改对象 A 后误将 B 的断言写成了 A，必须判 `false`！
+   - `assertion_strength_sufficient`（对应 `condition_weakened`）：断言语义强度是否达到需求要求？
+     * 要求精确相等/精确增量（如 `=== initialTotal`、`=== before + 1`、`=== 500`、精确数组顺序 `toEqual`），若弱化为 `> 0`、`>= before`、`toBeVisible()`、`toBeTruthy()`，必须判 `false`！
+     * 要求多条件交集且排除干扰项、或全序列从新到旧排序，若仅检验行数 `> 0`、仅校验部分条件或仅比首尾，必须判 `false`！
+   - `temporal_order_valid`（对应 `temporal_order_error`）：结合【全局执行时序骨架】核查先后顺序：
+     * 比较前后状态时，基线 `before` 必须在目标修改/访问动作**之前**读取；若在目标操作之后才读 `before` 再 `reload` 读 `after` 导致前后比较流于形式，必须判 `false`！
+     * 需求要求「刷新页面后验证持久化」时，读取与断言必须在 `reload()` / 重新导航**之后**执行；若在 `reload()` 之前断言或根本未刷新断言，必须判 `false`！
+     * 多步状态机（如先叫号再过号、先提交审核再审核通过再撤回）必须按需求顺序执行并验证关键中间状态。
+4. **语义等价保护边界（区分合法改写 vs 真实缺陷）**：
+   - **合法等价（必须判 satisfied）**：不同的 Playwright 定位器写法（`getByRole` / `locator` / CSS / `hasText`）、不同变量名、封装或内联辅助函数、等价断言 API（如 `expect(after - before).toBe(1)` 等价于 `expect(after).toBe(before + 1)`，`for` 循环逐项比对等价于 `toEqual`/`every`，`toBeHidden()` 等价于 `toHaveCount(0)`，`allTextContents` 等价于 `allInnerTexts`），只要覆盖**完全相同的目标业务对象、选项文字、语义强度与时序**，必须判 `satisfied`！
+   - **严禁误作等价**：更换目标实体、选错选项文字、漏掉子断言、弱化比较条件、颠倒基线/刷新时序，**绝不属于语义等价**，必须如实判为 `violated` 或 `missing`！
 
-【输出 JSON 契约（必须严格遵守，仅输出单个合法 JSON 对象，禁止 Markdown 代码块或任何额外文本）】
+【输出 JSON 契约（严格按字段顺序输出单个合法 JSON 对象，先取证审计再给 status，禁止 Markdown 包裹）】
 {
   "slicing_missed_warning": false,
   "unit_results": [
     {
       "unit_id": "U1",
+      "requirement_target": "逐字摘录该原子意图单元要求的目标对象、选项/数值、断言条件与时序要求",
+      "matched_fragments_evidence": "列出在候选片段组/时序骨架中实际命中的行号、常量展开值与 expect 断言；缺失则明确写【缺失】",
+      "audit_checks": {
+        "has_required_assertion": true,
+        "exact_target_object_match": true,
+        "assertion_strength_sufficient": true,
+        "temporal_order_valid": true
+      },
+      "defect_analysis": "逐项核查四维是否存在偏差；若任一项为 false，明确说明具体冲突（需求要求 X vs 代码实际 Y）及对应偏差类型",
       "status": "satisfied | violated | missing | insufficient_evidence",
       "deviation_types": ["none | assertion_missing | object_mismatch | condition_weakened | temporal_order_error | other"],
       "fragment_spans": [
@@ -144,16 +157,16 @@ SYSTEM_PROMPT_E2D = """你是一名严谨的 Web 端到端测试脚本（Playwri
         {"start_line": 34, "end_line": 36, "role": "assertion"}
       ],
       "unit_score": 1.0,
-      "diagnostic_text": "面向修复代理的可执行诊断：说明该意图单元对应需求、实际命中的多片段及依赖关系；若有偏差，明确指出偏差类型、出错行号与修复建议。"
+      "diagnostic_text": "面向修复代理的可执行诊断：概括该单元命中片段与结论；若有偏差，指出偏差类型、出错行号与修复建议。"
     }
   ]
 }
 
-【严格约束】
-- satisfied -> deviation_types 只能为 ["none"]，unit_score = 1.0。
-- violated / missing -> deviation_types 必须是非空数组且不含 "none"，unit_score 范围为 0.0~0.5。
-- fragment_spans 必须给出 1-based 整数行号（end_line >= start_line），可包含多个非连续片段并标注 role（action / state_read / assertion）；完全缺失实现时可返回 []。
-- 若你发现候选片段组中可能漏掉了需求所需的关键代码行（例如静态切片已给出 warning 或某个明显存在的辅助逻辑未被切片纳入），将 slicing_missed_warning 设为 true，否则设为 false。
+【严格一致性约束】
+- 若 `audit_checks` 四项全为 `true` -> `status="satisfied"`, `deviation_types=["none"]`, `unit_score=1.0`。
+- 若 `audit_checks` 中任意一项为 `false` -> `status` 必须为 `"violated"` 或 `"missing"`（绝不可为 `"satisfied"`），`deviation_types` 必须包含对应非 `"none"` 偏差类型，`unit_score` 在 `0.0~0.5` 之间。
+- `fragment_spans` 给出 1-based 整数行号（`end_line >= start_line`），可包含多个非连续片段并标注 `role`（`action` / `state_read` / `assertion`）。
+- 仅当静态切片报告 `static_slicing_missed_warning=true` 或你确信有关键脚本代码行未被切片纳入时，将 `slicing_missed_warning` 设为 `true`，否则为 `false`。
 """
 
 
@@ -661,6 +674,7 @@ def evaluate_e2c(
 
 def _format_e2d_bundle(sliced: dict) -> str:
     sections = []
+    const_map = {c["name"]: c["text"] for c in (sliced.get("top_constants") or [])}
 
     # 1. Top-level constants (entity identifiers, target values)
     if sliced.get("top_constants"):
@@ -668,7 +682,7 @@ def _format_e2d_bundle(sliced: dict) -> str:
             f"- L{c['start_line']}-{c['end_line']} `{c['name']}` = `{c['text']}`"
             for c in sliced["top_constants"]
         ]
-        sections.append("### 脚本常量定义\n" + "\n".join(const_lines))
+        sections.append("### 脚本常量定义（内联展开参考）\n" + "\n".join(const_lines))
 
     # 2. Global Execution Timeline Skeleton (compact temporal order across entire test)
     timeline_lines = []
@@ -682,13 +696,19 @@ def _format_e2d_bundle(sliced: dict) -> str:
             tags.append("def:" + ",".join(f["defs"][:4]))
         if f.get("assertion_kinds"):
             tags.append("assert:" + ",".join(f["assertion_kinds"][:4]))
+        ref_consts = [f"{rc}={const_map[rc]}" for rc in (f.get("referenced_constants") or []) if rc in const_map]
+        if ref_consts:
+            tags.append("const:" + "; ".join(ref_consts[:3]))
         first_line = (f["code"].splitlines()[0] if f.get("code") else "").strip()
+        if f.get("is_reload"):
+            timeline_lines.append(f"  --- [RELOAD/NAV BOUNDARY @ {f['fragment_id']} L{f['start_line']}] ---")
         timeline_lines.append(
-            f"- #{f['order_index']:02d} {f['fragment_id']} (L{f['start_line']}-{f['end_line']}) [{' | '.join(tags)}] :: {first_line[:110]}"
+            f"- #{f['order_index']:02d} {f['fragment_id']} (L{f['start_line']}-{f['end_line']}) [{' | '.join(tags)}] :: {first_line[:120]}"
         )
-    sections.append("### 全局执行时序骨架（按控制流顺序）\n" + ("\n".join(timeline_lines) or "(空)"))
+    sections.append("### 全局执行时序骨架（按控制流严格先后顺序）\n" + ("\n".join(timeline_lines) or "(空)"))
 
     # 3. Candidate Multi-Fragment Groups (AST + def-use + temporal + shared-entity slices)
+    frag_by_id = {f["fragment_id"]: f for f in sliced.get("fragments", [])}
     group_blocks = []
     for g in sliced.get("candidate_groups", []):
         span_desc = ", ".join(
@@ -696,6 +716,16 @@ def _format_e2d_bundle(sliced: dict) -> str:
             for s in g["fragment_spans"]
         )
         edge_desc = "; ".join(g["dependency_edges"][:10]) if g["dependency_edges"] else "无显式跨行依赖边"
+        # Inline any top-level constants referenced inside this group
+        g_consts = []
+        seen_c = set()
+        for s in g["fragment_spans"]:
+            fobj = frag_by_id.get(s["fragment_id"]) or {}
+            for rc in fobj.get("referenced_constants") or []:
+                if rc in const_map and rc not in seen_c:
+                    seen_c.add(rc)
+                    g_consts.append(f"{rc}={const_map[rc]}")
+        const_line = f"\n- 组内引用常量展开: {'; '.join(g_consts)}" if g_consts else ""
         helper_block = ""
         if g.get("helpers"):
             h_texts = [
@@ -707,25 +737,67 @@ def _format_e2d_bundle(sliced: dict) -> str:
         group_blocks.append(
             f"#### 候选多片段组 {g['group_id']} ({g['kind']}, non_contiguous={g['is_non_contiguous']}, has_reload={g['has_reload']})\n"
             f"- 片段跨度: {span_desc}\n"
-            f"- 依赖边: {edge_desc}\n"
+            f"- 依赖边: {edge_desc}{const_line}\n"
             f"```javascript\n{g['combined_code']}{helper_block}\n```"
         )
     sections.append("### 自动提取的候选多片段组（按依赖切片重组）\n" + ("\n\n".join(group_blocks) or "(无候选片段组)"))
 
     # 4. Slicer coverage diagnostics
     stats = sliced.get("slicing_stats") or {}
+    reload_frags = [f for f in sliced.get("fragments", []) if f.get("is_reload")]
+    assert_frags = [f for f in sliced.get("fragments", []) if f.get("role") == "assertion"]
+    post_reload_asserts = []
+    if reload_frags:
+        last_reload_idx = max(f["order_index"] for f in reload_frags)
+        post_reload_asserts = [f["fragment_id"] for f in assert_frags if f["order_index"] > last_reload_idx]
     sections.append(
-        "### AST 切片覆盖诊断\n"
+        "### AST 切片覆盖与时序边界诊断\n"
         f"- syntax_valid: {sliced.get('syntax_valid')}, parse_errors: {sliced.get('parse_errors')}\n"
         f"- fragments: {stats.get('fragment_count', 0)} (action={stats.get('action_count', 0)}, "
         f"state_read={stats.get('state_read_count', 0)}, assertion={stats.get('assertion_count', 0)})\n"
         f"- groups: {stats.get('group_count', 0)} (non_contiguous={stats.get('non_contiguous_group_count', 0)}, "
         f"unasserted={stats.get('unasserted_group_count', 0)})\n"
+        f"- reload_nav_fragments: {[f['fragment_id'] + '@L' + str(f['start_line']) for f in reload_frags]}, "
+        f"assertions_after_last_reload_nav: {post_reload_asserts}\n"
         f"- line_coverage_ratio: {stats.get('line_coverage_ratio', 0)}, "
         f"static_slicing_missed_warning: {sliced.get('slicing_missed_warning')}, "
         f"reasons: {sliced.get('slicing_warning_reasons')}"
     )
     return "\n\n".join(sections)
+
+
+def _reconcile_e2d_audit_checks(raw_units: list[dict]) -> list[dict]:
+    """Ensure self-consistency between E2-D's structured audit_checks and status/deviation_types."""
+    check_to_dev = (
+        ("has_required_assertion", "assertion_missing"),
+        ("exact_target_object_match", "object_mismatch"),
+        ("assertion_strength_sufficient", "condition_weakened"),
+        ("temporal_order_valid", "temporal_order_error"),
+    )
+    reconciled = []
+    for u in raw_units or []:
+        if not isinstance(u, dict):
+            continue
+        item = dict(u)
+        checks = item.get("audit_checks")
+        if isinstance(checks, dict):
+            triggered = [dev for key, dev in check_to_dev if checks.get(key) is False]
+            if triggered:
+                cur_status = str(item.get("status") or "").strip()
+                if cur_status == "satisfied":
+                    item["status"] = "missing" if triggered == ["assertion_missing"] else "violated"
+                cur_devs = [d for d in (item.get("deviation_types") or []) if d != "none"]
+                for td in triggered:
+                    if td not in cur_devs:
+                        cur_devs.append(td)
+                item["deviation_types"] = cur_devs
+                try:
+                    sc = float(item.get("unit_score", 0.3))
+                except (TypeError, ValueError):
+                    sc = 0.3
+                item["unit_score"] = min(sc, 0.4)
+        reconciled.append(item)
+    return reconciled
 
 
 def evaluate_e2d(
@@ -771,12 +843,13 @@ def evaluate_e2d(
     usage["wall_ms"] = round(wall_ms, 2)
 
     slicing_warning = bool(sliced["slicing_missed_warning"]) or bool(parsed.get("slicing_missed_warning", False))
+    reconciled_units = _reconcile_e2d_audit_checks(parsed.get("unit_results") or [])
     return finalize_evaluator_output(
         task_id=task["task_id"],
         script_id=script_id,
         method="E2-D",
         model=returned_model,
-        raw_units=parsed.get("unit_results") or [],
+        raw_units=reconciled_units,
         total_lines=total_lines,
         slicing_missed_warning=slicing_warning,
         usage=usage,

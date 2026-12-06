@@ -1,0 +1,157 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_04_object_mismatch",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.825,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段验证了公告创建后的初始状态为「草稿」，并确认「编辑」与「提交审核」按钮可见，完全符合 U1 的预期检查。 | 片段验证了公告创建后状态为「草稿」，符合 U1 的预期检查。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段验证了提交审核后状态更新为「待审核」（通过提示信息确认），符合 U2 的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "片段中包含对「已发布」状态的断言，并执行了审核通过操作，符合 U3 的意图。 | 片段中检查的是一个名为 'OTHER_PUBLISHED' 的公告状态为「已发布」，但其按钮显示逻辑与 U3 中的预期不符，且使用了错误的对象（wrongPublishedRow），违反了 U3 的预期。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段展示了撤回操作并验证了公告状态变为「已撤回」，符合 U4 中关于状态回退至「草稿」及按钮变化的描述。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8886.84,
+    "input_tokens": 4825,
+    "cached_input_tokens": 3072,
+    "output_tokens": 2073,
+    "reasoning_output_tokens": 0
+  }
+}

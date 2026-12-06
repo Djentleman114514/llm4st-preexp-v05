@@ -1,0 +1,147 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_04_object_mismatch",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.625,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含打开会话并点击「Page Template」链接的动作，但未断言页面 URL、标题或评论区域可见性，缺少预期检查。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中读取了刷新后的评论树（updated），但未展示初始评论树快照的获取过程，无法确认是否记录了初始完整结构。 | 片段调用 commentTree(page) 获取初始评论树并断言长度大于1，但未验证快照包含所有评论节点的文本与父子层级关系，断言不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含输入评论文本、点击保存按钮，并断言新评论内容可见，覆盖了发表评论并验证写入的动作。 | 片段点击了 Add Comment 并定位到编辑器，但评论内容为 'This page looks useful' 而非预期的 'I like this template'，且未提交评论或断言提交成功。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了页面刷新，读取更新后的评论树，并断言目标评论恰好出现一次（顶层）且其余评论与初始快照完全一致，满足刷新后验证要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3732.69,
+    "input_tokens": 4293,
+    "cached_input_tokens": 1152,
+    "output_tokens": 1996,
+    "reasoning_output_tokens": 0
+  }
+}

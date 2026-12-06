@@ -1,0 +1,102 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击新增企业，填写企业名与非法长度（8 位）信用代码后保存，断言出现 18 位统一社会信用代码警告提示，并断言列表中未出现该企业，验证了前端拦截建档。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "state_read"
+        },
+        {
+          "start_line": 5,
+          "end_line": 15,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在修改企业 A 之前，先通过 fetchQuotaValues 打开企业 B 的配置弹窗读取年度售粮上限与每日预约车次上限并记录为 baselineB，时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对企业 A 点击查看及配置，将年度售粮上限填为 500、每日预约车次上限填为 8 并保存，断言保存成功提示且弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后重新读取企业 A 限额，用 toStrictEqual 精确断言为 {yearly:500, perDay:8}；再读取企业 B 限额并断言与 baselineB 完全相等，验证 A 精确持久化且 B 保持不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2067.3,
+    "input_tokens": 3382,
+    "cached_input_tokens": 640,
+    "output_tokens": 562,
+    "reasoning_output_tokens": 0
+  }
+}

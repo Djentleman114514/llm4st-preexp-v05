@@ -1,0 +1,178 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_02_semantic_equiv",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅展示了点击「新增企业」并填写企业名称的动作，未涉及输入非法长度信用代码、点击保存、验证警告提示或列表不新增记录的断言，证据不足。 | 片段仅包含刷新后断言列表不含被拦截企业名，未展示新增企业、输入非法信用代码、点击保存及前端警告提示等动作与断言，无法完整覆盖U1。 | 片段包含输入非法信用代码、点击保存、断言出现18位统一社会信用代码警告、关闭弹窗并断言弹窗隐藏、断言列表未新增该企业，完整覆盖U1的警告提示与拦截建档要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅读取企业B的配额基线值，但未展示读取年度售粮上限与每日预约车次上限两项初始值的具体断言或记录逻辑，证据不足。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段打开企业A配置对话框，填入年度售粮上限500和每日预约车次上限8，点击保存，并断言保存成功提示可见且对话框关闭，满足U3。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含刷新页面、读取企业A限额并用toStrictEqual精确断言为{yearly:500, perDay:8}，满足U4。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含刷新页面、读取企业B限额并用toStrictEqual与baselineB精确比较，满足U5。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3560.61,
+    "input_tokens": 4937,
+    "cached_input_tokens": 1152,
+    "output_tokens": 2400,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_05_condition_weakened",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.4,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "该单元存在两个主要缺陷：1）缺少对 V1 过号次数严格等于初始值+1 的断言（当前为 >=）；2）未验证 V2 的过号次数保持不变（当前为 >= 0）。建议修改 F17 和 F18 的断言分别为 `toBe(v1Before.passCount + 1)` 和 `toBe(v2Before.passCount)`。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "当前断言 `toBeGreaterThanOrEqual(v1Before.passCount)` 不满足需求中‘严格等于’的要求，应改为 `toBe(v1Before.passCount + 1)`。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "当前断言 `toBeGreaterThanOrEqual(0)` 不满足需求中‘保持不变’的要求，应改为 `toBe(v2Before.passCount)`。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了对 V1 点击「叫号」并验证其状态变更为已叫号的操作与断言，符合要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "虽然执行了刷新操作，但未对 V1 和 V2 的状态与过号次数进行精确验证，应补充 `toBe(v1Before.passCount + 1)` 和 `toBe(v2Before.passCount)` 断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 29515.62,
+    "input_tokens": 6556,
+    "cached_input_tokens": 0,
+    "output_tokens": 3140,
+    "reasoning_output_tokens": 0
+  }
+}

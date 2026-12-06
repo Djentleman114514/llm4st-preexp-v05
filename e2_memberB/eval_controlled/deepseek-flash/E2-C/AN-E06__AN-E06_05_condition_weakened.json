@@ -1,0 +1,133 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_05_condition_weakened",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开公告管理页并断言表格可见，但未验证种子公告数据、搜索框「搜索标题、来源」、状态下拉框默认「全部状态」、类型下拉框默认「全部类型」，筛选控件仅定位未断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了打开状态下拉框并选择「已发布」的动作，但未包含对筛选条件或列表结果状态的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了打开类型下拉框并选择「收购公告」的动作，但未包含对筛选条件或列表结果类型的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言表格包含「夏粮」，与关键字过滤结果相关，但未验证搜索框值为「夏粮」，也未验证所有结果标题或来源均包含该关键字，仅单点文本断言，证据不足。 | 片段执行了在搜索框输入「夏粮」的动作，但未断言搜索框值或结果标题/来源包含「夏粮」。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅断言表格包含「夏粮」，未验证结果集仅含目标公告「V05夏粮小麦集中收购公告」，也未验证干扰公告被排除，证据不足。 | 片段仅断言表格行可见且行数大于0，未验证结果集仅包含目标公告或排除干扰公告，断言条件被弱化。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3714.43,
+    "input_tokens": 4503,
+    "cached_input_tokens": 1275,
+    "output_tokens": 2014,
+    "reasoning_output_tokens": 0
+  }
+}

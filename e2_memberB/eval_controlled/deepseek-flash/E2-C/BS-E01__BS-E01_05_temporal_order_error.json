@@ -1,0 +1,147 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_05_temporal_order_error",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含打开会话并点击「Page Template」链接的导航动作，但未断言 URL、页面标题或评论区域可见，缺少该单元要求的加载成功验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中引用了 original 变量作为初始评论树基线，但未展示其获取或保存过程，无法确认基线快照的完整性。 | 片段调用 commentTree(page) 读取评论树并保存为 original，但仅断言长度大于 1，未验证文本内容、层级嵌套关系及顺序是否被完整记录为基线快照。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段在编辑器中输入 text 并点击 Save Comment，随后断言 .comment-box[id] .content 中精确可见该 text，覆盖了发表评论并验证内容精确匹配的意图。 | 片段通过断言检查新增评论内容为 text，但未展示发表评论的动作，且 text 变量值未在当前片段中确认。 | 片段定义了评论文本并点击了 Add Comment 按钮，且断言编辑器可见，但未提交评论，也未断言新评论内容为「I like this template」。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅读取更新后的评论树 updated，但未展示刷新页面动作，也未展示与初始评论树对比或断言恰好新增一条目标评论的逻辑。 | 片段包含刷新动作及刷新后评论树断言（新增评论唯一且其余评论等于 original），但刷新动作位于断言之后，且未展示刷新后的重新读取与完整对比逻辑。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3577.61,
+    "input_tokens": 4092,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2043,
+    "reasoning_output_tokens": 0
+  }
+}

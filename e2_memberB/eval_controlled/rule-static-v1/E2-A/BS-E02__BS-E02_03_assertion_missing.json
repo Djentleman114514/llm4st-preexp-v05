@@ -1,0 +1,60 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_03_assertion_missing",
+  "method": "E2-A",
+  "model": "rule-static-v1",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.6,
+      "diagnostic_text": "需求关键对象/标签 ['Recent Activity'] 未在脚本中出现。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "静态规则检查通过（共检测 2 条断言，命中基础关键词与比较规则）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 178.81,
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0
+  }
+}

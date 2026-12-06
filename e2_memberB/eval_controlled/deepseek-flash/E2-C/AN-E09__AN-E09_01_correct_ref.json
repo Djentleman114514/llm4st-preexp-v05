@@ -1,0 +1,142 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_01_correct_ref",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8125,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段以 staff_register 打开排队页并读取 V1/V2 状态，断言两者状态为「排队中」，但未断言过号次数（0 / 3），初始状态与过号次数记录不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段对 V1 点击「叫号」，并断言出现「已叫号」消息及 V1 行第 8 列文本包含「已叫号」，覆盖了 V1 状态变为已叫号的验证。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含确认过号、刷新页面并读取 V1 状态的动作，但未对刷新后 V1 过号次数是否严格等于初始值+1 进行断言。 | 片段断言 v1After.passCount 严格等于 v1Before.passCount + 1，符合过号次数严格 +1 的检查；但未展示刷新动作，仅局部证据。 | 片段对 V1 点击「过号」并读取确认框，但未包含刷新页面及刷新后过号次数严格等于初始值+1的断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取 V2 状态并断言其状态与过号次数均与之前相同，符合 V2 保持不变的检查。 | 片段读取并断言 V2 初始状态为「排队中」，但未断言过号次数，也未覆盖 V1 叫号、过号及刷新后 V2 保持不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3018.47,
+    "input_tokens": 4374,
+    "cached_input_tokens": 512,
+    "output_tokens": 1980,
+    "reasoning_output_tokens": 0
+  }
+}

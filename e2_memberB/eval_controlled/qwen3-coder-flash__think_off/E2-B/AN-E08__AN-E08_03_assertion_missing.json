@@ -1,0 +1,64 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_03_assertion_missing",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：确认公告初始状态为‘草稿’且可见‘编辑’与‘提交审核’按钮。脚本仅验证了状态文本，未断言按钮的存在性。需求子意图：点击‘提交审核’后验证状态变为‘待审核’且编辑/撤回按钮不可见。脚本未验证按钮是否消失。需求子意图：审核员通过后验证状态变为‘已发布’且编辑按钮隐藏且出现‘撤回’按钮。脚本未验证按钮状态变化。需求子意图：撤回后验证状态回到‘草稿’且恢复‘编辑’与‘提交审核’按钮。脚本未验证按钮状态变化。偏差根因：关键业务对象（按钮）的状态未被验证，导致无法确认UI交互是否符合预期。修复方向：增加对按钮可见性的断言，如 expect(button).toBeVisible() 或 expect(button).not.toBeVisible()。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5063.79,
+    "input_tokens": 3449,
+    "cached_input_tokens": 0,
+    "output_tokens": 484,
+    "reasoning_output_tokens": 0
+  }
+}

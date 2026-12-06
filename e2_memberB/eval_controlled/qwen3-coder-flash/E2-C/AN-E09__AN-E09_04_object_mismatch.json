@@ -1,0 +1,126 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_04_object_mismatch",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.575,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了V1和V2的状态并断言其均为'排队中'，符合U1要求的初始状态验证。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中对V1执行了「叫号」操作，并验证其状态变为'已叫号'，符合U2要求。 | 片段中验证了V1状态变为'已叫号'，符合U2中对V1执行「叫号」操作后的预期。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "片段中对V2的passCount进行断言，但U3应验证的是V1的passCount变化，且断言对象不符。 | 该片段完整地描述了对V1执行「过号」操作（点击确认过号按钮）并验证其状态（显示‘已过号’消息），随后刷新页面，符合U3的意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7371.68,
+    "input_tokens": 4377,
+    "cached_input_tokens": 1280,
+    "output_tokens": 1901,
+    "reasoning_output_tokens": 0
+  }
+}

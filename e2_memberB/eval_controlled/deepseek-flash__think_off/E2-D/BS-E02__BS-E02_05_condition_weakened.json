@@ -1,0 +1,91 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_05_condition_weakened",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F3，正确打开仪表盘并读取 Recent Activity 全部条目相对时间文本，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F4、F5-F6，条目数 >= 2 且时间均可解析，满足要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 偏差：L23 仅比较首尾元素，未校验全序列相邻有序性。修复建议：改为对 ages 全序列逐项校验 ages[i] <= ages[i+1]（如 ages.every((v,i)=> i===0 || ages[i-1] <= v)），以覆盖所有相邻条目并允许相等。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4058.58,
+    "input_tokens": 4620,
+    "cached_input_tokens": 3840,
+    "output_tokens": 1045,
+    "reasoning_output_tokens": 0
+  }
+}

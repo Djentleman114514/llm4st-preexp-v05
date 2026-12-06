@@ -1,0 +1,87 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 22,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "以 staff_register 登录进入 /#/booking/queue，并通过 inspectQueueRow 记录 V1(鲁PB0901) 与 V2(鲁PB0902) 的初始状态与过号次数，同时断言初始状态为排队中，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击叫号并断言其状态变为已叫号，操作对象与断言语义正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击过号并处理确认弹窗，随后等待已过号提示，操作对象正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后重新读取 V1、V2 状态，断言 V1 过号次数增量严格等于 1（finalFirst.count - initFirst.count === 1），且 V2 状态与过号次数保持不变（finalSecond 与 initSecond 全等），时序与断言强度均符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1824.02,
+    "input_tokens": 2806,
+    "cached_input_tokens": 640,
+    "output_tokens": 485,
+    "reasoning_output_tokens": 0
+  }
+}

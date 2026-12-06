@@ -1,0 +1,133 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_05_temporal_order_error",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.76,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 G1：会话1打开页面、定位目标行、断言草稿与编辑/提交审核按钮可见，全部满足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 偏差：提交审核后未刷新即断言「待审核」，违反需求「刷新验证」时序。修复建议：在 L18-L19 提交后插入 creatorPage.reload()，再执行 F9-F11 的待审核与按钮隐藏断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 G3：审核员会话点击通过并确认，断言已通过并发布，满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 G4：刷新后断言已发布、编辑隐藏、撤回可见，满足。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U5 偏差：撤回后未刷新即断言草稿与按钮恢复，L42 reload 后无断言。修复建议：将 F24-F26 断言移至 F27 reload 之后执行，确保刷新后验证草稿状态与编辑/提交审核按钮恢复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7057.91,
+    "input_tokens": 7835,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1957,
+    "reasoning_output_tokens": 0
+  }
+}

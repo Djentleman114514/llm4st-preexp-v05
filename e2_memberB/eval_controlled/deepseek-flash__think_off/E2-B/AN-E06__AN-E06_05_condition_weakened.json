@@ -1,0 +1,84 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_05_condition_weakened",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 13,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过点击第一个下拉框并选择「已发布」选项，正确完成了状态筛选操作，与需求一致。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过点击第二个下拉框并选择「收购公告」选项，正确完成了类型筛选操作，与需求一致。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在搜索框输入关键字「夏粮」，正确完成了关键字过滤操作，与需求一致。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened",
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求验证列表精准展示目标公告：每条结果同时满足状态=已发布、类型=收购公告、标题或来源包含「夏粮」，且所有干扰公告均被排除。脚本仅断言结果行数大于 0 且表格整体包含文本「夏粮」，未逐行校验每条结果的状态列=已发布、类型列=收购公告、标题/来源含「夏粮」，也未断言干扰公告（如草稿状态的夏粮收购公告、已发布的政策信息、已发布的秋粮玉米收购公告）被排除，更未校验结果数量精确等于 1。断言条件被严重弱化为非空检查，且未对目标对象与干扰对象做区分校验，属于验证遗漏与条件弱化。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2084.9,
+    "input_tokens": 2880,
+    "cached_input_tokens": 2432,
+    "output_tokens": 465,
+    "reasoning_output_tokens": 0
+  }
+}

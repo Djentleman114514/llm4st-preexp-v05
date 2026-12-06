@@ -1,0 +1,59 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录初始评论树结构并验证新评论添加后树结构正确性。脚本通过snapshotComments函数提取评论树，并在添加新评论后重新加载页面验证树长度增加1、新增节点为根节点、其余节点与原树一致。所有断言均满足需求，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3783.1,
+    "input_tokens": 3542,
+    "cached_input_tokens": 0,
+    "output_tokens": 328,
+    "reasoning_output_tokens": 0
+  }
+}

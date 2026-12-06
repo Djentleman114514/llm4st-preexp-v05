@@ -1,0 +1,168 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_04_object_mismatch",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了刷新并断言某行状态为草稿且包含编辑/提交审核按钮，但操作对象是 OTHER_DRAFT 而非目标公告，且未断言不包含撤回按钮，存在对象错配。 | 片段仅断言目标行包含「草稿」，未验证操作列包含「编辑」「提交审核」且不包含「撤回」按钮，缺少按钮可见性断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了点击「提交审核」并确认、刷新页面，但刷新后未断言状态变为「待审核」及编辑/撤回按钮不可见。 | 片段仅包含对创建人行文本'待审核'的断言，但缺少刷新后编辑/撤回按钮不可见的验证，且未展示提交审核动作。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段展示了审核员独立会话登录、定位目标公告、点击'通过'并确认，以及'已通过并发布'的可见性断言，覆盖了审核员操作及状态变更确认。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅包含创建人页面刷新动作，缺少刷新后对'已发布'状态及编辑/撤回按钮可见性的断言。 | 片段中对 OTHER_PUBLISHED 行断言了已发布状态、编辑按钮不可见、撤回按钮可见，但未针对目标公告行（creatorRow）进行 U4 要求的刷新后状态与按钮验证，且缺少刷新动作，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了点击撤回并确认的操作，且断言了“已撤回”提示，但未刷新页面，也未验证目标公告行状态变为草稿及编辑/提交审核按钮恢复、撤回按钮消失。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3939.36,
+    "input_tokens": 5104,
+    "cached_input_tokens": 1280,
+    "output_tokens": 2480,
+    "reasoning_output_tokens": 0
+  }
+}

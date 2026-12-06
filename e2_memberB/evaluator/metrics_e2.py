@@ -52,8 +52,16 @@ def compute_metrics(manifest_path: Path, eval_dir: Path, model_dir: str, methods
     tasks_present = sorted({it["task_id"] for it in items})
 
     results_by_method = {}
+    base_model_dir = model_dir.split("__think_")[0]
     for method in methods:
-        mdir = eval_dir / ("rule-static-v1" if method == "E2-A" else model_dir) / method
+        if method == "E2-A":
+            mdir = eval_dir / "rule-static-v1" / method
+        elif method == "E2-C":
+            cand1 = eval_dir / model_dir / method
+            cand2 = eval_dir / base_model_dir / method
+            mdir = cand1 if cand1.is_dir() else cand2
+        else:
+            mdir = eval_dir / model_dir / method
         if not mdir.is_dir():
             continue
 

@@ -1,0 +1,44 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_01_correct_ref",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录初始评论树并验证新评论添加后结构完整性。脚本通过commentTree函数提取评论树，并在添加新评论后重新加载页面验证其结构。断言确保新增评论存在且原有评论结构未变，满足需求全部语义。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2725.39,
+    "input_tokens": 3427,
+    "cached_input_tokens": 2816,
+    "output_tokens": 227,
+    "reasoning_output_tokens": 0
+  }
+}

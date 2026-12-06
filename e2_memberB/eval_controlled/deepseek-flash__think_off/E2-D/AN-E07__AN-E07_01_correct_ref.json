@@ -1,0 +1,158 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_01_correct_ref",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中完整：L35-40 执行新增企业并填入非法信用代码，L42 断言警告文案，L45 断言表格不含非法企业，成功验证拦截建档。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中完整：L47 在修改企业 A 之前读取企业 B 两项限额基线，L48-49 校验基线有效，满足先记录后修改的时序要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 57,
+          "end_line": 59,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 61,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中完整：L51-59 打开企业 A 配置弹窗并填入 500/8 保存，L60-61 断言保存成功与弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "action"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 69,
+          "end_line": 70,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中完整：L63 刷新后 L68 读取企业 A 限额，L69-70 精确断言 500 与 8，持久化验证正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "action"
+        },
+        {
+          "start_line": 72,
+          "end_line": 72,
+          "role": "state_read"
+        },
+        {
+          "start_line": 73,
+          "end_line": 74,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中完整：L47 记录企业 B 基线，L63 刷新后 L72 重新读取，L73-74 精确断言与基线相等，验证企业 B 限额未被改动。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6693.79,
+    "input_tokens": 9267,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2109,
+    "reasoning_output_tokens": 0
+  }
+}

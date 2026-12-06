@@ -444,7 +444,27 @@ export function sliceScript(scriptPath) {
         const rawText = stmt.getText(sf);
         const calls = collectCallNames(stmt);
         const du = collectDefsAndUses(stmt, sf);
+        const expandedLiterals = new Set(du.literals);
+        const referencedConstants = [];
+        for (const u of du.uses) {
+          if (topConstants[u]) {
+            referencedConstants.push(u);
+            for (const lit of topConstants[u].literals) expandedLiterals.add(lit);
+          }
+        }
+        const helperCalls = [...calls].filter(c => helperMap.has(c));
+        const locators = new Set(collectLocatorTokens(stmt));
+        for (const hc of helperCalls) {
+          const h = helperMap.get(hc);
+          for (const l of h.locators) locators.add(l);
+        }
+        for (const rc of referencedConstants) {
+          locators.add(rc);
+          for (const lit of topConstants[rc].literals) locators.add(lit);
+        }
         const role = calls.has('expect') ? 'assertion' : classifyStatement(stmt, calls, helperMap, pageVars);
+        const usedPages = du.uses.filter(u => pageVars.has(u));
+        const defPages = du.defs.filter(d => pageVars.has(d));
         fragSeq += 1;
         fragments.push({
           fragment_id: `F${fragSeq}`,
@@ -453,11 +473,13 @@ export function sliceScript(scriptPath) {
           is_loop: true,
           is_reload: [...calls].some(c => RELOAD_OR_NAV_METHODS.has(c)),
           calls: [...calls],
-          helper_calls: [...calls].filter(c => helperMap.has(c)),
+          helper_calls: helperCalls,
           defs: du.defs,
           uses: du.uses,
-          literals: du.literals,
-          locators: collectLocatorTokens(stmt),
+          page_vars: [...new Set([...usedPages, ...defPages])],
+          referenced_constants: referencedConstants,
+          literals: [...expandedLiterals],
+          locators: [...locators],
           assertion_kinds: role === 'assertion' ? detectAssertionKind(rawText) : [],
           control_context: contextControl,
           order_index: fragSeq,

@@ -1,0 +1,76 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "登录后打开仪表盘并读取 Recent Activity 全部活动条目时间文本，断言条目数 >= 2，符合“读取全部活动条目”意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "解析相对时间并断言所有时间可解析且去重后种类 >= 2，满足“至少有两条可区分时间的活动”。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按页面显示精度将相对时间转为秒数，逐条断言后一条年龄 >= 前一条（非递减），即从新到旧排列且允许相同时间相邻，语义与需求一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1468.59,
+    "input_tokens": 3158,
+    "cached_input_tokens": 2432,
+    "output_tokens": 367,
+    "reasoning_output_tokens": 0
+  }
+}

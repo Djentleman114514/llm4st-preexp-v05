@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_05_temporal_order_error",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证公告从草稿到提交审核再到已发布的状态流转及按钮可见性。脚本正确实现了初始状态检查、提交审核操作、状态变更验证、审核员通过操作、状态回退至草稿的全流程，包括各阶段按钮可见性校验，符合需求描述。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3046.69,
+    "input_tokens": 3665,
+    "cached_input_tokens": 2816,
+    "output_tokens": 262,
+    "reasoning_output_tokens": 0
+  }
+}

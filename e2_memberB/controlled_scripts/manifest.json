@@ -1,0 +1,498 @@
+{
+  "dataset_kind": "controlled",
+  "status": "6_of_12_ready_on_memberB_branch",
+  "ready_tasks": [
+    "BS-E01",
+    "BS-E02",
+    "AN-E06",
+    "AN-E07",
+    "AN-E08",
+    "AN-E09"
+  ],
+  "pending_tasks_from_A_C": [
+    "AN-E01",
+    "AN-E04",
+    "AN-E05",
+    "AN-E11",
+    "AN-E12",
+    "AN-E13"
+  ],
+  "description": "Member B Phase 1 controlled evaluation set (6 ready tasks x 5 classes = 30 scripts; remaining 6 tasks pending Member A/C reference script merges into origin/main).",
+  "items": [
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E01/BS-E01_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for BS-E01 (calibration bug_patches import stripped).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E01/BS-E01_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses direct page navigation, snapshotComments helper, count check + element-by-element original tree comparison.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E01/BS-E01_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        36,
+        40
+      ],
+      "mutation_note": "Posts the new comment and checks it is visible after reload, but omits asserting that the existing comment tree and hierarchy remain intact without duplicates/loss.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E01/BS-E01_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        27,
+        41
+      ],
+      "mutation_note": "Posts a comment with wrong text 'This page looks useful' instead of required 'I like this template', and asserts that wrong text after reload.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01_05_temporal_order_error",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E01/BS-E01_05_temporal_order_error.spec.mjs",
+      "sample_class": "temporal_order_error",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "temporal_order_error"
+      ],
+      "fault_line_span": [
+        34,
+        41
+      ],
+      "mutation_note": "Reads and asserts the updated comment tree BEFORE calling page.reload() (calling reload only at the end with no post-reload verification).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E02",
+      "script_id": "BS-E02_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E02/BS-E02_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for BS-E02.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E02",
+      "script_id": "BS-E02_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E02/BS-E02_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses pairwise monotonic non-decreasing loop instead of sort equality, plus distinct-timestamp check.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E02",
+      "script_id": "BS-E02_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E02/BS-E02_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        20,
+        23
+      ],
+      "mutation_note": "Checks at least 2 finite relative timestamps exist, but omits verifying distinguishable times and newest-to-oldest ordering.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E02",
+      "script_id": "BS-E02_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E02/BS-E02_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        7,
+        13
+      ],
+      "mutation_note": "Inspects #recently-viewed (My Recently Viewed) instead of #recent-activity (Recent Activity) and checks entity links instead of activity timestamps.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "BS-E02",
+      "script_id": "BS-E02_05_condition_weakened",
+      "script_path": "e2_memberB/controlled_scripts/eval/BS-E02/BS-E02_05_condition_weakened.spec.mjs",
+      "sample_class": "condition_weakened",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "condition_weakened"
+      ],
+      "fault_line_span": [
+        21,
+        24
+      ],
+      "mutation_note": "Weakens full-sequence newest-to-oldest ordering check to only comparing the first and last activity entries, and omits distinct-time verification.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E06/AN-E06_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-E06.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E06/AN-E06_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses allTextContents + every() check and checks distractor titles are absent.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E06/AN-E06_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        22,
+        26
+      ],
+      "mutation_note": "Applies the three filters and checks the target title is present, but omits verifying that all rows satisfy the 3 conditions and that the 3 distractors are excluded.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E06/AN-E06_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        19,
+        32
+      ],
+      "mutation_note": "Filters by wrong category '政策信息' instead of '收购公告' and verifies the policy distractor announcement instead of the required purchase announcement.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06_05_condition_weakened",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E06/AN-E06_05_condition_weakened.spec.mjs",
+      "sample_class": "condition_weakened",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "condition_weakened"
+      ],
+      "fault_line_span": [
+        23,
+        27
+      ],
+      "mutation_note": "Weakens triple-condition intersection and distractor exclusion checks to merely rows.count() > 0 and table containing keyword '夏粮'.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E07/AN-E07_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-E07.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E07/AN-E07_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses string toHaveValue checks, different helper name fetchQuotaValues, and toStrictEqual for B invariance.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E07/AN-E07_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        58,
+        66
+      ],
+      "mutation_note": "Validates invalid credit code and enterprise A persistence (500 & 8), but omits reading and asserting enterprise B's limits remain unchanged.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E07/AN-E07_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        45,
+        70
+      ],
+      "mutation_note": "Records baseline of ENTERPRISE_B, then mistakenly modifies ENTERPRISE_B itself to 500 & 8 instead of ENTERPRISE_A, overwriting the control enterprise.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07_05_temporal_order_error",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E07/AN-E07_05_temporal_order_error.spec.mjs",
+      "sample_class": "temporal_order_error",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "temporal_order_error"
+      ],
+      "fault_line_span": [
+        58,
+        70
+      ],
+      "mutation_note": "Checks enterprise A (500 & 8) and enterprise B BEFORE calling page.reload() (calling reload at the end with no post-reload assertions).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E08/AN-E08_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-E08.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E08/AN-E08_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: extracts confirmDialog helper and uses toBeHidden() instead of toHaveCount(0).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E08/AN-E08_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        24,
+        48
+      ],
+      "mutation_note": "Checks status text transitions after reload, but omits all button-gating assertions (edit/withdraw hidden in pending, edit hidden in published, edit/submit restored after withdraw).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E08/AN-E08_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        38,
+        56
+      ],
+      "mutation_note": "After approval and withdrawal, asserts published/draft status and buttons on unrelated pre-seeded announcement rows instead of the target announcement.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08_05_temporal_order_error",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E08/AN-E08_05_temporal_order_error.spec.mjs",
+      "sample_class": "temporal_order_error",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "temporal_order_error"
+      ],
+      "fault_line_span": [
+        24,
+        54
+      ],
+      "mutation_note": "Asserts pending and withdrawn draft states BEFORE reloading creatorPage (omitting post-reload persistence verification on submit and withdraw).",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09_01_correct_ref",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E09/AN-E09_01_correct_ref.spec.mjs",
+      "sample_class": "correct_ref",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Clean reference script for AN-E09.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09_02_semantic_equiv",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E09/AN-E09_02_semantic_equiv.spec.mjs",
+      "sample_class": "semantic_equivalent",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": false,
+      "expected_deviation_types": [
+        "none"
+      ],
+      "fault_line_span": null,
+      "mutation_note": "Semantic equivalent rewrite: uses delta subtraction (after - before === 1), textContent parsing, and object toStrictEqual for V2.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09_03_assertion_missing",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E09/AN-E09_03_assertion_missing.spec.mjs",
+      "sample_class": "assertion_missing",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "assertion_missing"
+      ],
+      "fault_line_span": [
+        38,
+        43
+      ],
+      "mutation_note": "Verifies V1 pass_count == before + 1 after reload, but omits verifying that V2's status and pass_count remain unchanged.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09_04_object_mismatch",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E09/AN-E09_04_object_mismatch.spec.mjs",
+      "sample_class": "object_mismatch",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "object_mismatch"
+      ],
+      "fault_line_span": [
+        34,
+        48
+      ],
+      "mutation_note": "Calls V1, then mistakenly calls and passes V2 instead of passing V1, violating V2 invariance and asserting V2's increment instead of V1's.",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09_05_condition_weakened",
+      "script_path": "e2_memberB/controlled_scripts/eval/AN-E09/AN-E09_05_condition_weakened.spec.mjs",
+      "sample_class": "condition_weakened",
+      "family_relation": "unseen_family",
+      "expected_has_deviation": true,
+      "expected_deviation_types": [
+        "condition_weakened"
+      ],
+      "fault_line_span": [
+        45,
+        50
+      ],
+      "mutation_note": "Weakens V1 pass_count == before + 1 to >= before (and V2 pass_count check to >= 0), failing to enforce exact +1 increment and exact V2 invariance.",
+      "replay_clean_pass": true
+    }
+  ],
+  "replay_verified_count": 30
+}

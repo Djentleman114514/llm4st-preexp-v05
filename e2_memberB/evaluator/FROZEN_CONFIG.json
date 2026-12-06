@@ -1,0 +1,65 @@
+{
+  "frozen_at_utc": "2026-12-06T10:59:50.112715+00:00",
+  "calibration_split": "dev_only (BS-D01, AN-D03, AN-D05; 15 controlled dev scripts)",
+  "main_model": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinking_mode_e2b_e2d": "off",
+    "thinking_mode_e2c": "off"
+  },
+  "open_model": {
+    "provider": "open_model",
+    "model": "qwen3-coder-flash",
+    "snapshot": "qwen3-coder-flash-2025-07-28",
+    "thinking_mode": "off",
+    "note": "Hosted on Alibaba Cloud Model Studio (DashScope Beijing compatible-mode). qwen2.5-coder-7b-instruct / 14b-instruct returned 403/404 on DashScope as of 2026-12-06."
+  },
+  "dev_calibration_summary": {
+    "deepseek_flash_think_off_v1": {
+      "E2-A_f1": 0.706,
+      "E2-B_f1": 0.941,
+      "E2-C_f1": 0.75,
+      "E2-D_f1": 0.8
+    },
+    "deepseek_flash_think_on_v1": {
+      "E2-B_f1": 1.0,
+      "E2-B_errors": 1,
+      "E2-D_f1": 1.0,
+      "E2-D_errors": 2,
+      "E2-D_mean_ms": 26049
+    },
+    "deepseek_flash_think_off_v2_frozen": {
+      "E2-D_f1": 1.0,
+      "E2-D_macro_f1": 1.0,
+      "E2-D_type_match": "9/9",
+      "E2-D_loc_acc": "9/9",
+      "E2-D_ref_acc": "3/3",
+      "E2-D_equiv_acc": "3/3",
+      "E2-D_mean_ms": 5785
+    },
+    "qwen3_coder_flash_v1": {
+      "E2-B_f1": 0.5,
+      "E2-C_f1": 0.75,
+      "E2-D_f1": 0.2
+    },
+    "qwen3_coder_flash_v2_frozen": {
+      "E2-D_f1": 0.714,
+      "E2-D_macro_f1": 0.7,
+      "E2-D_type_match": "4/9",
+      "E2-D_loc_acc": "5/9",
+      "E2-D_ref_acc": "3/3",
+      "E2-D_equiv_acc": "3/3",
+      "E2-D_mean_ms": 15717
+    }
+  },
+  "evaluator_file_sha256": {
+    "e2_memberB/evaluator/ast_slicer.mjs": "a61d169561da295de4942555bdbdd7d0fdbafe67b190cba9a86876822fd32c4a",
+    "e2_memberB/evaluator/anti_leakage.py": "d253329e3dbec218aacf46e1773a38990bd59dddf612aa8ffbc106d7bb7104e6",
+    "e2_memberB/evaluator/llm_client.py": "2552d2b83511d89e4e1238e9ab1ee069e6acc96a827181daa3ffb355715483b6",
+    "e2_memberB/evaluator/e2_evaluators.py": "c605bc9ae498412988123e55812f159215ac705171e86f95f3cfd5646750526c",
+    "e2_memberB/evaluator/e2d_evaluator.py": "45f2a94ef18396ab9bef17d1d5a8a73b7fee36978398aac36afb76661c8a2057",
+    "e2_memberB/evaluator/run_batch.py": "3568b7bb6a36911f31a060f72063bdc2c3c728b4dd94da1eb5840dbbef9b1494",
+    "e2_memberB/evaluator/metrics_e2.py": "8ea11bc74b4e0444885aa704afb6009be040018dde82c5e714297e9c96033ec8",
+    "e2_memberB/evaluator/schema_validator.py": "50d3ffa8f012618cf1e4622e084bb00db3c6864756910f3114e4b1c4846b3673"
+  }
+}

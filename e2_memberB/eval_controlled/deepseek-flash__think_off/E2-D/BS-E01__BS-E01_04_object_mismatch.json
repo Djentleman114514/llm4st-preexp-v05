@@ -1,0 +1,121 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_04_object_mismatch",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.5667,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F4：正确打开 Page Template 并在任何修改前读取完整评论树 original，时序与目标对象均正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U2 偏差：L26 评论文本为 'This page looks useful'，需求要求「I like this template」。修复：将 L26 常量改为 'I like this template'，并同步 L31/L33 断言文本。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 断言结构与强度、刷新时序均正确（reload 后读取 updated，F15 精确一条、F16 严格等于 original），但过滤文本沿用错误的 'This page looks useful'。修复：随 U2 将 text 改为 'I like this template' 后本单元即满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5036.73,
+    "input_tokens": 5839,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1387,
+    "reasoning_output_tokens": 0
+  }
+}

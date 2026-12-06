@@ -35,6 +35,11 @@ DEFAULT_PRICING_CNY_PER_1M = {
         "input_hit": 1.00,
         "output": 2.00,
     },
+    "qwen3-coder-flash": {
+        "input_miss": 1.00,
+        "input_hit": 0.20,
+        "output": 4.00,
+    },
 }
 
 
@@ -193,7 +198,7 @@ def call_chat_json(
         if thinking_mode == "on":
             payload["thinking"] = {"type": "enabled"}
             # DeepSeek thinking mode uses higher token allowance for reasoning + JSON
-            payload["max_tokens"] = max(max_tokens, 6144)
+            payload["max_tokens"] = max(max_tokens, 8192)
         else:
             payload["thinking"] = {"type": "disabled"}
             payload["temperature"] = 0

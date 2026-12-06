@@ -1,0 +1,127 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_03_assertion_missing",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了打开会话并点击「Page Template」链接的导航动作，但未断言页面 URL、标题或评论区域可见性，缺少预期检查。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取了评论树快照 original 并断言其长度大于 1，但未验证快照包含所有评论节点的文本与父子层级关系，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言了内容为 text 的评论可见，可能间接反映新评论已写入，但未展示提交动作或保存成功提示，证据不足。 | 片段输入 text 并点击 Save Comment，随后断言 .comment-box[id] .content 中精确文本 text 可见，覆盖新评论写入的验证。 | 片段定义了评论文本、点击 Add Comment 并断言富文本编辑器可见，属于发表评论流程的一部分，但未展示实际输入文本、保存提交或提交成功/评论写入的断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅验证单条目标评论可见，未验证评论树严格等于初始树、节点总数=初始+1、无重复丢失等完整条件。 | 片段仅执行 page.reload()，未在刷新后对评论树与初始快照做严格相等比较，也未验证恰好新增一条目标评论。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3852.54,
+    "input_tokens": 4124,
+    "cached_input_tokens": 1152,
+    "output_tokens": 1659,
+    "reasoning_output_tokens": 0
+  }
+}

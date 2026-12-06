@@ -1,0 +1,97 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_03_assertion_missing",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7667,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3，基线断言在过滤前读取并精确校验目标公告标题，满足要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F4-F9，三个过滤条件选项文字与输入关键字均精确匹配需求，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 仅 F10 的 toContainText(TARGET_TITLE) 断言目标存在，未断言干扰公告被排除、未断言结果行数精确为 1、未逐条校验三条件交集。修复建议：在 L22 后增加 await expect(tableBody.locator('tr')).toHaveCount(1) 或对四个干扰标题逐一 expect(tableBody).not.toContainText(...)，并校验结果行同时含「已发布」「收购公告」「夏粮」。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5247.08,
+    "input_tokens": 4978,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1298,
+    "reasoning_output_tokens": 0
+  }
+}

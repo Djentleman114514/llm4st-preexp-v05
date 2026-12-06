@@ -1,0 +1,109 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_04_object_mismatch",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.5,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3，正确打开 depot_admin 会话并断言初始列表包含目标公告，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U2 偏差：L18 类型选项应为「收购公告」，实际为「政策信息」。修复：将 L18 的 option name 改为 '收购公告'（exact:true）。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 偏差：L27 断言 '政策信息' 应为 '收购公告'；且缺少对干扰公告被排除的显式断言（如 expect(rows).not.toContainText 各干扰标题，或断言结果集精确等于目标公告）。修复：改正类型断言并补充干扰项排除断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4791.51,
+    "input_tokens": 5390,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1291,
+    "reasoning_output_tokens": 0
+  }
+}

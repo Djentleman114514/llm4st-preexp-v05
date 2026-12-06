@@ -1,0 +1,81 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_03_assertion_missing",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段仅从 labels 映射出 ages，未展示获取活动条目文本或条目数量，也无断言。 | 片段定位了 #recent-activity .activity-list-item small 并读取全部 innerTexts，涉及活动条目文本获取，但未展示条目数量与实际显示一致性的断言，且未明确区分条目文本与相对时间。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "断言 labels.length≥2 覆盖了条目总数≥2 的部分，但未验证至少两条相对时间显示不同，且使用 >= 弱化断言。 | 片段读取了活动条目文本数组，但片段内没有对条目总数≥2或存在两条不同相对时间的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段仅验证 ages 均为有限数值，未验证相邻条目相对时间从新到旧的顺序关系。 | 该片段提取了相对时间数组 ages，可能为排序验证做准备，但片段内无任何顺序断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2908.19,
+    "input_tokens": 3319,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1010,
+    "reasoning_output_tokens": 0
+  }
+}

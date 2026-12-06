@@ -1,0 +1,66 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7667,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求要求发表内容为「I like this template」的评论，但脚本第26行使用了「This page looks useful」，评论内容与需求不符，导致后续所有基于该文本的断言验证的是错误对象。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 24,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本导航到 Page Template 页面并通过 commentTree 记录初始评论树（id、parent、text），并断言初始评论数大于1，符合记录完整评论树结构的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新读取评论树，断言新增评论恰好一条且 parent 为 null，并断言其余评论严格等于初始评论树（原有节点完整保留、不重复、不丢失），时序与断言语义强度均符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1854.93,
+    "input_tokens": 3220,
+    "cached_input_tokens": 2432,
+    "output_tokens": 358,
+    "reasoning_output_tokens": 0
+  }
+}

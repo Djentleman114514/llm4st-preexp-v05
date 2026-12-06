@@ -1,0 +1,39 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_01_correct_ref",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：验证筛选后列表精准展示目标公告并排除干扰项。脚本实际行为：在筛选前就对表格内容进行了断言（行16-19），且未对筛选后的结果进行完整校验（如状态、类型、关键词均满足）。偏差根因：缺少对筛选后结果的精确断言，包括状态=已发布、类型=收购公告、标题或来源包含“夏粮”三个条件的联合验证，以及未确保所有干扰项被排除。修复方向：应先完成筛选操作，再对结果进行完整断言，确保每条记录都满足三个条件，并确认干扰项不在结果中。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3240.26,
+    "input_tokens": 3360,
+    "cached_input_tokens": 0,
+    "output_tokens": 284,
+    "reasoning_output_tokens": 0
+  }
+}

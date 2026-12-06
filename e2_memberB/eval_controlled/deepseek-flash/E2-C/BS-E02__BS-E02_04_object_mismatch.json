@@ -1,0 +1,70 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_04_object_mismatch",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4167,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了 #recently-viewed 下的活动条目并读取了全部条目的内部文本，但未读取相对时间，也未断言条目数量与页面一致。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言 titles 长度≥2 且唯一值数量>1，对应至少两条可区分条目；但片段未展示 titles 来源，无法确认其为相对时间。 | 片段获取了活动条目文本集合，但未检查条目总数≥2，也未检查存在两条相对时间不同的条目。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2438.18,
+    "input_tokens": 2753,
+    "cached_input_tokens": 1920,
+    "output_tokens": 776,
+    "reasoning_output_tokens": 0
+  }
+}

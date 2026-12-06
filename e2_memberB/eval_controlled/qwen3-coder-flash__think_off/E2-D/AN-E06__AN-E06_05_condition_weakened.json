@@ -1,0 +1,65 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_05_condition_weakened",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "该单元仅验证了列表可见性、数量大于0以及包含关键词'夏粮'，但未对每条结果进行精确属性匹配（状态=已发布、类型=收购公告），也未排除干扰项。应补充对每条结果的详细字段验证，并确保所有干扰项被排除。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10247.42,
+    "input_tokens": 5353,
+    "cached_input_tokens": 3584,
+    "output_tokens": 899,
+    "reasoning_output_tokens": 0
+  }
+}
