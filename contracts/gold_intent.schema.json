@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GoldIntent",
+  "description": "标准意图单元与依赖标注（仅用于独立评估，严禁提供给生成/评价/修复模型！）",
+  "type": "object",
+  "required": ["task_id", "intent_units", "dependencies"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "intent_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "object", "role", "precondition", "action", "expected_result"],
+        "properties": {
+          "unit_id": { "type": "string" },
+          "object": { "type": "string" },
+          "role": { "type": "string" },
+          "precondition": { "type": "string" },
+          "action": { "type": "string" },
+          "expected_result": { "type": "string" },
+          "is_critical": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dep_id", "type", "from_unit", "to_unit", "constraint"],
+        "properties": {
+          "dep_id": { "type": "string" },
+          "type": { "type": "string", "enum": ["object_consistency", "state_dependency", "temporal_order"] },
+          "from_unit": { "type": "string" },
+          "to_unit": { "type": "string" },
+          "constraint": { "type": "string" }
+        }
+      }
+    },
+    "equivalent_notes": { "type": "string" },
+    "reviewed_by": { "type": "array", "items": { "type": "string" } }
+  }
+}

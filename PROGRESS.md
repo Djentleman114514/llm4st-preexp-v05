@@ -1,0 +1,68 @@
+# 预实验 V0.5 实时进度同步看板
+
+> 规则：每人只编辑自己对应的区块并写上更新时间，避免合并冲突。每完成一步勾选 `[x]` 并 `git push`。
+
+---
+
+## Gate 0：共享数据包冻结（三人共同完成）
+
+- [ ] `frozen/e0_excluded_tasks.json` 补齐齐爱农 E0 排除任务（BookStack 10 条已预填）
+- [ ] `frozen/tasks_frozen.json` 确定 26 条任务（6 `dev` + 20 `eval`）及 10 条 E3.2 双缺陷任务标记
+- [ ] `shared/` 放入统一齐爱农复位脚本（`AiNong@4632353f`）、BookStack 复位脚本、Playwright `fixture.mjs` 与指标脚本
+- [ ] 26 条任务的 `task_spec.json`、`gold_intent.json`、参考脚本与客观 `page_context` 全部验收通过
+- [ ] 锁定轻量开源对照模型名称：`Qwen2.5-Coder-____-Instruct`
+- [ ] 合入 `main` 并打标签 `v0.5-gate0-frozen`
+
+---
+
+## 成员 A（分支 `exp/member-a-e1` · 主责 E0 + E1）
+
+- **当前状态**：待 Gate 0 启动
+- **最近更新**：-
+- [ ] **Phase 1**：完成 E0 历史日志统计与动机图表（`e0_e1_memberA/e0_mining/`）
+- [ ] **Phase 1**：完成 E1.1 四组意图表征（`E1-A / E1-B / E1-C-noDep / E1-C`，非思考模式）
+- [ ] **Phase 1**：完成 E1.2 80 次下游脚本生成 + 正常版独立回放
+- [ ] **Gate 1 交付**：推送 `e0_e1_memberA/e1_2_scripts/`（全量可评价真实脚本 + 错例清单）并合入 `main`
+- [ ] **Phase 2**：接入 C 的缺陷补丁，补测 E1.2 四组 `严格有效检出率`
+- [ ] **交叉核验**：完成 B 的 E2 标签 20% 抽检并记录分歧裁决
+- [ ] **收尾**：输出 E0/E1 汇总表到 `e0_e1_memberA/reports/`
+
+---
+
+## 成员 B（分支 `exp/member-b-e2` · 主责 E2）
+
+- **当前状态**：待 Gate 0 启动
+- **最近更新**：-
+- [ ] **Phase 1**：构造并回放验收 60 份受控变异与等价样本（`e2_memberB/controlled_scripts/`）
+- [ ] **Phase 1**：开发并封版 `E2-A / E2-B / E2-C / E2-D`（含 AST + 依赖切片器，符合 `evaluator_output.schema.json`）
+- [ ] **Phase 1**：跑完受控集双模型对照（`deepseek-flash` + 轻量开源 `Qwen`）
+- [ ] **Gate 1 交付**：推送封版 `e2_memberB/evaluator/` 并合入 `main`
+- [ ] **Phase 2**：接入 A 的 E1.2 真实脚本集，跑完双模型评测（`e2_memberB/eval_real/`）
+- [ ] **交叉核验**：完成 C 的 E3.1/E3.3 结果 20% 抽检并记录分歧裁决
+- [ ] **收尾**：输出受控/真实分组 F1、等价接受率、定位准确率与切片漏召回报告到 `e2_memberB/reports/`
+
+---
+
+## 成员 C（分支 `exp/member-c-e3` · 主责 E3.1–E3.4）
+
+- **当前状态**：待 Gate 0 启动
+- **最近更新**：-
+- [ ] **Phase 1**：构造并校准 4 条开发缺陷 + 10 条评价双缺陷（`Bug_reward` 与 `Bug_heldout` 严格分离）
+- [ ] **Phase 1**：完成 E3.4 方案 A 前半段——开源 `Qwen` 组采样 $G=8$（80 份）+ 240 次双缺陷回放 + 并发吞吐/Flaky 压测
+- [ ] **Gate 1 交付**：推送 `e3_memberC/bug_patches/`（含一键切换脚本）并合入 `main`
+- [ ] **Phase 2**：用 4 条开发缺陷校准并冻结 `R-D` 联合奖励权重
+- [ ] **Phase 2**：完成 E3.1 四组修复（`E3-A / E3-B+ / E3-C / E3-D`）及复验
+- [ ] **Phase 2**：完成 E3.2 奖励排序与 `Bug_heldout` 留出缺陷检出验证
+- [ ] **Phase 2**：完成 E3.3 离线过程奖励与信用分配（轮次级 + AST 片段级）
+- [ ] **Phase 2**：完成 E3.4 方案 A 后半段（`E2-D` 打分 + Best-of-N 标量重排 + Reward Hacking 审查 + RL 吞吐预算表）
+- [ ] *（可选）* 完成 E3.4 方案 B（AutoDL 单卡 LoRA RFT / DPO 冒烟微调）
+- [ ] **交叉核验**：完成 A 的 E1.1/E1.2 标注 20% 抽检并记录分歧裁决
+- [ ] **收尾**：输出 E3.1–E3.4 全部报表到 `e3_memberC/reports/`
+
+---
+
+## Gate 2：最终汇总与回写申报书
+
+- [ ] 合并三方报告至 `results_merged/`，核对所有分子/分母、不可评价项与总 API 费用
+- [ ] 核查结论边界（区分预实验已验证与立项后实施范围）
+- [ ] 回写申报书 1.1 / 2.1 / 3.3 / 3.5.3

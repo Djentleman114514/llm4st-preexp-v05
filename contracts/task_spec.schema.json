@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskSpec",
+  "description": "单条冻结测试任务规范（Gate 0 冻结，三人共享）",
+  "type": "object",
+  "required": [
+    "task_id",
+    "split",
+    "app",
+    "app_version",
+    "semantic_type",
+    "nl_requirement",
+    "start_url",
+    "roles_and_sessions",
+    "reset_cmd",
+    "page_context_path",
+    "reference_script_path",
+    "required_actions",
+    "required_assertions"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "description": "全局唯一任务 ID，如 AN-C25 / BS-comment" },
+    "split": { "type": "string", "enum": ["dev", "eval"] },
+    "app": { "type": "string", "enum": ["ainong", "bookstack", "indico", "invoiceninja"] },
+    "app_version": { "type": "string", "description": "Git commit 或镜像 tag，如 AiNong@4632353f" },
+    "semantic_type": {
+      "type": "string",
+      "enum": ["basic_direct", "multi_condition_numeric", "state_temporal", "cross_object_role"]
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "nl_requirement": { "type": "string", "description": "给模型看的自然语言测试需求原文" },
+    "start_url": { "type": "string" },
+    "roles_and_sessions": { "type": "array", "items": { "type": "string" } },
+    "reset_cmd": { "type": "string", "description": "每次回放前恢复一致初态的命令" },
+    "page_context_path": { "type": "string", "description": "所有实验组共享的客观 DOM/ARIA 摘要路径" },
+    "reference_script_path": { "type": "string", "description": "人工确认可通过正常版的参考脚本路径（严禁提供给生成模型）" },
+    "in_e32_dual_bug_subset": { "type": "boolean", "default": false },
+    "required_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": { "id": { "type": "string" }, "description": { "type": "string" } }
+      }
+    },
+    "required_assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": { "id": { "type": "string" }, "description": { "type": "string" } }
+      }
+    }
+  }
+}

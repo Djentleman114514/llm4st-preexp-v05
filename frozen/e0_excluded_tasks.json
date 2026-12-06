@@ -1,0 +1,51 @@
+{
+  "note": "E0 历史实验排除清单：本文件中列出的任务严禁进入 V0.5 冻结数据集（包括开发集与冻结评价集）。",
+  "bookstack_e0_used": [
+    "count_recently_created_books",
+    "create_book",
+    "create_page",
+    "create_sort_rule",
+    "delete_book",
+    "recent_activity_shelf",
+    "recently_viewed_book",
+    "search",
+    "settings",
+    "update_book"
+  ],
+  "bookstack_known_constraints": {
+    "first_visit_bug_non_discriminable_in_single_run": [
+      "favourite_book",
+      "favourite_chapter",
+      "favourite_page",
+      "favourite_page_template",
+      "unfavourite_shelf"
+    ],
+    "same_bug_family_as_e0": [
+      "recently_viewed_chapter",
+      "recently_viewed_page",
+      "recently_viewed_page_template",
+      "recently_viewed_shelf",
+      "recent_activity_chapter",
+      "recent_activity_page",
+      "recent_activity_page_template",
+      "count_recently_created_chapters",
+      "count_recently_created_shelves",
+      "count_recently_created_pages"
+    ],
+    "distinct_untouched_families": [
+      "comment",
+      "recent_activity_all"
+    ]
+  },
+  "ainong_e0_used": [
+    "ORD-RESET",
+    "QUOTA-SAVE",
+    "LOGIN-503",
+    "COMPLAINT-MULTI-ROLE-C1",
+    "COMPLAINT-MULTI-ROLE-C2",
+    "COMPLAINT-MULTI-ROLE-C3",
+    "COMPLAINT-MULTI-ROLE-C4",
+    "COMPLAINT-MULTI-ROLE-C5"
+  ],
+  "ainong_e0_todo_check": "Gate 0 冻结前请由成员 A 核对早期 DS/Qwen 48 轮及 TESSARA 历史运行涉及的齐爱农 C 编号并补充至 ainong_e0_used。"
+}

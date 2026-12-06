@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvaluatorOutput",
+  "description": "成员 B（E2-D）向成员 C（E3）交付的语义对齐评价器唯一标准输出契约",
+  "type": "object",
+  "required": ["task_id", "script_id", "method", "model", "overall_semantic_score", "unit_results"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "script_id": { "type": "string" },
+    "method": { "type": "string", "enum": ["E2-A", "E2-B", "E2-C", "E2-D"] },
+    "model": { "type": "string" },
+    "overall_semantic_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "has_deviation": { "type": "boolean" },
+    "slicing_missed_warning": { "type": "boolean", "default": false },
+    "unit_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["unit_id", "status", "deviation_types", "fragment_spans", "unit_score", "diagnostic_text"],
+        "properties": {
+          "unit_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["satisfied", "violated", "missing", "pending", "insufficient_evidence"]
+          },
+          "deviation_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "none",
+                "assertion_missing",
+                "object_mismatch",
+                "condition_weakened",
+                "temporal_order_error",
+                "other"
+              ]
+            }
+          },
+          "fragment_spans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["start_line", "end_line"],
+              "properties": {
+                "start_line": { "type": "integer", "minimum": 1 },
+                "end_line": { "type": "integer", "minimum": 1 },
+                "role": { "type": "string", "description": "action / state_read / assertion" }
+              }
+            }
+          },
+          "unit_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "diagnostic_text": { "type": "string" }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "wall_ms": { "type": "number" },
+        "input_tokens": { "type": "integer" },
+        "cached_input_tokens": { "type": "integer" },
+        "output_tokens": { "type": "integer" },
+        "reasoning_output_tokens": { "type": "integer" }
+      }
+    }
+  }
+}

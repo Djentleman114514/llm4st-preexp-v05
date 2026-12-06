@@ -1,0 +1,40 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Secrets & Environment (NEVER commit API keys or DB passwords!)
+.env
+.env.*
+!.env.example
+*secret*
+*credential*
+*.pem
+*.key
+
+# Node / Playwright heavy artifacts
+node_modules/
+playwright-report/
+test-results/
+*.zip
+*.webm
+*.mp4
+*.har
+trace.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime & DB dumps (keep seed SQL scripts, ignore live DB dirs)
+runtime/
+tmp/
+*.sqlite
+*.sqlite3
+mysql_data/
+*.log

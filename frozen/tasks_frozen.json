@@ -1,0 +1,18 @@
+{
+  "version": "v0.5-gate0-draft",
+  "status": "draft_pending_freeze",
+  "target_counts": {
+    "total": 26,
+    "dev": 6,
+    "eval": 20,
+    "e32_dual_bug_eval": 10,
+    "e32_dev_bug": 4
+  },
+  "frozen_environment": {
+    "ainong_git_commit": "4632353f",
+    "bookstack_image_note": "沿用 11.30 公开基准同款本地 Docker 镜像与 reset 脚本",
+    "primary_model": "deepseek-flash",
+    "lightweight_open_model": "TBD_at_gate0_e.g._Qwen2.5-Coder-7B-Instruct"
+  },
+  "tasks": []
+}

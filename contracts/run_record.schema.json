@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RunRecord",
+  "description": "三人统一实验运行与成本日志契约（每条生成/评价/修复/回放均落盘 JSONL）",
+  "type": "object",
+  "required": ["exp_id", "task_id", "group", "model", "thinking_mode", "wall_ms"],
+  "properties": {
+    "exp_id": { "type": "string", "description": "如 E1.1 / E1.2 / E2 / E3.1 / E3.2 / E3.3 / E3.4" },
+    "run_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "group": { "type": "string" },
+    "model": { "type": "string" },
+    "thinking_mode": { "type": "string", "enum": ["off", "on", "n/a"] },
+    "script_path": { "type": "string" },
+    "syntax_valid": { "type": "boolean" },
+    "replay_clean_pass": { "type": ["boolean", "null"] },
+    "replay_clean_runs": { "type": "integer" },
+    "replay_bug_hits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bug_id", "bug_role", "outcome"],
+        "properties": {
+          "bug_id": { "type": "string" },
+          "bug_role": { "type": "string", "enum": ["reward", "heldout", "eval_only"] },
+          "outcome": {
+            "type": "string",
+            "enum": ["strict_hit", "missed", "clean_failed", "non_target_error", "unevaluable"]
+          }
+        }
+      }
+    },
+    "wall_ms": { "type": "number" },
+    "input_tokens": { "type": "integer" },
+    "cached_input_tokens": { "type": "integer" },
+    "output_tokens": { "type": "integer" },
+    "reasoning_output_tokens": { "type": "integer" },
+    "cost_cny": { "type": "number" },
+    "timestamp_utc": { "type": "string" }
+  }
+}
