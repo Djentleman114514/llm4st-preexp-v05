@@ -1,0 +1,91 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "smoke_BS-E02_ref",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了 #recent-activity .activity-list-item small 并读取全部 innerTexts，但仅取 small 元素文本，未明确同时获取活动条目文本与相对时间，且无完整性断言。 | 该片段仅从 labels 映射出 ages，未展示读取 Recent Activity 条目文本与相对时间的完整逻辑，也无断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言 labels.length >= 2 覆盖了条目数量≥2，但使用 >= 弱化断言，且未验证至少两条相对时间显示不同。 | 读取了活动条目文本集合，但片段内未断言条目数量≥2或存在不同相对时间。 | 断言 new Set(ages).size > 1，即至少存在两个可区分的相对时间，满足 U2 的可区分时间要求；条目数量≥2 未直接断言，但可区分时间隐含至少两条。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "获取了相对时间标签集合，但片段内未对从新到旧的顺序进行任何断言或比较。 | 该片段提取了 ages 数组，可能为排序验证做准备，但片段内未见任何顺序断言。 | 断言 ages 等于其升序排序结果，即 ages 按数值升序排列；若 ages 为相对时间数值（新→旧对应小→大），则满足从新到旧顺序，允许相等。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2414.3,
+    "input_tokens": 3392,
+    "cached_input_tokens": 512,
+    "output_tokens": 1093,
+    "reasoning_output_tokens": 0
+  }
+}
