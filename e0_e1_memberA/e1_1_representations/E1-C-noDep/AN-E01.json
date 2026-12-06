@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E01",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"已停用账号（is_active=False）的登录请求\", \"role\": \"匿名访客\", \"precondition\": \"浏览器会话已复位，当前停留在 /#/login 登录页，用户名与密码输入框为空\", \"action\": \"在用户名输入框填入已停用账号，在密码输入框填入该账号的原正确密码，点击「登录」按钮\", \"expected_result\": \"登录被拒绝：页面出现登录失败提示，且页面 URL 仍为 /#/login，未进入任何后台页面\"}, {\"unit_id\": \"U2\", \"object\": \"受保护页面 /#/booking/order 的路由守卫\", \"role\": \"匿名访客\", \"precondition\": \"已停用账号登录被拒绝，当前仍停留在 /#/login 且未建立登录会话\", \"action\": \"直接在地址栏导航至 /#/booking/order\", \"expected_result\": \"路由守卫拦截该访问，页面被重定向回 /#/login，最终 URL 为 /#/login 且不渲染 /#/booking/order 的页面内容\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2549,
+    "completion_tokens": 253,
+    "total_tokens": 2802,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 1269
+  }
+}

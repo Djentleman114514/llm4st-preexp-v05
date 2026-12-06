@@ -22,7 +22,7 @@ from Account.models import Permission, Role, RolePermission  # noqa: E402
 from Booking.models import BookingOrder, DailyQuota, DailyQuotaSlot  # noqa: E402
 from Yard.models import Announcement, Depot, UserProfile, Vehicle  # noqa: E402
 
-PASSWORD = "Llm4st#2026"
+PASSWORD = os.environ.get("LLM4ST_AINONG_SEED_PASSWORD", "Llm4st#2026")  # 仅本地合成账号
 
 ROLES = {
     "depot_admin": ("库点管理员", Role.CATEGORY_STAFF),

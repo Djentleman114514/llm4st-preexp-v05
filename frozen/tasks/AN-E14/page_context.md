@@ -668,3 +668,247 @@
   </div>
 </section>
 ```
+
+### depot_admin_creator 公告管理 · 待审核状态的操作列（创建人视角）
+- URL: `http://127.0.0.1:4176/#/config/announcement`
+- Title: `齐爱农后台管理系统`
+
+#### Accessibility Snapshot (ARIA)
+```yaml
+- img
+- textbox "搜索标题、来源"
+- combobox
+- text: 全部状态
+- img
+- combobox
+- text: 全部类型
+- img
+- button "刷新":
+  - img
+  - text: 刷新
+- button "新建公告":
+  - img
+  - text: 新建公告
+- text: 当前账号可发布范围：东昌府区运河粮库
+- table:
+  - rowgroup:
+    - row "标题 类型 收购品种 范围 状态 排序 启用 创建人 创建时间 操作":
+      - columnheader "标题"
+      - columnheader "类型"
+      - columnheader "收购品种"
+      - columnheader "范围"
+      - columnheader "状态"
+      - columnheader "排序"
+      - columnheader "启用"
+      - columnheader "创建人"
+      - columnheader "创建时间"
+      - columnheader "操作"
+- table:
+  - rowgroup:
+    - row "V05-E14 测试公告 收购公告 东昌府区运河粮库 待审核 0 是 13900000005 2026-12-06 19:58 详情 待他人审核 删除":
+      - cell "V05-E14 测试公告"
+      - cell "收购公告"
+      - cell
+      - cell "东昌府区运河粮库"
+      - cell "待审核"
+      - cell "0"
+      - cell "是"
+      - cell "13900000005"
+      - cell "2026-12-06 19:58"
+      - cell "详情 待他人审核 删除":
+        - button "详情"
+        - text: 待他人审核
+        - button "删除"
+- text: 共 1 条
+- combobox
+- text: 10条/页
+- img
+- button "上一页" [disabled]:
+  - img
+- list:
+  - listitem "第 1 页": "1"
+- button "下一页" [disabled]:
+  - img
+```
+
+#### Simplified Interactive DOM
+```html
+<section class="layout-content">
+  <div class="app-container">
+    <div class="el-card is-never-shadow mb-4">
+      <div class="el-card__body">
+        <div class="filter-bar">
+          <div class="el-input el-input--default el-input--prefix el-input--suffix w-240px!">
+            <div class="el-input__wrapper">
+              <input class="el-input__inner" type="text" placeholder="搜索标题、来源" />
+            </div>
+          </div>
+          <div class="el-select el-select--default w-140px!">
+            <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+              <div class="el-select__selection">
+                <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                  <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-604-25" readonly />
+                </div>
+                <div class="el-select__selected-item el-select__placeholder is-transparent">
+                  <span>全部状态</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="el-select el-select--default w-140px!">
+            <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+              <div class="el-select__selection">
+                <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                  <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-604-31" readonly />
+                </div>
+                <div class="el-select__selected-item el-select__placeholder is-transparent">
+                  <span>全部类型</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="el-button el-button--default" type="button">
+            <span>刷新</span>
+          </button>
+          <button class="el-button el-button--primary el-button--default" type="button">
+            <span>新建公告</span>
+          </button>
+        </div>
+        <div class="filter-tip"> 当前账号可发布范围：
+          <b>东昌府区运河粮库</b>
+        </div>
+      </div>
+    </div>
+    <div class="el-card is-never-shadow">
+      <div class="el-card__body">
+        <div class="el-table--fit el-table--border el-table--scrollable-x el-table--enable-row-transition el-t...">
+          <div class="el-table__inner-wrapper">
+            <div class="el-table__header-wrapper">
+              <table class="el-table__header">
+                <thead>
+                  <tr>
+                    <th class="el-table_1_column_1 is-leaf el-table__cell">
+                      <div class="cell">标题</div>
+                    </th>
+                    <th class="el-table_1_column_2 is-center is-leaf el-table__cell">
+                      <div class="cell">类型</div>
+                    </th>
+                    <th class="el-table_1_column_3 is-center is-leaf el-table__cell">
+                      <div class="cell">收购品种</div>
+                    </th>
+                    <th class="el-table_1_column_4 is-center is-leaf el-table__cell">
+                      <div class="cell">范围</div>
+                    </th>
+                    <th class="el-table_1_column_5 is-center is-leaf el-table__cell">
+                      <div class="cell">状态</div>
+                    </th>
+                    <th class="el-table_1_column_6 is-center is-leaf el-table__cell">
+                      <div class="cell">排序</div>
+                    </th>
+                    <th class="el-table_1_column_7 is-center is-leaf el-table__cell">
+                      <div class="cell">启用</div>
+                    </th>
+                    <th class="el-table_1_column_8 is-center is-leaf el-table__cell">
+                      <div class="cell">创建人</div>
+                    </th>
+                    <th class="el-table_1_column_9 is-center is-leaf el-table__cell">
+                      <div class="cell">创建时间</div>
+                    </th>
+                    <th class="el-table_1_column_10 is-center el-table-fixed-column--right is-first-column is-leaf el-tab...">
+                      <div class="cell">操作</div>
+                    </th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <div class="el-table__body-wrapper">
+              <div class="el-scrollbar">
+                <div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">
+                  <div class="el-scrollbar__view">
+                    <table class="el-table__body">
+                      <tbody>
+                        <tr class="el-table__row">
+                          <td class="el-table_1_column_1 el-table__cell">
+                            <div class="cell el-tooltip">
+                              <a class="el-link el-link--primary is-hover-underline">
+                                <span class="el-link__inner">V05-E14 测试公告</span>
+                              </a>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_2 is-center el-table__cell">
+                            <div class="cell">收购公告</div>
+                          </td>
+                          <td class="el-table_1_column_3 is-center el-table__cell" />
+                          <td class="el-table_1_column_4 is-center el-table__cell">
+                            <div class="cell el-tooltip">东昌府区运河粮库</div>
+                          </td>
+                          <td class="el-table_1_column_5 is-center el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--warning el-tag--default el-tag--light">
+                                <span class="el-tag__content">待审核</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_6 is-center el-table__cell">
+                            <div class="cell">0</div>
+                          </td>
+                          <td class="el-table_1_column_7 is-center el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--success el-tag--small el-tag--light">
+                                <span class="el-tag__content">是</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_8 is-center el-table__cell">
+                            <div class="cell">13900000005</div>
+                          </td>
+                          <td class="el-table_1_column_9 is-center el-table__cell">
+                            <div class="cell">2026-12-06 19:58</div>
+                          </td>
+                          <td class="el-table_1_column_10 is-center el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>详情</span>
+                              </button>
+                              <span class="review-blocked el-tooltip__trigger el-tooltip__trigger">待他人审核</span>
+                              <button class="el-button el-button--danger el-button--small is-link" type="button">
+                                <span>删除</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="el-pagination el-pagination--default mt-4 justify-end">
+          <span class="el-pagination__total is-first" disabled>共 1 条</span>
+          <span class="el-pagination__sizes">
+            <div class="el-select el-select--default">
+              <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+                <div class="el-select__selection">
+                  <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                    <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-604-38" readonly />
+                  </div>
+                  <div class="el-select__selected-item el-select__placeholder">
+                    <span>10条/页</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
+          <button class="btn-prev" type="button" aria-label="上一页" disabled />
+          <ul class="el-pager">
+            <li class="is-active number" aria-label="第 1 页">1</li>
+          </ul>
+          <button class="btn-next is-last" type="button" aria-label="下一页" disabled />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```

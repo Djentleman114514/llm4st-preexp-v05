@@ -418,3 +418,331 @@
                   <span class="grain__share">79.4%</span>
 <!-- truncated -->
 ```
+
+### depot_admin 员工管理 · 新增员工弹窗（含岗位下拉）
+- URL: `http://127.0.0.1:4176/#/personnel/staff`
+- Title: `齐爱农后台管理系统`
+
+#### Accessibility Snapshot (ARIA)
+```yaml
+- img
+- textbox "搜索姓名、手机号或账号"
+- combobox
+- text: 岗位
+- img
+- button "查询"
+- button "重置"
+- button "新增员工":
+  - img
+  - text: 新增员工
+- table:
+  - rowgroup:
+    - row "姓名 手机号 / 账号 岗位 所属收储点 注册时间 操作":
+      - columnheader "姓名"
+      - columnheader "手机号 / 账号"
+      - columnheader "岗位"
+      - columnheader "所属收储点"
+      - columnheader "注册时间"
+      - columnheader "操作"
+- table:
+  - rowgroup:
+    - row "测试公告审核人 13900000006 库点管理员 东昌府区运河粮库 2026/12/6 编辑 删除":
+      - cell "测试公告审核人"
+      - cell "13900000006"
+      - cell "库点管理员"
+      - cell "东昌府区运河粮库"
+      - cell "2026/12/6"
+      - cell "编辑 删除":
+        - button "编辑"
+        - button "删除"
+    - row "测试公告创建人 13900000005 库点管理员 东昌府区运河粮库 2026/12/6 编辑 删除":
+      - cell "测试公告创建人"
+      - cell "13900000005"
+      - cell "库点管理员"
+      - cell "东昌府区运河粮库"
+      - cell "2026/12/6"
+      - cell "编辑 删除":
+        - button "编辑"
+        - button "删除"
+    - row "测试库点管理员 13900000001 库点管理员 东昌府区运河粮库 2026/12/6 编辑 删除":
+      - cell "测试库点管理员"
+      - cell "13900000001"
+      - cell "库点管理员"
+      - cell "东昌府区运河粮库"
+      - cell "2026/12/6"
+      - cell "编辑 删除":
+        - button "编辑"
+        - button "删除"
+- text: 共 3 条
+- combobox
+- text: 20条/页
+- img
+- button "上一页" [disabled]:
+  - img
+- list:
+  - listitem "第 1 页": "1"
+- button "下一页" [disabled]:
+  - img
+- text: 前往
+- spinbutton "页": "1"
+- text: 页
+- dialog "新增员工":
+  - heading "新增员工" [level=2]
+  - button "关闭此对话框":
+    - img
+  - text: "* 姓名"
+  - textbox "* 姓名":
+    - /placeholder: 员工真实姓名
+  - text: "* 手机号"
+  - textbox "* 手机号":
+    - /placeholder: 11 位手机号，同时作为登录账号
+  - text: "* 岗位"
+  - combobox "* 岗位" [expanded]
+  - text: 可多选，第一个作为主岗位
+  - img
+  - text: 员工按岗位获得对应工作台权限，可同时承担多个岗位。 收储点
+  - textbox "收储点" [disabled]: 东昌府区运河粮库
+  - text: 当前账号只能管理本收储点的员工，收储点不可更改。 初始密码
+  - textbox "初始密码":
+    - /placeholder: 留空则为 123456
+  - text: 密码仅在账号首次创建时生效，请提醒员工登录后自行修改。
+  - button "取消"
+  - button "确定"
+```
+
+#### Simplified Interactive DOM
+```html
+<section class="layout-content">
+  <div class="app-container staff-page">
+    <div class="el-card is-never-shadow">
+      <div class="el-card__body">
+        <div class="staff-search">
+          <div class="staff-search__filters">
+            <div class="el-input el-input--default el-input--prefix el-input--suffix staff-search__input">
+              <div class="el-input__wrapper">
+                <input class="el-input__inner" type="text" placeholder="搜索姓名、手机号或账号" />
+              </div>
+            </div>
+            <div class="el-select el-select--default w-40">
+              <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+                <div class="el-select__selection">
+                  <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                    <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-7740-25" readonly />
+                  </div>
+                  <div class="el-select__selected-item el-select__placeholder is-transparent">
+                    <span>岗位</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="el-button el-button--default" type="button">
+              <span>查询</span>
+            </button>
+            <button class="el-button el-button--default" type="button">
+              <span>重置</span>
+            </button>
+          </div>
+          <button class="el-button el-button--primary el-button--default" type="button">
+            <span>新增员工</span>
+          </button>
+        </div>
+        <div class="el-table--fit el-table--striped el-table--border el-table--enable-row-transition el-table-...">
+          <div class="el-table__inner-wrapper">
+            <div class="el-table__header-wrapper">
+              <table class="el-table__header">
+                <thead>
+                  <tr>
+                    <th class="el-table_1_column_1 is-leaf el-table__cell">
+                      <div class="cell">姓名</div>
+                    </th>
+                    <th class="el-table_1_column_2 is-leaf el-table__cell">
+                      <div class="cell">手机号 / 账号</div>
+                    </th>
+                    <th class="el-table_1_column_3 is-leaf el-table__cell">
+                      <div class="cell">岗位</div>
+                    </th>
+                    <th class="el-table_1_column_4 is-leaf el-table__cell">
+                      <div class="cell">所属收储点</div>
+                    </th>
+                    <th class="el-table_1_column_5 is-leaf el-table__cell">
+                      <div class="cell">注册时间</div>
+                    </th>
+                    <th class="el-table_1_column_6 el-table-fixed-column--right is-first-column is-leaf el-table__cell">
+                      <div class="cell">操作</div>
+                    </th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <div class="el-table__body-wrapper">
+              <div class="el-scrollbar">
+                <div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">
+                  <div class="el-scrollbar__view">
+                    <table class="el-table__body">
+                      <tbody>
+                        <tr class="el-table__row">
+                          <td class="el-table_1_column_1 el-table__cell">
+                            <div class="cell">
+                              <span>测试公告审核人</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <div>13900000006</div>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--primary el-tag--small el-tag--light mr-1 mb-1">
+                                <span class="el-tag__content">库点管理员</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell el-tooltip">
+                              <span>东昌府区运河粮库</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_5 el-table__cell">
+                            <div class="cell">2026/12/6</div>
+                          </td>
+                          <td class="el-table_1_column_6 el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>编辑</span>
+                              </button>
+                              <button class="el-button el-button--danger el-button--small is-link" type="button">
+                                <span>删除</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="el-table__row el-table__row--striped">
+                          <td class="el-table_1_column_1 el-table__cell">
+                            <div class="cell">
+                              <span>测试公告创建人</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <div>13900000005</div>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--primary el-tag--small el-tag--light mr-1 mb-1">
+                                <span class="el-tag__content">库点管理员</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell el-tooltip">
+                              <span>东昌府区运河粮库</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_5 el-table__cell">
+                            <div class="cell">2026/12/6</div>
+                          </td>
+                          <td class="el-table_1_column_6 el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>编辑</span>
+                              </button>
+                              <button class="el-button el-button--danger el-button--small is-link" type="button">
+                                <span>删除</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="el-table__row">
+                          <td class="el-table_1_column_1 el-table__cell">
+                            <div class="cell">
+                              <span>测试库点管理员</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <div>13900000001</div>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--primary el-tag--small el-tag--light mr-1 mb-1">
+                                <span class="el-tag__content">库点管理员</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell el-tooltip">
+                              <span>东昌府区运河粮库</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_5 el-table__cell">
+                            <div class="cell">2026/12/6</div>
+                          </td>
+                          <td class="el-table_1_column_6 el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>编辑</span>
+                              </button>
+                              <button class="el-button el-button--danger el-button--small is-link" type="button">
+                                <span>删除</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="el-pagination el-pagination--default staff-page__pager">
+          <span class="el-pagination__total is-first" disabled>共 3 条</span>
+          <span class="el-pagination__sizes">
+            <div class="el-select el-select--default">
+              <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+                <div class="el-select__selection">
+                  <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                    <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-7740-28" readonly />
+                  </div>
+                  <div class="el-select__selected-item el-select__placeholder">
+                    <span>20条/页</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
+          <button class="btn-prev" type="button" aria-label="上一页" disabled />
+          <ul class="el-pager">
+            <li class="is-active number" aria-label="第 1 页">1</li>
+          </ul>
+          <button class="btn-next" type="button" aria-label="下一页" disabled />
+          <span class="el-pagination__jump is-last" disabled>
+            <span class="el-pagination__goto">前往</span>
+            <div class="el-input el-input--default el-pagination__editor is-in-pagination">
+              <div class="el-input__wrapper">
+                <input class="el-input__inner" type="number" aria-label="页" />
+              </div>
+            </div>
+            <span class="el-pagination__classifier">页</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="el-overlay el-modal-dialog">
+      <div class="el-overlay-dialog" role="dialog" aria-label="新增员工">
+        <div class="el-dialog">
+          <header class="el-dialog__header show-close">
+            <span class="el-dialog__title" role="heading">新增员工</span>
+            <button class="el-dialog__headerbtn" type="button" aria-label="关闭此对话框" />
+          </header>
+          <div class="el-dialog__body">
+            <form class="el-form el-form--default el-form--label-right">
+              <div class="el-form-item el-form-item--default is-required asterisk-left el-form-item--label-right">
+                <label class="el-form-item__label">姓名</label>
+                <div class="el-form-item__content">
+<!-- truncated -->
+```

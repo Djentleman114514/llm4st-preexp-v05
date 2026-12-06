@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D02",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"收购网点管理页网点列表\", \"role\": \"省级管理员\", \"precondition\": \"已以省级管理员登录并进入 /#/config/station 收购网点管理页，筛选条件为空\", \"action\": \"读取当前网点总数并记录为初始值\", \"expected_result\": \"成功获取到网点总数数值（记为 N0），且列表处于未筛选的完整状态\"}, {\"unit_id\": \"U2\", \"object\": \"收购网点查询筛选条件\", \"role\": \"省级管理员\", \"precondition\": \"U1 已完成，筛选条件为空\", \"action\": \"在城市筛选项选择「聊城市」，在区县筛选项选择「东昌府区」，在关键字输入框填入目标关键字并触发查询\", \"expected_result\": \"查询被触发，列表按城市=聊城市、区县=东昌府区、关键字三项联合条件刷新结果\"}, {\"unit_id\": \"U3\", \"object\": \"联合查询返回的网点结果集\", \"role\": \"省级管理员\", \"precondition\": \"U2 已执行联合查询\", \"action\": \"逐条校验返回网点记录的城市、区县与关键字匹配情况\", \"expected_result\": \"返回的每一条网点记录的城市均为「聊城市」、区县均为「东昌府区」，且名称/关键字字段均包含目标关键字；不满足任一项的干扰网点不出现在结果中\"}, {\"unit_id\": \"U4\", \"object\": \"收购网点查询筛选条件与网点总数\", \"role\": \"省级管理员\", \"precondition\": \"U2、U3 已完成，当前处于联合查询结果状态\", \"action\": \"点击重置按钮\", \"expected_result\": \"城市、区县、关键字筛选项全部清空，列表恢复为未筛选状态，网点总数恢复为 U1 记录的初始值 N0\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 重置后校验的网点总数必须等于 U1 记录的初始值 N0\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"temporal_order\", \"constraint\": \"U3 的结果校验必须在 U2 联合查询执行完成、列表刷新之后进行\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U2\", \"to_unit\": \"U4\", \"type\": \"temporal_order\", \"constraint\": \"U4 的重置操作必须在 U2 联合查询已生效（筛选条件已填入）之后执行\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"object_consistency\", \"constraint\": \"U3 校验的网点结果集与 U4 重置所针对的列表必须是同一收购网点管理页的同一列表对象\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5607,
+    "completion_tokens": 653,
+    "total_tokens": 6260,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 231
+  }
+}

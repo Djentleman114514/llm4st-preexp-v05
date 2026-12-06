@@ -19,13 +19,15 @@
 ## 成员 A（分支 `exp/member-a-e1` · 主责 E0 + E1）
 
 - **当前状态**：Gate 0 认领的 9 条（含 `BS-E04`）全部 `files present`，其中 8 条齐爱农任务均已连续两次回放通过；`AN-E04`／`AN-E05` 已按 owner 决定改为可执行的「设置放号 / 编辑时间段」链路
-- **最近更新**：2026-12-06 20:35
+- **最近更新**：2026-12-06 22:15（补交互页上下文后，E1.1/E1.2 全量重跑）
 - [x] **Gate 0**：补齐 A 认领任务的 `reference.spec.mjs` 与 `page_context.md`（`AN-D01`、`AN-D02`、`AN-E01`、`AN-E02`、`AN-E03`、`AN-E04`、`AN-E05`、`AN-E14`，各自连续两次通过）
 - [x] **Gate 0 阻塞**：`AN-E04`／`AN-E05` 原「加号 / 流水」入口在 `AiNong@4632353f` 被 `SHOW_ADJUST_AND_LOG=false` 关闭，已改为「设置放号 + 时间段求和」与「编辑 + 上限拒绝」两条可执行链路，题面/金标/参考脚本同步更新（详见 `e0_e1_memberA/reports/gate0_blockers.md`）
 - [ ] **Gate 0 偏差**：`AN-E14` 的「市级审核收储点公告」被后端 `_check_scope_permission` 拒绝；现按同库点两名库点管理员跑通，待确认最终口径
-- [ ] **Phase 1**：完成 E0 历史日志统计与动机图表（`e0_e1_memberA/e0_mining/`）
-- [ ] **Phase 1**：完成 E1.1 四组意图表征（`E1-A / E1-B / E1-C-noDep / E1-C`，非思考模式）
-- [ ] **Phase 1**：完成 E1.2 80 次下游脚本生成 + 正常版独立回放
+- [x] **Phase 1**：E0 报告复算完成（`e0_e1_memberA/e0_mining/`：inventory / exclusion / stats / e0_summary），口径 `source: report_recompute`；逐 run 阶段传播待 oasis 导出 runs.csv
+- [x] **Phase 1**：E1.1 四组表征正式完成——13 条有上下文的任务 × 4 组 = 52 份，`deepseek-flash`、thinking off，tokens in 249,628 / cached 8,704 / out 26,440（`e0_e1_memberA/e1_1_representations/`）
+- [x] **Phase 1**：E1.1 语义评分（LLM 辅助初判，补全上下文后）——`metrics/e1_1_scores.*` + `reports/e1_1_summary.md`；依赖召回 C 0.923 vs noDep 0.308，但单元覆盖 A 1.000/B 0.889 vs C 0.296/C-noDep 0.444；抽检表待 C 复核
+- [x] **Phase 1**：E1.2 三轮 40 份生成 + 回放——GSR 40/40；回放通过 1/40 → 2/40 → **6/40**（补弹窗/明细页上下文后 3 倍）；组间无差异，瓶颈是 UI 细节还原
+- [ ] **Gate 1 交付**：`e1_2_scripts/` 已产出（40 份 + `_replay_results.csv`），错例清单与 e12 报告见 `reports/e1_2_summary.md`；补 B/C 上下文后可扩到 80 份
 - [ ] **Gate 1 交付**：推送 `e0_e1_memberA/e1_2_scripts/`（全量可评价真实脚本 + 错例清单）并合入 `main`
 - [ ] **Phase 2**：接入 C 的缺陷补丁，补测 E1.2 四组 `严格有效检出率`
 - [ ] **交叉核验**：完成 B 的 E2 标签 20% 抽检并记录分歧裁决

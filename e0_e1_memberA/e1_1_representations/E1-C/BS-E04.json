@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E04",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"仪表盘 Recent Activity 中「Page Template」的创建活动记录\", \"role\": \"Admin\", \"precondition\": \"已登录 BookStack 并处于仪表盘首页，Recent Activity 列表已渲染\", \"action\": \"在 Recent Activity 列表中定位「created page」且目标链接为「Page Template」的活动条目，读取其操作用户与时间戳\", \"expected_result\": \"该条目存在，操作用户为 Admin，时间戳文本被成功读取并记录为基准值（如 20 hours ago）\"}, {\"unit_id\": \"U2\", \"object\": \"Page Template 页面右侧 Details 元数据\", \"role\": \"Admin\", \"precondition\": \"已从仪表盘进入 Page Template 页面（/books/book/page/page-template）\", \"action\": \"打开右侧 Details 元数据面板，读取创建者与创建时间戳\", \"expected_result\": \"Details 面板展示创建者与创建时间戳，且两者均被成功读取\"}, {\"unit_id\": \"U3\", \"object\": \"Page Template 的创建者一致性\", \"role\": \"Admin\", \"precondition\": \"U1 已读取仪表盘活动记录中的操作用户，U2 已读取 Details 中的创建者\", \"action\": \"比对 U1 的操作用户与 U2 的创建者\", \"expected_result\": \"两者一致（均为 Admin）\"}, {\"unit_id\": \"U4\", \"object\": \"Page Template 的创建时间戳一致性\", \"role\": \"Admin\", \"precondition\": \"U1 已读取仪表盘活动记录中的时间戳，U2 已读取 Details 中的创建时间戳\", \"action\": \"比对 U1 的时间戳与 U2 的创建时间戳\", \"expected_result\": \"两者一致（同一时间点，如均为 20 hours ago）\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"temporal_order\", \"constraint\": \"必须先完成 U1 读取仪表盘活动记录，再进入 Page Template 页面执行 U2\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U1\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 比对所用的操作用户必须来自 U1 已读取的 Page Template 创建活动记录\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 比对所用的创建者必须来自 U2 已读取的 Details 元数据\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U1\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 比对所用的时间戳必须来自 U1 已读取的 Page Template 创建活动记录\"}, {\"dep_id\": \"D5\", \"from_unit\": \"U2\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 比对所用的创建时间戳必须来自 U2 已读取的 Details 元数据\"}, {\"dep_id\": \"D6\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"object_consistency\", \"constraint\": \"U1 与 U2 必须针对同一业务对象「Page Template」，不得与 Recent Activity 中其他 Page Template 条目（如 commented on）或其他页面混淆\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4577,
+    "completion_tokens": 783,
+    "total_tokens": 5360,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 225
+  }
+}

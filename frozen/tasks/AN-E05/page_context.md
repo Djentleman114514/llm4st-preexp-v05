@@ -418,3 +418,428 @@
                   <span class="grain__share">79.4%</span>
 <!-- truncated -->
 ```
+
+### depot_admin 每日放号 · 编辑 2026-12-08 的放号弹窗
+- URL: `http://127.0.0.1:4176/#/booking/quota`
+- Title: `齐爱农后台管理系统`
+
+#### Accessibility Snapshot (ARIA)
+```yaml
+- text: 东昌府区运河粮库
+- img
+- combobox "开始日期": 2026-12-06
+- text: 至
+- combobox "结束日期": 2026-12-12
+- button "今天"
+- button "明天"
+- button "未来 7 天"
+- button "未来 30 天"
+- button "设置放号":
+  - img
+  - text: 设置放号
+- button "批量开放预约"
+- button "自动放号规则":
+  - img
+  - text: 自动放号规则
+- button "通知管理":
+  - img
+  - text: 通知管理
+- table:
+  - rowgroup:
+    - row "日期 放号状态 抢号开始 抢号截止 当日最大配额 线上号 已用/配额 现场号 已用/配额 时间段 操作":
+      - columnheader "日期"
+      - columnheader "放号状态"
+      - columnheader "抢号开始"
+      - columnheader "抢号截止"
+      - columnheader "当日最大配额"
+      - columnheader "线上号 已用/配额"
+      - columnheader "现场号 已用/配额"
+      - columnheader "时间段"
+      - columnheader "操作"
+- table:
+  - rowgroup:
+    - row "2026-12-09 抢号中 不限 2026-12-09 10:00 11 0 / 5 0 / 1 1 / 1 段启用 编辑":
+      - cell "2026-12-09"
+      - cell "抢号中"
+      - cell "不限"
+      - cell "2026-12-09 10:00"
+      - cell "11"
+      - cell "0 / 5"
+      - cell "0 / 1"
+      - cell "1 / 1 段启用"
+      - cell "编辑":
+        - button "编辑"
+    - row "2026-12-08 抢号中 不限 2026-12-08 16:00 11 0 / 6 0 / 2 2 / 2 段启用 编辑":
+      - cell "2026-12-08"
+      - cell "抢号中"
+      - cell "不限"
+      - cell "2026-12-08 16:00"
+      - cell "11"
+      - cell "0 / 6"
+      - cell "0 / 2"
+      - cell "2 / 2 段启用"
+      - cell "编辑":
+        - button "编辑"
+- text: 共 2 天，合计线上 11 号（已用 0）、现场 3 号（已用 0）
+- dialog "编辑 2026-12-08 的放号":
+  - heading "编辑 2026-12-08 的放号" [level=2]
+  - button "关闭此对话框":
+    - img
+  - separator: 每日放号计划
+  - text: 收储点 *
+  - textbox "收储点 *" [disabled]: 东昌府区运河粮库
+  - text: 当前账号只能设置本收储点的放号。 放号日期 *
+  - img
+  - combobox "放号日期 *" [disabled]: 2026-12-08
+  - text: 当日最大车辆配额
+  - button "减少数值":
+    - img
+  - button "增加数值":
+    - img
+  - spinbutton "当日最大车辆配额": "11"
+  - text: 各时间段配额合计不得超过此数，此数不得超过库点上限 30。
+  - separator: 抢号窗口
+  - text: 抢号开始时间
+  - img
+  - combobox "抢号开始时间"
+  - text: 抢号截止时间
+  - img
+  - combobox "抢号截止时间"
+  - text: 实际截止时间取此处与当天最晚启用时间段结束时间中较早的一个。 当前最晚时间段结束于 16:00。
+  - separator: 配额汇总
+  - table:
+    - rowgroup:
+      - row "线上配额（已用/总量） 0 / 6 现场配额（已用/总量） 0 / 2 合计 / 当日最大 8 / 11":
+        - cell "线上配额（已用/总量）"
+        - cell "0 / 6"
+        - cell "现场配额（已用/总量）"
+        - cell "0 / 2"
+        - cell "合计 / 当日最大"
+        - cell "8 / 11"
+  - separator: 时间段配额
+  - alert:
+    - img
+    - text: 号数按时间段填写，计划总量由各段求和得出。上午批次须在 12:00 之前结束， 下午批次须在 12:00 之后开始，各段不得重叠。
+  - button "加上午段":
+    - img
+    - text: 加上午段
+  - button "加下午段":
+    - img
+    - text: 加下午段
+  - button "填入标准时段"
+  - text: 合计 8 / 11
+  - table:
+    - rowgroup:
+      - row "批次 时间段 线上配额 线上已用 现场配额 现场已用 启用 操作":
+        - columnheader "批次"
+        - columnheader "时间段"
+        - columnheader "线上配额"
+        - columnheader "线上已用"
+        - columnheader "现场配额"
+        - columnheader "现场已用"
+        - columnheader "启用"
+        - columnheader "操作"
+  - table:
+    - rowgroup:
+      - row "上午 08:00 至 10:00 减少数值 增加数值 4 0 减少数值 增加数值 1 0 启用时段 删除":
+        - cell "上午":
+          - combobox "批次"
+          - text: 上午
+          - img
+        - cell "08:00 至 10:00":
+          - img
+          - combobox "开始时间": 08:00
+          - text: 至
+          - combobox "结束时间": 10:00
+        - cell "减少数值 增加数值 4":
+          - button "减少数值":
+            - img
+          - button "增加数值":
+            - img
+          - spinbutton "线上配额": "4"
+        - cell "0"
+        - cell "减少数值 增加数值 1":
+          - button "减少数值":
+            - img
+          - button "增加数值":
+            - img
+          - spinbutton "现场配额": "1"
+        - cell "0"
+        - cell "启用时段":
+          - switch "启用时段" [checked]
+        - cell "删除":
+          - button "删除"
+      - row "下午 14:00 至 16:00 减少数值 增加数值 2 0 减少数值 增加数值 1 0 启用时段 删除":
+        - cell "下午":
+          - combobox "批次"
+          - text: 下午
+          - img
+        - cell "14:00 至 16:00":
+          - img
+          - combobox "开始时间": 14:00
+          - text: 至
+          - combobox "结束时间": 16:00
+        - cell "减少数值 增加数值 2":
+          - button "减少数值":
+            - img
+          - button "增加数值":
+            - img
+          - spinbutton "线上配额": "2"
+        - cell "0"
+        - cell "减少数值 增加数值 1":
+          - button "减少数值":
+            - img
+          - button "增加数值":
+            - img
+          - spinbutton "现场配额": "1"
+        - cell "0"
+        - cell "启用时段":
+          - switch "启用时段" [checked]
+        - cell "删除":
+          - button "删除"
+  - img
+  - separator: 其他
+  - group "放号提醒":
+    - text: 放号提醒
+    - checkbox "本次不通知已订阅的售粮人"
+    - text: 本次不通知已订阅的售粮人 未设抢号开始时间，本次保存不会发提醒。
+  - alert:
+    - img
+    - text: 保存后该日放号立即生效，无需再点激活。
+  - button "取消"
+  - button "确定"
+```
+
+#### Simplified Interactive DOM
+```html
+<section class="layout-content">
+  <div class="app-container quota-page">
+    <div class="el-card is-never-shadow">
+      <div class="el-card__body">
+        <div class="quota-search">
+          <div class="quota-search__filters">
+            <span class="el-tag el-tag--info el-tag--large el-tag--plain">
+              <span class="el-tag__content">东昌府区运河粮库</span>
+            </span>
+            <div class="el-date-editor el-date-editor--daterange el-input__wrapper el-range-editor el-range-editor...">
+              <input class="el-range-input" role="combobox" placeholder="开始日期" aria-expanded="false" aria-haspopup="dialog" aria-controls="el-id-8969-27" />
+              <span class="el-range-separator">至</span>
+              <input class="el-range-input" role="combobox" placeholder="结束日期" aria-expanded="false" aria-haspopup="dialog" aria-controls="el-id-8969-27" />
+            </div>
+            <div class="el-button-group el-button-group--horizontal">
+              <button class="el-button el-button--small" type="button">
+                <span>今天</span>
+              </button>
+              <button class="el-button el-button--small" type="button">
+                <span>明天</span>
+              </button>
+              <button class="el-button el-button--small" type="button">
+                <span>未来 7 天</span>
+              </button>
+              <button class="el-button el-button--small" type="button">
+                <span>未来 30 天</span>
+              </button>
+            </div>
+          </div>
+          <div class="quota-search__actions">
+            <button class="el-button el-button--primary el-button--default" type="button">
+              <span>设置放号</span>
+            </button>
+            <button class="el-button el-button--primary el-button--default is-plain" type="button">
+              <span>批量开放预约</span>
+            </button>
+            <button class="el-button el-button--success el-button--default is-plain" type="button">
+              <span>自动放号规则</span>
+            </button>
+            <button class="el-button el-button--warning el-button--default is-plain" type="button">
+              <span>通知管理</span>
+            </button>
+          </div>
+        </div>
+        <div class="el-table--fit el-table--striped el-table--border el-table--scrollable-x el-table--enable-r...">
+          <div class="el-table__inner-wrapper">
+            <div class="el-table__header-wrapper">
+              <table class="el-table__header">
+                <thead>
+                  <tr>
+                    <th class="el-table_1_column_2 is-leaf el-table__cell">
+                      <div class="cell">日期</div>
+                    </th>
+                    <th class="el-table_1_column_3 is-leaf el-table__cell">
+                      <div class="cell">放号状态</div>
+                    </th>
+                    <th class="el-table_1_column_4 is-leaf el-table__cell">
+                      <div class="cell">抢号开始</div>
+                    </th>
+                    <th class="el-table_1_column_5 is-leaf el-table__cell">
+                      <div class="cell">抢号截止</div>
+                    </th>
+                    <th class="el-table_1_column_6 is-center is-leaf el-table__cell">
+                      <div class="cell">当日最大配额</div>
+                    </th>
+                    <th class="el-table_1_column_7 is-center is-leaf el-table__cell">
+                      <div class="cell">线上号 已用/配额</div>
+                    </th>
+                    <th class="el-table_1_column_8 is-center is-leaf el-table__cell">
+                      <div class="cell">现场号 已用/配额</div>
+                    </th>
+                    <th class="el-table_1_column_9 is-center is-leaf el-table__cell">
+                      <div class="cell">时间段</div>
+                    </th>
+                    <th class="el-table_1_column_10 el-table-fixed-column--right is-first-column is-leaf el-table__cell">
+                      <div class="cell">操作</div>
+                    </th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <div class="el-table__body-wrapper">
+              <div class="el-scrollbar">
+                <div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">
+                  <div class="el-scrollbar__view">
+                    <table class="el-table__body">
+                      <tbody>
+                        <tr class="el-table__row">
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <span>2026-12-09</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--success el-tag--small el-tag--light">
+                                <span class="el-tag__content">抢号中</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell">
+                              <span class="quota-page__blank el-tooltip__trigger el-tooltip__trigger">不限</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_5 el-table__cell">
+                            <div class="cell">
+                              <span>2026-12-09 10:00</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_6 is-center el-table__cell">
+                            <div class="cell">
+                              <span>11</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_7 is-center el-table__cell">
+                            <div class="cell">
+                              <span>0 / 5</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_8 is-center el-table__cell">
+                            <div class="cell">0 / 1</div>
+                          </td>
+                          <td class="el-table_1_column_9 is-center el-table__cell">
+                            <div class="cell">
+                              <span>1 / 1 段启用</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_10 el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>编辑</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="el-table__row el-table__row--striped">
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <span>2026-12-08</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--success el-tag--small el-tag--light">
+                                <span class="el-tag__content">抢号中</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell">
+                              <span class="quota-page__blank el-tooltip__trigger el-tooltip__trigger">不限</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_5 el-table__cell">
+                            <div class="cell">
+                              <span>2026-12-08 16:00</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_6 is-center el-table__cell">
+                            <div class="cell">
+                              <span>11</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_7 is-center el-table__cell">
+                            <div class="cell">
+                              <span>0 / 6</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_8 is-center el-table__cell">
+                            <div class="cell">0 / 2</div>
+                          </td>
+                          <td class="el-table_1_column_9 is-center el-table__cell">
+                            <div class="cell">
+                              <span>2 / 2 段启用</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_10 el-table-fixed-column--right is-first-column el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--small is-link" type="button">
+                                <span>编辑</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quota-page__summary">共 2 天，合计线上 11 号（已用 0）、现场 3 号（已用 0）</div>
+      </div>
+    </div>
+    <div class="el-overlay el-modal-dialog">
+      <div class="el-overlay-dialog" role="dialog" aria-label="编辑 2026-12-08 的放号">
+        <div class="el-dialog">
+          <header class="el-dialog__header show-close">
+            <span class="el-dialog__title" role="heading">编辑 2026-12-08 的放号</span>
+            <button class="el-dialog__headerbtn" type="button" aria-label="关闭此对话框" />
+          </header>
+          <div class="el-dialog__body">
+            <form class="el-form el-form--default el-form--label-left quota-form">
+              <div class="el-divider el-divider--horizontal" role="separator">
+                <div class="el-divider__text is-left">每日放号计划</div>
+              </div>
+              <div class="el-form-item el-form-item--default is-required asterisk-right el-form-item--label-left">
+                <label class="el-form-item__label">收储点</label>
+                <div class="el-form-item__content">
+                  <div class="el-input el-input--default is-disabled">
+                    <div class="el-input__wrapper">
+                      <input class="el-input__inner" type="text" disabled />
+                    </div>
+                  </div>
+                  <div class="quota-form__hint">当前账号只能设置本收储点的放号。</div>
+                </div>
+              </div>
+              <div class="el-form-item el-form-item--default is-required asterisk-right el-form-item--label-left">
+                <label class="el-form-item__label">放号日期</label>
+                <div class="el-form-item__content">
+                  <div class="el-input el-input--default is-disabled el-input--prefix el-input--suffix el-date-editor el...">
+                    <div class="el-input__wrapper">
+                      <input class="el-input__inner" role="combobox" type="text" placeholder="选择日期" aria-expanded="false" aria-haspopup="dialog" aria-controls="el-id-8969-46" disabled />
+                    </div>
+                  </div>
+                </div>
+              </div>
+<!-- truncated -->
+```

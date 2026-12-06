@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E02",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"承运单管理页（/#/booking/order）\", \"role\": \"库点管理员\", \"precondition\": \"已以库点管理员登录，数据库与会话处于初始状态\", \"action\": \"进入承运单管理页\", \"expected_result\": \"页面展示关键字输入框、状态/来源/预约日期筛选、查询与重置按钮及承运单列表表格（含车牌号、农户等列）\"}, {\"unit_id\": \"U2\", \"object\": \"承运单列表查询结果\", \"role\": \"库点管理员\", \"precondition\": \"U1 已完成，处于承运单管理页\", \"action\": \"在关键字输入框输入目标车牌号 鲁P12345 并点击查询\", \"expected_result\": \"列表刷新为查询结果，分页显示共 1 条，仅有一行数据\"}, {\"unit_id\": \"U3\", \"object\": \"目标承运单行（承运单号 V05-E02-0001）\", \"role\": \"库点管理员\", \"precondition\": \"U2 查询结果已呈现\", \"action\": \"读取结果行的车牌号与农户列\", \"expected_result\": \"该行车牌号为 鲁P12345、农户为 张农场，且承运单号为 V05-E02-0001\"}, {\"unit_id\": \"U4\", \"object\": \"承运单列表全部结果行\", \"role\": \"库点管理员\", \"precondition\": \"U2 查询结果已呈现\", \"action\": \"检查结果集中每一行的车牌号\", \"expected_result\": \"结果集中不存在车牌号不等于 鲁P12345 的行，未混入其他车牌的承运单\"}, {\"unit_id\": \"U5\", \"object\": \"目标承运单明细页（/#/booking/order/1）\", \"role\": \"库点管理员\", \"precondition\": \"U3 已确认目标行存在\", \"action\": \"点击结果行中的承运单号 V05-E02-0001 进入明细页\", \"expected_result\": \"进入明细页，页面顶部展示承运单号 V05-E02-0001 与状态 已完成\"}, {\"unit_id\": \"U6\", \"object\": \"明细页当事人信息\", \"role\": \"库点管理员\", \"precondition\": \"U5 已进入目标承运单明细页\", \"action\": \"读取「当事人」区块的车牌号与农户姓名\", \"expected_result\": \"车牌号为 鲁P12345、农户姓名为 张农场，与列表行（U3）一致\"}, {\"unit_id\": \"U7\", \"object\": \"明细页作业记录净重\", \"role\": \"库点管理员\", \"precondition\": \"U5 已进入目标承运单明细页\", \"action\": \"读取「作业记录」区块的净重（kg）\", \"expected_result\": \"净重（kg）为 18560.00，与种子单据一致\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"必须先进入承运单管理页，才能执行关键字查询\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"必须先完成按车牌查询并得到结果集，才能读取目标行字段\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U2\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 的排除性校验基于 U2 的同一查询结果集\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"object_consistency\", \"constraint\": \"U3 的目标行与 U4 校验的结果集必须是同一次查询的同一批数据\"}, {\"dep_id\": \"D5\", \"from_unit\": \"U3\", \"to_unit\": \"U5\", \"type\": \"temporal_order\", \"constraint\": \"必须先确认目标行存在，再点击该行的承运单号进入明细\"}, {\"dep_id\": \"D6\", \"from_unit\": \"U3\", \"to_unit\": \"U6\", \"type\": \"object_consistency\", \"constraint\": \"明细页车牌号与农户姓名必须与列表目标行（鲁P12345 / 张农场）为同一业务对象且取值一致\"}, {\"dep_id\": \"D7\", \"from_unit\": \"U5\", \"to_unit\": \"U6\", \"type\": \"state_dependency\", \"constraint\": \"必须先进入目标承运单明细页，才能读取当事人信息\"}, {\"dep_id\": \"D8\", \"from_unit\": \"U5\", \"to_unit\": \"U7\", \"type\": \"state_dependency\", \"constraint\": \"必须先进入目标承运单明细页，才能读取作业记录净重\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 11983,
+    "completion_tokens": 1085,
+    "total_tokens": 13068,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 6607
+  }
+}

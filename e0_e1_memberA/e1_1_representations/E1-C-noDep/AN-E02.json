@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E02",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"承运单列表查询结果\", \"role\": \"库点管理员\", \"precondition\": \"已以库点管理员登录并进入承运单管理页（/#/booking/order），列表处于初始未筛选状态\", \"action\": \"在关键字输入框输入目标车牌号「鲁P12345」，点击「查询」\", \"expected_result\": \"列表仅呈现 1 条承运单记录，该记录车牌号为「鲁P12345」、农户为「张农场」，分页显示「共 1 条」，且列表中不存在其他车牌号的记录\"}, {\"unit_id\": \"U2\", \"object\": \"承运单明细页的车牌号与农户姓名\", \"role\": \"库点管理员\", \"precondition\": \"已按目标车牌号「鲁P12345」查询出唯一承运单 V05-E02-0001\", \"action\": \"点击列表中该承运单的承运单号「V05-E02-0001」进入明细页\", \"expected_result\": \"明细页展示承运单号「V05-E02-0001」，当事人区域车牌号为「鲁P12345」、农户姓名为「张农场」，与列表中的车牌号与农户姓名一致\"}, {\"unit_id\": \"U3\", \"object\": \"承运单明细页的净重（kg）\", \"role\": \"库点管理员\", \"precondition\": \"已进入承运单 V05-E02-0001 的明细页\", \"action\": \"查看作业记录区域的净重（kg）字段\", \"expected_result\": \"净重（kg）显示为「18560.00」，与种子单据一致（毛重 28560.00 减皮重 10000.00）\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 11892,
+    "completion_tokens": 382,
+    "total_tokens": 12274,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 6516
+  }
+}

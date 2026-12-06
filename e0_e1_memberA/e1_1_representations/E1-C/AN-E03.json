@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E03",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"员工管理页\", \"role\": \"库点管理员\", \"precondition\": \"已以库点管理员登录，处于员工管理页 /#/personnel/staff\", \"action\": \"打开新增员工弹窗\", \"expected_result\": \"弹出标题为「新增员工」的对话框，含姓名、手机号、岗位、收储点（禁用）、初始密码控件\"}, {\"unit_id\": \"U2\", \"object\": \"新增员工表单\", \"role\": \"库点管理员\", \"precondition\": \"新增员工弹窗已打开\", \"action\": \"填写 11 位手机号、真实姓名，并在岗位下拉中选择现场岗位\", \"expected_result\": \"姓名、手机号输入框显示所填值；岗位下拉显示所选现场岗位；收储点显示为当前账号所属收储点且不可编辑\"}, {\"unit_id\": \"U3\", \"object\": \"新员工记录\", \"role\": \"库点管理员\", \"precondition\": \"U2 表单已填写完整\", \"action\": \"点击「确定」保存\", \"expected_result\": \"弹窗关闭且保存成功，列表数据发生变化（总数由 3 条增加）\"}, {\"unit_id\": \"U4\", \"object\": \"新员工记录\", \"role\": \"库点管理员\", \"precondition\": \"U3 已保存成功\", \"action\": \"刷新页面\", \"expected_result\": \"页面重新加载后仍处于员工管理页，新员工记录未被清除（持久化）\"}, {\"unit_id\": \"U5\", \"object\": \"新员工记录\", \"role\": \"库点管理员\", \"precondition\": \"U4 刷新完成\", \"action\": \"在搜索框输入该手机号并点击「查询」\", \"expected_result\": \"列表仅展示该手机号对应的新员工行，且该行手机号与所填一致\"}, {\"unit_id\": \"U6\", \"object\": \"新员工记录\", \"role\": \"库点管理员\", \"precondition\": \"U5 搜索结果已展示\", \"action\": \"校验该行的姓名、岗位、所属收储点\", \"expected_result\": \"该行姓名等于所填真实姓名，岗位包含所选现场岗位，所属收储点等于当前库点管理员所属收储点（东昌府区运河粮库）\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"U2 的填写必须在 U1 弹窗打开后进行\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 保存的表单内容必须与 U2 填写的手机号、姓名、岗位完全一致\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"temporal_order\", \"constraint\": \"U4 刷新必须在 U3 保存成功之后执行\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U4\", \"to_unit\": \"U5\", \"type\": \"temporal_order\", \"constraint\": \"U5 搜索必须在 U4 刷新完成后执行\"}, {\"dep_id\": \"D5\", \"from_unit\": \"U2\", \"to_unit\": \"U5\", \"type\": \"object_consistency\", \"constraint\": \"U5 搜索使用的手机号必须与 U2 填写的手机号相同\"}, {\"dep_id\": \"D6\", \"from_unit\": \"U5\", \"to_unit\": \"U6\", \"type\": \"object_consistency\", \"constraint\": \"U6 校验的行必须是 U5 搜索命中的同一新员工记录\"}, {\"dep_id\": \"D7\", \"from_unit\": \"U2\", \"to_unit\": \"U6\", \"type\": \"object_consistency\", \"constraint\": \"U6 校验的姓名、岗位必须与 U2 填写的真实姓名、所选现场岗位一致\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9019,
+    "completion_tokens": 897,
+    "total_tokens": 9916,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 3643
+  }
+}

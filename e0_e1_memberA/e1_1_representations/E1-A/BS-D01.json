@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-D01",
+  "group": "E1-A",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "测试计划\n\n1. 前置条件：数据库与会话已复位，处于未登录状态。操作：以管理员角色登录 BookStack，进入首页仪表盘。预期结果：页面标题为「BookStack」，顶部导航显示「Shelves」「Books」「Settings」及当前用户「Admin」，仪表盘出现「My Recently Viewed」卡片。\n\n2. 前置条件：已登录并处于首页仪表盘。操作：读取「My Recently Viewed」卡片内的条目列表，按显示顺序记录为初始有序列表（首项为「Shelf」，其后依次为「Page 1」「Book1」「Chapter 2」「Page」「Book」「Page Template」「Page 1」「Page」「Book2」「Page 2」「Chapter 2」）。预期结果：成功记录到 12 个条目及其顺序，作为后续比对的基准。\n\n3. 前置条件：已记录初始有序列表。操作：在「My Recently Viewed」中点击一个非目标书架的条目（选择「Book1」，其链接指向 /books/book1），进入该条目详情页。预期结果：页面跳转至 Book1 详情页，页面标题包含「Book1」，URL 为 /books/book1。\n\n4. 前置条件：处于 Book1 详情页。操作：通过顶部 Logo 链接返回首页仪表盘。预期结果：回到首页仪表盘，页面标题为「BookStack」，URL 为根路径，「My Recently Viewed」卡片可见。\n\n5. 前置条件：已回到首页仪表盘。操作：重新读取「My Recently Viewed」卡片内的条目列表并记录顺序。预期结果：列表仍为 12 个条目；「Book1」因被浏览而位置前移，其余条目相对顺序与第 2 步记录一致（此步仅记录，不作目标断言）。\n\n6. 前置条件：处于首页仪表盘。操作：点击顶部导航「Shelves」，进入书架列表页。预期结果：跳转至 /shelves，页面标题为「Shelves | BookStack」，列表中存在目标书架「Shelf」（链接指向 /shelves/shelf）。\n\n7. 前置条件：处于书架列表页。操作：点击目标书架「Shelf」条目。预期结果：跳转至 /shelves/shelf，页面标题为「Shelf | BookStack」，页面一级标题为「Shelf」，并展示其下书籍「Book1」「Book2」。\n\n8. 前置条件：处于目标书架「Shelf」详情页。操作：通过顶部 Logo 链接返回首页仪表盘。预期结果：回到首页仪表盘，URL 为根路径，「My Recently Viewed」卡片可见。\n\n9. 前置条件：已返回首页仪表盘。操作：读取「My Recently Viewed」卡片内的条目列表，取第一项，并与第 5 步记录的列表比对。预期结果：第一项为「Shelf」，且其链接指向 /shelves/shelf（即目标书架，而非其他同名或干扰条目）。\n\n10. 前置条件：已确认第一项为「Shelf」。操作：将当前列表去掉第一项「Shelf」后的剩余条目序列，与第 5 步记录列表中去除「Shelf」后的剩余条目序列逐项比对。预期结果：两者完全一致，即其余原有条目的相对顺序保持不变，条目总数仍为 12（「Shelf」由原位置前移至首位，未产生重复条目）。",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5443,
+    "completion_tokens": 718,
+    "total_tokens": 6161,
+    "prompt_tokens_details": {
+      "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 195
+  }
+}

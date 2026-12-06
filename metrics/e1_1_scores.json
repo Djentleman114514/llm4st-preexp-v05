@@ -1,0 +1,1217 @@
+[
+  {
+    "task_id": "AN-D01",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 765,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-D02",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 703,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E01",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 845,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E02",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 1,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 851,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "第7步要求净重与毛重减皮重差值相符，需求未要求"
+    ]
+  },
+  {
+    "task_id": "AN-E03",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 5,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1005,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "记录列表总数与既有手机号作为干扰对象基线",
+      "收储点只读且固定为东昌府区运河粮库",
+      "初始密码为可选字段",
+      "岗位若为多选仅保留一个主岗位",
+      "重置后其余3条原有记录保持不变"
+    ]
+  },
+  {
+    "task_id": "AN-E04",
+    "group": "E1-A",
+    "units_total": 3,
+    "covered": 3,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 2,
+    "deps_expressed": 2,
+    "dep_recall": 1.0,
+    "wall_ms": 1034,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered",
+      "U3": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E05",
+    "group": "E1-A",
+    "units_total": 3,
+    "covered": 3,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 2,
+    "deps_expressed": 2,
+    "dep_recall": 1.0,
+    "wall_ms": 1053,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered",
+      "U3": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E14",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 828,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-D01",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 1,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 835,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "步骤3-5要求点击非目标书架Book1并断言其位置前移，需求未要求"
+    ]
+  },
+  {
+    "task_id": "BS-E01",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1043,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-E02",
+    "group": "E1-A",
+    "units_total": 1,
+    "covered": 1,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 721,
+    "raw_statuses": {
+      "U1": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-E03",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1339,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "要求搜索结果Content Type中仅Page勾选",
+      "要求核对每个条目归属并排除章节、书籍、书架等非页面对象",
+      "要求数据库与会话复位处于未登录状态"
+    ]
+  },
+  {
+    "task_id": "BS-E04",
+    "group": "E1-A",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 5,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 772,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "要求页面标题为「BookStack」",
+      "要求URL为/books/book/page/page-template",
+      "要求时间戳文本为「20 hours ago」",
+      "要求操作者链接为「Admin」",
+      "要求通过Toggle Details按钮展开面板"
+    ]
+  },
+  {
+    "task_id": "AN-D01",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 738,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-D02",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 669,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E01",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 687,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E02",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 1,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 692,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "步骤7要求净重等于毛重减皮重，需求未要求该计算约束"
+    ]
+  },
+  {
+    "task_id": "AN-E03",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 909,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "步骤1要求对话框含只读收储点且值为东昌府区运河粮库",
+      "步骤3要求列表总数由共3条变为共4条",
+      "步骤6要求列表不出现指定干扰记录"
+    ]
+  },
+  {
+    "task_id": "AN-E04",
+    "group": "E1-B",
+    "units_total": 3,
+    "covered": 1,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.3333,
+    "soft_recall": 0.6667,
+    "complete": false,
+    "added_count": 1,
+    "deps_total": 2,
+    "deps_expressed": 1,
+    "dep_recall": 0.5,
+    "wall_ms": 1180,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "covered",
+      "U3": "partial"
+    },
+    "added": [
+      "步骤6要求时间段合计显示为9/11且未超过当日最大配额11，金标未要求该约束"
+    ]
+  },
+  {
+    "task_id": "AN-E05",
+    "group": "E1-B",
+    "units_total": 3,
+    "covered": 3,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 3,
+    "deps_total": 2,
+    "deps_expressed": 2,
+    "dep_recall": 1.0,
+    "wall_ms": 1413,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered",
+      "U3": "covered"
+    },
+    "added": [
+      "步骤2要求对话框标题为「编辑 2026-12-08 的放号」",
+      "步骤2要求时间段配额表具体时段08:00-10:00与14:00-16:00及分段数值",
+      "步骤5要求D2时间段为1/1段启用"
+    ]
+  },
+  {
+    "task_id": "AN-E14",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 780,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-D01",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 4,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 895,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "步骤1要求数据库与浏览器会话复位、未登录状态",
+      "步骤2要求点击非目标书架条目并校验URL与标题",
+      "步骤4规定初始列表共12项及具体条目名称",
+      "步骤6要求校验Shelf描述及Book1、Book2卡片"
+    ]
+  },
+  {
+    "task_id": "BS-E01",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1177,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-E02",
+    "group": "E1-B",
+    "units_total": 1,
+    "covered": 1,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 3,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 1069,
+    "raw_statuses": {
+      "U1": "covered"
+    },
+    "added": [
+      "活动条目数量固定为6条",
+      "相对时间集合固定为{20 hours ago, 1 day ago, 1 year ago}",
+      "各条目活动描述与目标对象链接文本的具体内容"
+    ]
+  },
+  {
+    "task_id": "BS-E03",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 4,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1255,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": [
+      "要求URL为127.0.0.1:4180/user/admin",
+      "要求页面标题为Admin | BookStack",
+      "要求搜索结果URL及Search Results区域",
+      "要求结果列表仅含页面类型不含章节书籍书架"
+    ]
+  },
+  {
+    "task_id": "BS-E04",
+    "group": "E1-B",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1176,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "断言具体取值Admin与20 hours ago",
+      "要求存在干扰条目commented on Page Template与created page Page",
+      "断言页面URL与标题文本"
+    ]
+  },
+  {
+    "task_id": "AN-D01",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 0,
+    "deps_expressed": 3,
+    "dep_recall": null,
+    "wall_ms": 859,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-D02",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 1,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1058,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "covered"
+    },
+    "added": [
+      "指定城市「聊城市」、区县「东昌府区」及具体关键字，需求未要求"
+    ]
+  },
+  {
+    "task_id": "AN-E01",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 657,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E02",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 5,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 963,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": [
+      "限定具体车牌号鲁P12345",
+      "限定承运单号V05-E02-0001",
+      "限定农户姓名张农场",
+      "限定净重18560.00",
+      "限定状态已完成"
+    ]
+  },
+  {
+    "task_id": "AN-E03",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 4,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 817,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": [
+      "收储点控件禁用且显示当前账号所属收储点",
+      "初始密码控件",
+      "列表总数由3条增加",
+      "所属收储点具体为东昌府区运河粮库"
+    ]
+  },
+  {
+    "task_id": "AN-E04",
+    "group": "E1-C",
+    "units_total": 3,
+    "covered": 1,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.3333,
+    "soft_recall": 0.6667,
+    "complete": false,
+    "added_count": 1,
+    "deps_total": 2,
+    "deps_expressed": 2,
+    "dep_recall": 1.0,
+    "wall_ms": 1240,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial",
+      "U3": "partial"
+    },
+    "added": [
+      "U2拆分为设置日期/最大配额与配置时间段两个单元，并新增保存、刷新、读取D3各字段等金标未要求的独立校验单元"
+    ]
+  },
+  {
+    "task_id": "AN-E05",
+    "group": "E1-C",
+    "units_total": 3,
+    "covered": 1,
+    "partial": 1,
+    "missing": 1,
+    "recall": 0.3333,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 2,
+    "deps_total": 2,
+    "deps_expressed": 2,
+    "dep_recall": 1.0,
+    "wall_ms": 1551,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "missing",
+      "U3": "partial"
+    },
+    "added": [
+      "U1要求读取当日最大配额与时间段数，金标未要求",
+      "U2要求弹窗标题、配额汇总与时间段明细，金标未要求"
+    ]
+  },
+  {
+    "task_id": "AN-E14",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 889,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-D01",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 841,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": [
+      "要求数据库与会话复位到初始状态",
+      "要求先点击非目标书架条目并进入其详情页",
+      "要求校验非目标条目页面标题不是Shelf"
+    ]
+  },
+  {
+    "task_id": "BS-E01",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 2,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1161,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": [
+      "新增评论内容限定为「I like this template」",
+      "要求评论节点只出现一次（无重复）"
+    ]
+  },
+  {
+    "task_id": "BS-E02",
+    "group": "E1-C",
+    "units_total": 1,
+    "covered": 0,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 971,
+    "raw_statuses": {
+      "U1": "partial"
+    },
+    "added": [
+      "要求数据库与会话复位且未登录状态",
+      "要求以Admin登录进入首页",
+      "要求存在#recent-activity卡片及h3文本"
+    ]
+  },
+  {
+    "task_id": "BS-E03",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1121,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": [
+      "要求Pages统计值为可解析非负整数",
+      "要求搜索结果条目均为Page类型且不含Chapter/Book/Shelf干扰对象",
+      "要求搜索结果总数与条目列表数量一致"
+    ]
+  },
+  {
+    "task_id": "BS-E04",
+    "group": "E1-C",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 810,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": [
+      "要求Recent Activity条目为created page且链接为Page Template",
+      "要求时间戳文本如20 hours ago",
+      "限定页面路径/books/book/page/page-template"
+    ]
+  },
+  {
+    "task_id": "AN-D01",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 723,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-D02",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 2,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 806,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "covered"
+    },
+    "added": [
+      "城市筛选指定「聊城市」",
+      "区县筛选指定「东昌府区」"
+    ]
+  },
+  {
+    "task_id": "AN-E01",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 601,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": []
+  },
+  {
+    "task_id": "AN-E02",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 923,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": [
+      "限定具体车牌号鲁P12345、农户张农场、承运单号V05-E02-0001",
+      "限定分页显示共1条",
+      "限定净重18560.00及毛重皮重计算"
+    ]
+  },
+  {
+    "task_id": "AN-E03",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 886,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "covered"
+    },
+    "added": [
+      "收储点显示为当前库点且不可编辑",
+      "搜索结果中仅出现该手机号对应的员工记录",
+      "所属收储点显示当前库点（东昌府区运河粮库）"
+    ]
+  },
+  {
+    "task_id": "AN-E04",
+    "group": "E1-C-noDep",
+    "units_total": 3,
+    "covered": 1,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.3333,
+    "soft_recall": 0.6667,
+    "complete": false,
+    "added_count": 2,
+    "deps_total": 2,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 1324,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial",
+      "U3": "partial"
+    },
+    "added": [
+      "将D3放号拆分为上午段08:00-10:00与下午段14:00-16:00的具体时段",
+      "要求弹窗关闭且无校验错误提示"
+    ]
+  },
+  {
+    "task_id": "AN-E05",
+    "group": "E1-C-noDep",
+    "units_total": 3,
+    "covered": 1,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.3333,
+    "soft_recall": 0.6667,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 2,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 1669,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "covered",
+      "U3": "partial",
+      "U4": "partial",
+      "U5": "partial"
+    },
+    "added": [
+      "当日最大车辆配额11作为U1前置约束",
+      "D1编辑弹窗标题「编辑 2026-12-08 的放号」",
+      "线上配额示例值4和2、8和6、6和2"
+    ]
+  },
+  {
+    "task_id": "AN-E14",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 1326,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-D01",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 0,
+    "partial": 2,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 2,
+    "deps_total": 1,
+    "deps_expressed": 0,
+    "dep_recall": 0.0,
+    "wall_ms": 892,
+    "raw_statuses": {
+      "U1": "partial",
+      "U2": "partial"
+    },
+    "added": [
+      "要求先点击非目标书架条目打开详情页再返回",
+      "要求初始基线列表中必须包含目标书架Shelf"
+    ]
+  },
+  {
+    "task_id": "BS-E01",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 963,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-E02",
+    "group": "E1-C-noDep",
+    "units_total": 1,
+    "covered": 0,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.0,
+    "soft_recall": 0.5,
+    "complete": false,
+    "added_count": 3,
+    "deps_total": 0,
+    "deps_expressed": 0,
+    "dep_recall": null,
+    "wall_ms": 999,
+    "raw_statuses": {
+      "U1": "partial"
+    },
+    "added": [
+      "要求记录关联对象名称",
+      "要求条目数量与页面显示一致（6条）",
+      "要求至少存在两种可区分时间值"
+    ]
+  },
+  {
+    "task_id": "BS-E03",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 1,
+    "partial": 1,
+    "missing": 0,
+    "recall": 0.5,
+    "soft_recall": 0.75,
+    "complete": false,
+    "added_count": 0,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 1115,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "partial"
+    },
+    "added": []
+  },
+  {
+    "task_id": "BS-E04",
+    "group": "E1-C-noDep",
+    "units_total": 2,
+    "covered": 2,
+    "partial": 0,
+    "missing": 0,
+    "recall": 1.0,
+    "soft_recall": 1.0,
+    "complete": true,
+    "added_count": 4,
+    "deps_total": 1,
+    "deps_expressed": 1,
+    "dep_recall": 1.0,
+    "wall_ms": 695,
+    "raw_statuses": {
+      "U1": "covered",
+      "U2": "covered"
+    },
+    "added": [
+      "将时间戳具体化为 20 hours ago",
+      "将操作人具体化为 Admin",
+      "限定动作为 created page",
+      "指定页面路径 /books/book/page/page-template"
+    ]
+  }
+]

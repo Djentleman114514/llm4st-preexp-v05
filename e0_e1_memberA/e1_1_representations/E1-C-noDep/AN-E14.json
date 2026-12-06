@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E14",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"公告「V05-E14 测试公告」（创建人会话 1 的草稿公告）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"会话 1 已登录创建人账号，公告管理页存在该公告，状态为「草稿」，操作列含「提交审核」\", \"action\": \"在会话 1 公告管理页对该公告点击「提交审核」\", \"expected_result\": \"该公告状态由「草稿」变为「待审核」\"}, {\"unit_id\": \"U2\", \"object\": \"公告「V05-E14 测试公告」（创建人会话 1 的待审核公告）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"会话 1 中该公告已处于「待审核」状态\", \"action\": \"在会话 1 刷新公告管理页\", \"expected_result\": \"该公告行状态显示「待审核」，操作列不出现「通过」「驳回」按钮，而显示「待他人审核」\"}, {\"unit_id\": \"U3\", \"object\": \"公告「V05-E14 测试公告」（另一审核员会话 2 视角的待审核公告）\", \"role\": \"另一审核员\", \"precondition\": \"会话 2 以另一审核员账号登录并进入公告管理页，该公告处于「待审核」状态\", \"action\": \"在会话 2 对该公告点击「通过」并确认\", \"expected_result\": \"会话 2 中该公告状态变为「已发布」\"}, {\"unit_id\": \"U4\", \"object\": \"公告「V05-E14 测试公告」（会话 2 审核员视角）\", \"role\": \"另一审核员\", \"precondition\": \"会话 2 已对该公告执行「通过」确认\", \"action\": \"在会话 2 刷新公告管理页\", \"expected_result\": \"该公告行状态显示「已发布」\"}, {\"unit_id\": \"U5\", \"object\": \"公告「V05-E14 测试公告」（创建人会话 1 视角）\", \"role\": \"创建人（同时具管理与审核权限）\", \"precondition\": \"会话 2 已对该公告审核通过，会话 1 仍保持登录\", \"action\": \"在会话 1 刷新公告管理页\", \"expected_result\": \"该公告行状态显示「已发布」\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10717,
+    "completion_tokens": 541,
+    "total_tokens": 11258,
+    "prompt_tokens_details": {
+      "cached_tokens": 8064
+    },
+    "prompt_cache_hit_tokens": 8064,
+    "prompt_cache_miss_tokens": 2653
+  }
+}

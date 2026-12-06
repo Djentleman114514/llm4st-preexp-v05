@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D02",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"收购网点管理页\", \"role\": \"省级管理员\", \"precondition\": \"已以省级管理员登录并进入收购网点管理页\", \"action\": \"记录初始网点总数\", \"expected_result\": \"页面展示可读取的网点总数，作为后续比对的初始值\"}, {\"unit_id\": \"U2\", \"object\": \"网点查询筛选条件（城市、区县、关键字）\", \"role\": \"省级管理员\", \"precondition\": \"已记录初始网点总数\", \"action\": \"在城市筛选中选择「聊城市」，在区县筛选中选择「东昌府区」，输入目标关键字后执行查询\", \"expected_result\": \"查询结果列表返回网点，且每个返回网点的城市均为「聊城市」、区县均为「东昌府区」、名称或相关字段均包含目标关键字\"}, {\"unit_id\": \"U3\", \"object\": \"干扰网点\", \"role\": \"省级管理员\", \"precondition\": \"已按城市「聊城市」、区县「东昌府区」及目标关键字联合查询\", \"action\": \"检查查询结果列表\", \"expected_result\": \"结果中不包含城市非「聊城市」、区县非「东昌府区」或不含目标关键字的干扰网点\"}, {\"unit_id\": \"U4\", \"object\": \"网点查询筛选条件与网点总数\", \"role\": \"省级管理员\", \"precondition\": \"联合查询已执行且结果已展示\", \"action\": \"点击重置\", \"expected_result\": \"城市、区县、关键字筛选项均被清空，网点总数恢复为初始记录的网点总数\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5516,
+    "completion_tokens": 361,
+    "total_tokens": 5877,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 140
+  }
+}

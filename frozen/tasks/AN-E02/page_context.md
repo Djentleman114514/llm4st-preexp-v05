@@ -418,3 +418,578 @@
                   <span class="grain__share">79.4%</span>
 <!-- truncated -->
 ```
+
+### depot_admin 承运单列表 · 按车牌查询后的结果行
+- URL: `http://127.0.0.1:4176/#/booking/order`
+- Title: `齐爱农后台管理系统`
+
+#### Accessibility Snapshot (ARIA)
+```yaml
+- text: 关键字
+- textbox "关键字":
+  - /placeholder: 承运单号 / 车牌 / 农户 / 司机
+  - text: 鲁P12345
+- text: 状态
+- combobox "状态"
+- text: 全部
+- img
+- text: 来源
+- combobox "来源"
+- text: 全部
+- img
+- group "收储点": 收储点 东昌府区运河粮库
+- text: 预约日期
+- img
+- combobox "预约日期"
+- button "查询":
+  - img
+  - text: 查询
+- button "重置":
+  - img
+  - text: 重置
+- alert:
+  - img
+  - paragraph: 当前未筛状态，列表不含已取消的承运单。需要查看请把状态选为「已取消」。
+- table:
+  - rowgroup:
+    - row "排队号 承运单号 预约单号 车牌号 农户 司机 粮食品种 来源 状态 当前环节 前方车辆 创建时间":
+      - columnheader "排队号"
+      - columnheader "承运单号"
+      - columnheader "预约单号"
+      - columnheader "车牌号"
+      - columnheader "农户"
+      - columnheader "司机"
+      - columnheader "粮食品种"
+      - columnheader "来源"
+      - columnheader "状态"
+      - columnheader "当前环节"
+      - columnheader "前方车辆"
+      - columnheader "创建时间"
+- table:
+  - rowgroup:
+    - row "- V05-E02-0001 - 鲁P12345 张农场 李司机 小麦 小程序预约 已完成 - - 2026-12-06 19:58":
+      - cell "-"
+      - cell "V05-E02-0001":
+        - button "V05-E02-0001"
+      - cell "-"
+      - cell "鲁P12345"
+      - cell "张农场"
+      - cell "李司机"
+      - cell "小麦"
+      - cell "小程序预约"
+      - cell "已完成"
+      - cell "-"
+      - cell "-"
+      - cell "2026-12-06 19:58"
+- text: 共 1 条
+- button "上一页" [disabled]:
+  - img
+- list:
+  - listitem "第 1 页": "1"
+- button "下一页" [disabled]:
+  - img
+- text: 前往
+- spinbutton "页": "1"
+- text: 页
+```
+
+#### Simplified Interactive DOM
+```html
+<section class="layout-content">
+  <div class="app-container order-page">
+    <div class="el-card is-never-shadow">
+      <div class="el-card__body">
+        <form class="el-form el-form--default el-form--label-right el-form--inline order-search">
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right">
+            <label class="el-form-item__label">关键字</label>
+            <div class="el-form-item__content">
+              <div class="el-input el-input--default el-input--suffix order-search__keyword">
+                <div class="el-input__wrapper">
+                  <input class="el-input__inner" type="text" placeholder="承运单号 / 车牌 / 农户 / 司机" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right">
+            <label class="el-form-item__label">状态</label>
+            <div class="el-form-item__content">
+              <div class="el-select el-select--default order-search__select">
+                <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+                  <div class="el-select__selection">
+                    <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                      <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-7135-27" readonly />
+                    </div>
+                    <div class="el-select__selected-item el-select__placeholder is-transparent">
+                      <span>全部</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right">
+            <label class="el-form-item__label">来源</label>
+            <div class="el-form-item__content">
+              <div class="el-select el-select--default order-search__select">
+                <div class="el-select__wrapper el-tooltip__trigger el-tooltip__trigger">
+                  <div class="el-select__selection">
+                    <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                      <input class="el-select__input is-default" role="combobox" type="text" aria-expanded="false" aria-haspopup="listbox" aria-controls="el-id-7135-38" readonly />
+                    </div>
+                    <div class="el-select__selected-item el-select__placeholder is-transparent">
+                      <span>全部</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right" role="group" aria-labelledby="el-id-7135-43">
+            <div class="el-form-item__label">收储点</div>
+            <div class="el-form-item__content">
+              <span class="el-tag el-tag--info el-tag--large el-tag--plain">
+                <span class="el-tag__content">东昌府区运河粮库</span>
+              </span>
+            </div>
+          </div>
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right">
+            <label class="el-form-item__label">预约日期</label>
+            <div class="el-form-item__content">
+              <div class="el-input el-input--default el-input--prefix el-input--suffix el-date-editor el-date-editor...">
+                <div class="el-input__wrapper">
+                  <input class="el-input__inner" role="combobox" type="text" placeholder="选择日期" aria-expanded="false" aria-haspopup="dialog" aria-controls="el-id-7135-47" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="el-form-item el-form-item--default asterisk-left el-form-item--label-right">
+            <div class="el-form-item__content">
+              <button class="el-button el-button--primary el-button--default" type="button">
+                <span>查询</span>
+              </button>
+              <button class="el-button el-button--default" type="button">
+                <span>重置</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="el-alert el-alert--info is-light order-page__hint" role="alert">
+          <div class="el-alert__content">
+            <p class="el-alert__description">当前未筛状态，列表不含已取消的承运单。需要查看请把状态选为「已取消」。</p>
+          </div>
+        </div>
+        <div class="el-table--fit el-table--striped el-table--border el-table--scrollable-x el-table--enable-r...">
+          <div class="el-table__inner-wrapper">
+            <div class="el-table__header-wrapper">
+              <table class="el-table__header">
+                <thead>
+                  <tr>
+                    <th class="el-table_1_column_1 is-center is-leaf el-table__cell">
+                      <div class="cell">排队号</div>
+                    </th>
+                    <th class="el-table_1_column_2 is-leaf el-table__cell">
+                      <div class="cell">承运单号</div>
+                    </th>
+                    <th class="el-table_1_column_3 is-leaf el-table__cell">
+                      <div class="cell">预约单号</div>
+                    </th>
+                    <th class="el-table_1_column_4 is-leaf el-table__cell">
+                      <div class="cell">车牌号</div>
+                    </th>
+                    <th class="el-table_1_column_6 is-leaf el-table__cell">
+                      <div class="cell">农户</div>
+                    </th>
+                    <th class="el-table_1_column_7 is-leaf el-table__cell">
+                      <div class="cell">司机</div>
+                    </th>
+                    <th class="el-table_1_column_8 is-leaf el-table__cell">
+                      <div class="cell">粮食品种</div>
+                    </th>
+                    <th class="el-table_1_column_9 is-leaf el-table__cell">
+                      <div class="cell">来源</div>
+                    </th>
+                    <th class="el-table_1_column_10 is-leaf el-table__cell">
+                      <div class="cell">状态</div>
+                    </th>
+                    <th class="el-table_1_column_11 is-leaf el-table__cell">
+                      <div class="cell">当前环节</div>
+                    </th>
+                    <th class="el-table_1_column_12 is-center is-leaf el-table__cell">
+                      <div class="cell">前方车辆</div>
+                    </th>
+                    <th class="el-table_1_column_13 is-leaf el-table__cell">
+                      <div class="cell">创建时间</div>
+                    </th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+            <div class="el-table__body-wrapper">
+              <div class="el-scrollbar">
+                <div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default">
+                  <div class="el-scrollbar__view">
+                    <table class="el-table__body">
+                      <tbody>
+                        <tr class="el-table__row">
+                          <td class="el-table_1_column_1 is-center el-table__cell">
+                            <div class="cell">
+                              <span class="order-page__blank">-</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_2 el-table__cell">
+                            <div class="cell">
+                              <button class="el-button el-button--primary el-button--default is-link" type="button">
+                                <span>V05-E02-0001</span>
+                              </button>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_3 el-table__cell">
+                            <div class="cell">
+                              <span class="order-page__blank el-tooltip__trigger el-tooltip__trigger">-</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_4 el-table__cell">
+                            <div class="cell">鲁P12345</div>
+                          </td>
+                          <td class="el-table_1_column_6 el-table__cell">
+                            <div class="cell el-tooltip">张农场</div>
+                          </td>
+                          <td class="el-table_1_column_7 el-table__cell">
+                            <div class="cell el-tooltip">李司机</div>
+                          </td>
+                          <td class="el-table_1_column_8 el-table__cell">
+                            <div class="cell el-tooltip">小麦</div>
+                          </td>
+                          <td class="el-table_1_column_9 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--primary el-tag--small el-tag--light">
+                                <span class="el-tag__content">小程序预约</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_10 el-table__cell">
+                            <div class="cell">
+                              <span class="el-tag el-tag--success el-tag--small el-tag--light">
+                                <span class="el-tag__content">已完成</span>
+                              </span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_11 el-table__cell">
+                            <div class="cell">-</div>
+                          </td>
+                          <td class="el-table_1_column_12 is-center el-table__cell">
+                            <div class="cell">
+                              <span class="order-page__blank">-</span>
+                            </div>
+                          </td>
+                          <td class="el-table_1_column_13 el-table__cell">
+                            <div class="cell">2026-12-06 19:58</div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="el-pagination el-pagination--default order-page__pagination">
+          <span class="el-pagination__total is-first" disabled>共 1 条</span>
+          <button class="btn-prev" type="button" aria-label="上一页" disabled />
+          <ul class="el-pager">
+            <li class="is-active number" aria-label="第 1 页">1</li>
+          </ul>
+          <button class="btn-next" type="button" aria-label="下一页" disabled />
+          <span class="el-pagination__jump is-last" disabled>
+            <span class="el-pagination__goto">前往</span>
+            <div class="el-input el-input--default el-pagination__editor is-in-pagination">
+              <div class="el-input__wrapper">
+                <input class="el-input__inner" type="number" aria-label="页" />
+              </div>
+            </div>
+            <span class="el-pagination__classifier">页</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### depot_admin 承运单明细页
+- URL: `http://127.0.0.1:4176/#/booking/order/1`
+- Title: `齐爱农后台管理系统`
+
+#### Accessibility Snapshot (ARIA)
+```yaml
+- button "返回列表":
+  - img
+  - text: 返回列表
+- text: V05-E02-0001 已完成 基本信息
+- table:
+  - rowgroup:
+    - row "当前环节 – 来源 小程序预约":
+      - cell "当前环节"
+      - cell "–"
+      - cell "来源"
+      - cell "小程序预约"
+    - row "收储点 东昌府区运河粮库 粮食品种 小麦":
+      - cell "收储点"
+      - cell "东昌府区运河粮库"
+      - cell "粮食品种"
+      - cell "小麦"
+    - row "预约日期 2026-12-06 时间段":
+      - cell "预约日期"
+      - cell "2026-12-06"
+      - cell "时间段"
+      - cell
+    - row "预约单号 （现场预约） 排队号 –":
+      - cell "预约单号"
+      - cell "（现场预约）"
+      - cell "排队号"
+      - cell "–"
+- text: 当事人
+- table:
+  - rowgroup:
+    - row "农户姓名 张农场 农户电话 13900009999":
+      - cell "农户姓名"
+      - cell "张农场"
+      - cell "农户电话"
+      - cell "13900009999"
+    - row "农户身份证 – 联系电话 –":
+      - cell "农户身份证"
+      - cell "–"
+      - cell "联系电话"
+      - cell "–"
+    - row "司机姓名 李司机 司机电话 13900008888":
+      - cell "司机姓名"
+      - cell "李司机"
+      - cell "司机电话"
+      - cell "13900008888"
+    - row "司机身份证 – 车牌号 鲁P12345":
+      - cell "司机身份证"
+      - cell "–"
+      - cell "车牌号"
+      - cell "鲁P12345"
+- text: 流程时间
+- table:
+  - rowgroup:
+    - row "创建时间 2026-12-06 19:58 签到时间 –":
+      - cell "创建时间"
+      - cell "2026-12-06 19:58"
+      - cell "签到时间"
+      - cell "–"
+    - row "叫号时间 – 登记时间 –":
+      - cell "叫号时间"
+      - cell "–"
+      - cell "登记时间"
+      - cell "–"
+    - row "出库时间 – 取消时间 –":
+      - cell "出库时间"
+      - cell "–"
+      - cell "取消时间"
+      - cell "–"
+- text: 质检结果
+- img
+- paragraph: 尚未质检
+- text: 作业记录
+- table:
+  - rowgroup:
+    - row "毛重（kg） 28560.00 毛重时间 –":
+      - cell "毛重（kg）"
+      - cell "28560.00"
+      - cell "毛重时间"
+      - cell "–"
+    - row "仓号 – 开始卸粮 –":
+      - cell "仓号"
+      - cell "–"
+      - cell "开始卸粮"
+      - cell "–"
+    - row "卸粮完成 – 皮重（kg） 10000.00":
+      - cell "卸粮完成"
+      - cell "–"
+      - cell "皮重（kg）"
+      - cell "10000.00"
+    - row "皮重时间 – 净重（kg） 18560.00":
+      - cell "皮重时间"
+      - cell "–"
+      - cell "净重（kg）"
+      - cell "18560.00":
+        - strong: "18560.00"
+```
+
+#### Simplified Interactive DOM
+```html
+<section class="layout-content">
+  <div class="app-container order-detail">
+    <div class="order-detail__toolbar">
+      <button class="el-button el-button--default is-link" type="button">
+        <span>返回列表</span>
+      </button>
+      <span class="order-detail__no">V05-E02-0001</span>
+      <span class="el-tag el-tag--success el-tag--small el-tag--light">
+        <span class="el-tag__content">已完成</span>
+      </span>
+    </div>
+    <div>
+      <div class="el-card is-never-shadow">
+        <div class="el-card__header">基本信息</div>
+        <div class="el-card__body">
+          <div class="el-descriptions el-descriptions--default">
+            <div class="el-descriptions__body">
+              <table class="el-descriptions__table is-bordered">
+                <tbody>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">当前环节</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">来源</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">小程序预约</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">收储点</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">东昌府区运河粮库</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">粮食品种</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">小麦</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">预约日期</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">2026-12-06</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">时间段</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content" />
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">预约单号</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">（现场预约）</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">排队号</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">
+                      <span>–</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="el-card is-never-shadow order-detail__section">
+        <div class="el-card__header">当事人</div>
+        <div class="el-card__body">
+          <div class="el-descriptions el-descriptions--default">
+            <div class="el-descriptions__body">
+              <table class="el-descriptions__table is-bordered">
+                <tbody>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">农户姓名</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">张农场</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">农户电话</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">13900009999</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">农户身份证</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">联系电话</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">司机姓名</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">李司机</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">司机电话</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">13900008888</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">司机身份证</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">车牌号</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">鲁P12345</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="el-card is-never-shadow order-detail__section">
+        <div class="el-card__header">流程时间</div>
+        <div class="el-card__body">
+          <div class="el-descriptions el-descriptions--default">
+            <div class="el-descriptions__body">
+              <table class="el-descriptions__table is-bordered">
+                <tbody>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">创建时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">2026-12-06 19:58</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">签到时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">叫号时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">登记时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">出库时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">取消时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="el-card is-never-shadow order-detail__section">
+        <div class="el-card__header">质检结果</div>
+        <div class="el-card__body">
+          <div class="el-empty">
+            <div class="el-empty__description">
+              <p>尚未质检</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="el-card is-never-shadow order-detail__section">
+        <div class="el-card__header">作业记录</div>
+        <div class="el-card__body">
+          <div class="el-descriptions el-descriptions--default">
+            <div class="el-descriptions__body">
+              <table class="el-descriptions__table is-bordered">
+                <tbody>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">毛重（kg）</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">28560.00</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">毛重时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">仓号</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">开始卸粮</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">卸粮完成</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">皮重（kg）</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">10000.00</td>
+                  </tr>
+                  <tr>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">皮重时间</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">–</td>
+                    <td class="el-descriptions__cell el-descriptions__label is-bordered-label">净重（kg）</td>
+                    <td class="el-descriptions__cell el-descriptions__content is-bordered-content">
+                      <strong>18560.00</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
