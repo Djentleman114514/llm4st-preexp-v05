@@ -25,16 +25,21 @@ def write_json(path, payload):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--app", choices=("ainong", "bookstack"), help="Export one application pilot")
     parser.add_argument("--bundle", type=Path, help="Create a fresh directory with metadata and context files")
     args = parser.parse_args()
     if args.bundle and args.output:
         parser.error("Choose either a metadata output file or --bundle")
+    if args.app and not (args.bundle or args.output):
+        parser.error("Choose an explicit output for a filtered export")
 
     repo = Path(__file__).resolve().parents[1]
     frozen = json.loads((repo / "frozen/tasks_frozen.json").read_text(encoding="utf-8"))
     exported = []
     sources = []
     for entry in frozen["tasks"]:
+        if args.app and entry["app"] != args.app:
+            continue
         spec = json.loads((repo / entry["spec_path"]).read_text(encoding="utf-8"))
         row = {key: spec[key] for key in WHITELIST_FIELDS}
         if args.bundle:
@@ -63,7 +68,8 @@ def main():
         output = bundle / "agent_inputs_whitelist.json"
     else:
         output = args.output or repo / "shared/agent_inputs_whitelist.json"
-    write_json(output, {"version": frozen["version"], "tasks": exported})
+    scope = {"app": args.app} if args.app else {}
+    write_json(output, {"version": frozen["version"], **scope, "tasks": exported})
     print(f"Exported {len(exported)} task inputs to {output}")
 
 

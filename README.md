@@ -24,6 +24,13 @@ BookStack 启动要求 Docker Compose、本地 Chrome、Node.js 和 npm。先从
 | B | `python3 shared/doctor.py --owner memberB` | 用已回放的参考脚本准备 E2 受控样本，按评价器契约落盘 |
 | C | `python3 shared/doctor.py --owner memberC` | 准备奖励缺陷与复跑记录，留出评分在单独工作区完成 |
 
+公开试跑时可用以下命令导出五条 BookStack 题的代理输入，或验证成员 C 的奖励变体。代理只需打开导出的独立目录。
+
+```bash
+python3 shared/export_agent_inputs.py --app bookstack --bundle /tmp/llm4st-bookstack-agent
+bash e3_memberC/bug_patches/calibrate-bookstack-comment.sh
+```
+
 本地启动细节、白名单导出和算分入口见 [shared/README.md](shared/README.md)。
 
 ## 1. 三人分工与独占目录（防冲突设计）
