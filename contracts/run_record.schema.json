@@ -13,6 +13,15 @@
     "thinking_mode": { "type": "string", "enum": ["off", "on", "n/a"] },
     "script_path": { "type": "string" },
     "syntax_valid": { "type": "boolean" },
+    "obligation_observed": {
+      "type": "object",
+      "description": "同一次独立回放中人工或独立评分确认满足的必要 A/R ID。未评估时省略。",
+      "required": ["satisfied_actions", "satisfied_assertions"],
+      "properties": {
+        "satisfied_actions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "satisfied_assertions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
     "replay_clean_pass": { "type": ["boolean", "null"] },
     "replay_clean_runs": { "type": "integer" },
     "replay_bug_hits": {

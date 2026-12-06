@@ -6,6 +6,26 @@
 
 ---
 
+## 从这里开始
+
+三人可以先复现公开 BookStack 正常版基线，并并行准备各自认领的 Gate 0 材料。V0.5 共 26 条任务。齐爱农种子、参考脚本和页面上下文，以及 E1–E3 的正式运行产物，按下方看板继续验收。
+
+```bash
+git clone https://github.com/Djentleman114514/llm4st-preexp-v05.git
+cd llm4st-preexp-v05
+bash shared/bootstrap-bookstack.sh node_modules/.bin/playwright test 'frozen/tasks/BS-'
+```
+
+BookStack 启动要求 Docker Compose、本地 Chrome、Node.js 和 npm。先从成员清单查自己的任务，准备完成后再切正式评测。
+
+| 成员 | 入口 | 现在可开始的工作 |
+|---|---|---|
+| A | `python3 shared/doctor.py --owner memberA` | 补早期 E0 排除记录，建立齐爱农合成种子并准备 E1 输入 |
+| B | `python3 shared/doctor.py --owner memberB` | 用已回放的参考脚本准备 E2 受控样本，按评价器契约落盘 |
+| C | `python3 shared/doctor.py --owner memberC` | 准备奖励缺陷与复跑记录，留出评分在单独工作区完成 |
+
+本地启动细节、白名单导出和算分入口见 [shared/README.md](shared/README.md)。
+
 ## 1. 三人分工与独占目录（防冲突设计）
 
 为避免多人及各自 AI 助手同时改动同一路径造成 Git 合并冲突，**每人独占一个目录与一条开发分支**；共享契约与冻结数据在 Gate 0 封版后**只读不改**。

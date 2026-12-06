@@ -8,7 +8,8 @@
 
 - [ ] `frozen/e0_excluded_tasks.json` 补齐齐爱农 E0 排除任务（BookStack 10 条已预填）
 - [ ] `frozen/tasks_frozen.json` 确定 26 条任务（6 `dev` + 20 `eval`）及 10 条 E3.2 双缺陷任务标记
-- [ ] `shared/` 放入统一齐爱农复位脚本（`AiNong@4632353f`）、BookStack 复位脚本、Playwright `fixture.mjs` 与指标脚本
+- [x] `shared/` 放入统一齐爱农复位入口（`AiNong@4632353f`）、BookStack 复位脚本、Playwright `fixture.mjs` 与指标脚本
+- [x] 5 条 BookStack 任务的正常版参考脚本各连续两次通过，并采集页面上下文
 - [ ] 26 条任务的 `task_spec.json`、`gold_intent.json`、参考脚本与客观 `page_context` 全部验收通过
 - [ ] 锁定轻量开源对照模型名称：`Qwen2.5-Coder-____-Instruct`
 - [ ] 合入 `main` 并打标签 `v0.5-gate0-frozen`

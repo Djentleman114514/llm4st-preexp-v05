@@ -12,7 +12,7 @@
     "invariance",
     "unseen_family"
   ],
-  "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
+  "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条内容为「I like this template」的新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
   "start_url": "${BOOKSTACK_URL}",
   "roles_and_sessions": [
     "bookstack_admin"

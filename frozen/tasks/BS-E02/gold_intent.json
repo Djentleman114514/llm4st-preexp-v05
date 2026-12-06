@@ -5,9 +5,9 @@
       "unit_id": "U1",
       "object": "Recent Activity 倒序一致性",
       "role": "bookstack_admin",
-      "precondition": "已登录 BookStack 且存在多条活动记录",
+      "precondition": "仪表盘 Recent Activity 有至少两条相对时间可区分的活动",
       "action": "提取全部活动时间戳并逐对检验时间顺序",
-      "expected_result": "条目数 >= 2 且相邻时间单调不增（严格倒序）",
+      "expected_result": "页面显示的相对时间按从新到旧排列，允许同档",
       "is_critical": true
     }
   ],

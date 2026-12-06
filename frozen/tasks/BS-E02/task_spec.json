@@ -11,13 +11,13 @@
     "chronological_order",
     "unseen_family"
   ],
-  "nl_requirement": "登录 BookStack 后打开仪表盘「Recent Activity」全量活动列表，提取全部活动条目的时间戳，验证列表包含至少 2 条活动记录且严格按时间由近到远（倒序）单调排列，不存在后一条比前一条更新的乱序项。",
+  "nl_requirement": "登录 BookStack 后读取仪表盘「Recent Activity」中显示的全部活动条目及其相对时间。确认至少有两条可区分时间的活动，并按页面显示精度验证活动从新到旧排列，允许时间显示相同的相邻条目。",
   "start_url": "${BOOKSTACK_URL}",
   "roles_and_sessions": [
     "bookstack_admin"
   ],
   "seed_requirements": [
-    "WebTestPilot BookStack 默认初始数据库快照"
+    "WebTestPilot BookStack 初始快照及 V0.5 activity 日期种子"
   ],
   "reset_cmd": "bash shared/bookstack_reset.sh",
   "page_context_path": "frozen/tasks/BS-E02/page_context.md",
@@ -27,17 +27,17 @@
   "required_actions": [
     {
       "id": "A1",
-      "description": "登录 BookStack 定位仪表盘 Recent Activity 列表读取全部条目时间"
+      "description": "登录并读取仪表盘 Recent Activity 的全部可见活动时间"
     }
   ],
   "required_assertions": [
     {
       "id": "R1",
-      "description": "Recent Activity 列表至少包含 2 条带时间戳的活动记录"
+      "description": "至少有两条活动且时间显示可区分"
     },
     {
       "id": "R2",
-      "description": "相邻任意两条记录的时间满足 time[i] >= time[i+1]（严格倒序）"
+      "description": "按页面相对时间的显示精度，新到旧排序，允许相同显示值"
     }
   ],
   "bookstack_upstream_name": "recent_activity_all"

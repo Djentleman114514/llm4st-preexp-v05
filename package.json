@@ -1,0 +1,9 @@
+{
+  "name": "llm4st-preexp-v05",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "typescript": "5.9.3"
+  }
+}

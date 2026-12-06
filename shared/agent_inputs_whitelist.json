@@ -77,7 +77,7 @@
       "roles_and_sessions": [
         "bookstack_admin"
       ],
-      "nl_requirement": "登录 BookStack 后先记录仪表盘「My Recently Viewed」的初始有序列表；进入「Shelves」点击目标书架「Shelf」浏览后返回仪表盘，验证「Shelf」变为「My Recently Viewed」第一项，且其余原有条目的相对顺序保持不变。",
+      "nl_requirement": "登录 BookStack，先打开最近浏览列表中一个非目标书架的条目并回到首页，再记录仪表盘「My Recently Viewed」的初始有序列表；进入「Shelves」点击目标书架「Shelf」浏览后返回仪表盘，验证「Shelf」变为「My Recently Viewed」第一项，且其余原有条目的相对顺序保持不变。",
       "page_context_path": "frozen/tasks/BS-D01/page_context.md"
     },
     {
@@ -273,7 +273,7 @@
       "roles_and_sessions": [
         "bookstack_admin"
       ],
-      "nl_requirement": "登录 BookStack 后打开仪表盘「Recent Activity」全量活动列表，提取全部活动条目的时间戳，验证列表包含至少 2 条活动记录且严格按时间由近到远（倒序）单调排列，不存在后一条比前一条更新的乱序项。",
+      "nl_requirement": "登录 BookStack 后读取仪表盘「Recent Activity」中显示的全部活动条目及其相对时间。确认至少有两条可区分时间的活动，并按页面显示精度验证活动从新到旧排列，允许时间显示相同的相邻条目。",
       "page_context_path": "frozen/tasks/BS-E02/page_context.md"
     },
     {
@@ -340,7 +340,7 @@
       "roles_and_sessions": [
         "bookstack_admin"
       ],
-      "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
+      "nl_requirement": "登录 BookStack 打开「Page Template」页面，先记录页面当前的完整评论树结构（已有评论文本与层级）；发表一条内容为「I like this template」的新评论并保存刷新，验证当前评论树严格等于初始评论树且恰好新增该条目标评论（原有评论节点完整保留、不重复、不丢失）。",
       "page_context_path": "frozen/tasks/BS-E01/page_context.md"
     }
   ]
