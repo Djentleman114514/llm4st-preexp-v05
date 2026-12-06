@@ -18,8 +18,11 @@
 
 ## 成员 A（分支 `exp/member-a-e1` · 主责 E0 + E1）
 
-- **当前状态**：待 Gate 0 启动
-- **最近更新**：-
+- **当前状态**：Gate 0 认领的 9 条（含 `BS-E04`）全部 `files present`，其中 8 条齐爱农任务均已连续两次回放通过；`AN-E04`／`AN-E05` 已按 owner 决定改为可执行的「设置放号 / 编辑时间段」链路
+- **最近更新**：2026-12-06 20:35
+- [x] **Gate 0**：补齐 A 认领任务的 `reference.spec.mjs` 与 `page_context.md`（`AN-D01`、`AN-D02`、`AN-E01`、`AN-E02`、`AN-E03`、`AN-E04`、`AN-E05`、`AN-E14`，各自连续两次通过）
+- [x] **Gate 0 阻塞**：`AN-E04`／`AN-E05` 原「加号 / 流水」入口在 `AiNong@4632353f` 被 `SHOW_ADJUST_AND_LOG=false` 关闭，已改为「设置放号 + 时间段求和」与「编辑 + 上限拒绝」两条可执行链路，题面/金标/参考脚本同步更新（详见 `e0_e1_memberA/reports/gate0_blockers.md`）
+- [ ] **Gate 0 偏差**：`AN-E14` 的「市级审核收储点公告」被后端 `_check_scope_permission` 拒绝；现按同库点两名库点管理员跑通，待确认最终口径
 - [ ] **Phase 1**：完成 E0 历史日志统计与动机图表（`e0_e1_memberA/e0_mining/`）
 - [ ] **Phase 1**：完成 E1.1 四组意图表征（`E1-A / E1-B / E1-C-noDep / E1-C`，非思考模式）
 - [ ] **Phase 1**：完成 E1.2 80 次下游脚本生成 + 正常版独立回放
