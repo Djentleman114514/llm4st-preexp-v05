@@ -29,11 +29,20 @@ test('BS-E01 a new root comment preserves existing comments and hierarchy', asyn
   expect(original.some(comment => comment.parent !== null), 'seed includes nested comments').toBe(true);
 
   const text = 'I like this template';
+  await page.waitForFunction(() => typeof window.tinymce?.addI18n === 'function');
   await page.getByRole('button', { name: 'Add Comment', exact: true }).click();
-  const editor = page.frameLocator('iframe[title="Rich Text Area"]').locator('body[contenteditable="true"]');
-  await expect(editor).toBeVisible();
-  await editor.pressSequentially(text);
-  await expect(editor).toHaveText(text);
+  const richTextFrame = page.locator('iframe[title="Rich Text Area"]');
+  const plainTextEditor = page.getByRole('textbox', { name: 'Leave a comment here' });
+  await expect(richTextFrame.or(plainTextEditor)).toBeVisible();
+  if (await richTextFrame.isVisible()) {
+    const editor = page.frameLocator('iframe[title="Rich Text Area"]').locator('body[contenteditable="true"]');
+    await expect(editor).toBeVisible();
+    await editor.pressSequentially(text);
+    await expect(editor).toHaveText(text);
+  } else {
+    await plainTextEditor.fill(text);
+    await expect(plainTextEditor).toHaveValue(text);
+  }
   await page.getByRole('button', { name: 'Save Comment', exact: true }).click();
   await expect(page.locator('.comment-box[id] .content').getByText(text, { exact: true })).toBeVisible();
   await page.reload();

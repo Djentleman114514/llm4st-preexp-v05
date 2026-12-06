@@ -13,9 +13,10 @@ case "${1:-}" in
         export DJANGO_SETTINGS_MODULE=Backend.settings.ci
         export CI_RUNTIME_DIR="$root/runtime/ainong"
         export CI_DATABASE_ENGINE=mysql CI_CACHE_BACKEND=memory
-        export CI_MYSQL_HOST=127.0.0.1 CI_MYSQL_PORT=43308
+        export CI_MYSQL_HOST=127.0.0.1 CI_MYSQL_PORT="${LLM4ST_LOCAL_MYSQL_PORT:-43308}"
         export CI_MYSQL_DATABASE=ainong_pr_ci_llm4st_v05
-        export CI_MYSQL_USER=llm4st CI_MYSQL_PASSWORD=llm4st-ci-local
+        export CI_MYSQL_USER="${LLM4ST_LOCAL_MYSQL_USER:-llm4st}"
+        export CI_MYSQL_PASSWORD="${LLM4ST_LOCAL_MYSQL_PASSWORD:-llm4st-ci-local}"
         exec "${LLM4ST_AINONG_PYTHON:-python3}" manage.py runserver 127.0.0.1:48154 --noreload
         ;;
     frontend)

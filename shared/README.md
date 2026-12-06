@@ -13,6 +13,8 @@ cp .env.example .env
 
 `shared/compose.yaml` 提供独立的齐爱农 MySQL、BookStack MySQL 与 BookStack 25.2.1。复位命令只操作本地 Docker 中 `llm4st-v05` 项目的专用数据库。一个项目内的浏览器回放串行，避免共享库在用例运行中途被复位。
 
+若本机已安装 MySQL 8.0，也可只对齐爱农启用 Docker-less 模式：创建专用数据库 `ainong_pr_ci_llm4st_v05` 和本地合成用户，将经过 SHA-256 校验的单库 SQL 配置到本地 `.env`，并设置 `LLM4ST_AINONG_LOCAL_MYSQL=1`、`LLM4ST_LOCAL_MYSQL_PORT`、`LLM4ST_LOCAL_MYSQL_USER` 与 `LLM4ST_LOCAL_MYSQL_PASSWORD`。`shared/ainong_reset.sh` 在该显式开关下只接受回环主机配置，通过本机管理员 Unix socket 复位固定命名的专用实验库。启动后端沿用本地端口和用户配置。此模式不启动 BookStack，BookStack 校准仍使用 Compose 服务。
+
 - **齐爱农**使用应用提交 `4632353f`，单独启动前后端。Django 用 `Backend.settings.ci` 与 MySQL，主机 `127.0.0.1:43308`，库名 `ainong_pr_ci_llm4st_v05`，用户 `llm4st`，密码为 Compose 内的本地合成配置。将 V0.5 种子导出为不带建库语句的单库 SQL，配置其路径与 SHA-256。11.30 旧种子只覆盖旧题，V0.5 需要补齐任务清单涉及的数据。
 - **BookStack**使用 WebTestPilot 提交 `26ed5ad8f4f4325bfb47c44e2c796ad2dd6cc559` 下的 `benchmark/bookstack/environment`。配置该目录、统一种子日期及本地生成的应用密钥，密钥可用 `printf 'base64:'; openssl rand -base64 32` 生成。复位会核对两份 SQL 的 SHA-256，再按统一日期应用种子。
 
