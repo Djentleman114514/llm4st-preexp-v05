@@ -1,0 +1,42 @@
+[
+  {
+    "script_id": "E1-C__AN-E01",
+    "group": "E3-B+",
+    "diff": ""
+  },
+  {
+    "script_id": "E1-C__AN-E01",
+    "group": "E3-D",
+    "diff": "--- e0_e1_memberA/e1_2_scripts/E1-C/AN-E01.spec.mjs\n+++ e3_memberC/e3_1_repair/E3-D/E1-C__AN-E01_r1.spec.mjs\n@@ -12,11 +12,13 @@\n   await page.getByPlaceholder(\"密码\").fill(disabled.password);\n   await page.getByRole(\"button\", { name: \"登录\" }).click();\n \n-  // U1: 登录被拒绝，仍停留在 /#/login，登录表单可见\n+  // U1: 登录被拒绝，仍停留在 /#/login，登录表单可见，并显示失败提示\n   await expect(page).toHaveURL(/#\\/login/);\n   await expect(page.getByRole(\"heading\", { name: \"欢迎回来\" })).toBeVisible();\n   await expect(page.getByPlaceholder(\"用户名\")).toBeVisible();\n   await expect(page.getByPlaceholder(\"密码\")).toBeVisible();\n+  // 添加对失败提示的断言\n+  await expect(page.locator(\".el-message--error\")).toBeVisible();\n \n   // U2: 直接导航受保护页面被路由守卫重定向回 /#/login\n   await page.goto(\"/#/booking/order\");\n"
+  },
+  {
+    "script_id": "Qwen__AN-E09-01",
+    "group": "E3-B+",
+    "diff": ""
+  },
+  {
+    "script_id": "Qwen__AN-E09-01",
+    "group": "E3-D",
+    "diff": "--- e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs\n+++ e3_memberC/e3_1_repair/E3-D/Qwen__AN-E09-01_r1.spec.mjs\n@@ -14,6 +14,10 @@\n \n   // 点击 V1 的「叫号」按钮\n   await v1Row.locator(\"button\", { hasText: \"叫号\" }).click();\n+\n+  // 验证 V1 的状态变为「已叫号」\n+  const newV1Status = await v1Row.locator(\"td\").nth(7).textContent();\n+  expect(newV1Status).toBe(\"已叫号\");\n \n   // 点击 V1 的「过号」按钮\n   await v1Row.locator(\"button\", { hasText: \"过号\" }).click();\n"
+  },
+  {
+    "script_id": "Qwen__AN-E06-01",
+    "group": "E3-B+",
+    "diff": ""
+  },
+  {
+    "script_id": "Qwen__AN-E06-01",
+    "group": "E3-D",
+    "diff": "--- e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs\n+++ e3_memberC/e3_1_repair/E3-D/Qwen__AN-E06-01_r1.spec.mjs\n@@ -38,7 +38,19 @@\n \n   // 验证所有干扰公告都被排除\n   const allTitles = await page.locator(\".el-table__body tbody tr td:nth-child(1) .el-link__inner\").allTextContents();\n-  for (const title of allTitles) {\n-    expect(title).not.toContain(\"夏粮\");\n+  \n+  // 明确列出干扰公告标题\n+  const interferenceTitles = [\n+    \"V05夏粮小麦收购草稿通知\",\n+    \"V05夏粮托市收购政策信息\",\n+    \"V05秋粮玉米集中收购公告\"\n+  ];\n+\n+  // 断言所有干扰公告标题不在结果中\n+  for (const title of interferenceTitles) {\n+    expect(allTitles).not.toContain(title);\n   }\n+\n+  // 断言目标公告标题在结果中\n+  expect(allTitles).toContain(\"V05夏粮小麦集中收购公告\");\n });\n"
+  },
+  {
+    "script_id": "Qwen__AN-E12-01",
+    "group": "E3-B+",
+    "diff": "--- e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs\n+++ e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E12-01_r1.spec.mjs\n@@ -7,7 +7,8 @@\n   const announcementATitle = \"南仓小麦样品复核安排\";\n   const announcementBTitle = \"北仓粮情巡查安排\";\n \n-  const announcementAContentBefore = await page.locator(\"text=本周三上午复核南仓小麦留样，复核记录提交质检室。\").textContent();\n+  // 使用更稳定的定位方式获取公告内容\n+  const announcementAContentBefore = await page.locator(\"text=本周三上午复核南仓小麦留样，复核记录提交质检室。\").first().textContent();\n   const announcementBContentBefore = await page.locator(\"text=本周三上午复核南仓小麦留样，复核记录提交质检室。\").nth(1).textContent();\n \n   // 打开公告A的编辑弹窗\n"
+  },
+  {
+    "script_id": "Qwen__AN-E12-01",
+    "group": "E3-D",
+    "diff": "--- e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs\n+++ e3_memberC/e3_1_repair/E3-D/Qwen__AN-E12-01_r1.spec.mjs\n@@ -7,15 +7,21 @@\n   const announcementATitle = \"南仓小麦样品复核安排\";\n   const announcementBTitle = \"北仓粮情巡查安排\";\n \n-  const announcementAContentBefore = await page.locator(\"text=本周三上午复核南仓小麦留样，复核记录提交质检室。\").textContent();\n-  const announcementBContentBefore = await page.locator(\"text=本周三上午复核南仓小麦留样，复核记录提交质检室。\").nth(1).textContent();\n+  // 先打开公告B的编辑弹窗，读取其初始正文内容\n+  await page.getByText(announcementBTitle).click();\n+  await page.getByRole(\"button\", { name: \"编辑\" }).click();\n+\n+  const announcementBContentBefore = await page.getByPlaceholder(\"请输入公告正文，支持换行\").inputValue();\n+\n+  // 关闭弹窗\n+  await page.getByRole(\"button\", { name: \"关闭此对话框\" }).click();\n \n   // 打开公告A的编辑弹窗\n   await page.getByText(announcementATitle).click();\n   await page.getByRole(\"button\", { name: \"编辑\" }).click();\n \n   // 记录编辑弹窗中的初始内容\n-  const initialContentA = await page.getByPlaceholder(\"请输入公告正文，支持换行\").inputValue();\n+  const announcementAContentBefore = await page.getByPlaceholder(\"请输入公告正文，支持换行\").inputValue();\n \n   // 修改公告A的正文为新文本\n   const newContentA = \"这是修改后的公告A正文内容\";\n@@ -41,8 +47,8 @@\n   await page.getByText(announcementBTitle).click();\n   await page.getByRole(\"button\", { name: \"编辑\" }).click();\n \n-  const contentBAfterEdit = await page.getByPlaceholder(\"请输入公告正文，支持换行\").inputValue();\n-  expect(contentBAfterEdit).toBe(announcementBContentBefore);\n+  const announcementBContentAfter = await page.getByPlaceholder(\"请输入公告正文，支持换行\").inputValue();\n+  expect(announcementBContentAfter).toBe(announcementBContentBefore);\n \n   // 关闭弹窗\n   await page.getByRole(\"button\", { name: \"关闭此对话框\" }).click();\n"
+  }
+]
