@@ -1,0 +1,322 @@
+{
+  "baseline": [
+    {
+      "script_id": "E1-C__AN-E01",
+      "task_id": "AN-E01",
+      "path": "e0_e1_memberA/e1_2_scripts/E1-C/AN-E01.spec.mjs",
+      "sha256": "489d6d0f7f90a13542a52083c131cd25cfe3e77412c85fcde25edc4a56fb8164",
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 1861,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "task_id": "AN-E09",
+      "path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 3755,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "task_id": "AN-E06",
+      "path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 4389,
+          "message": "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"夏粮\"\nReceived string:        \"V05夏粮小麦集中收购公告\"",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "task_id": "AN-E12",
+      "path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "sha256": "6a2193f16fbeac7a98ecca22ce449f4df1ae3a8eed736b8ee24e4490eba20a50",
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 12128,
+          "message": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('text=本周三上午复核南仓小麦留样，复核记录提交质检室。')",
+          "line": 10
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "script_id": "E1-C__AN-E01",
+      "task_id": "AN-E01",
+      "group": "E3-B+",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 301,
+          "prompt_tokens": 2875,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3176
+        },
+        "finish_reason": "stop",
+        "request_sha256": "5d17236977e44ab073f51633952fe631ee1d31d1f3cca0c8ceaebe04c18e3abb",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 5710
+      },
+      "path": "e3_memberC/e3_1_repair/E3-B+/E1-C__AN-E01_r1.spec.mjs",
+      "sha256": "489d6d0f7f90a13542a52083c131cd25cfe3e77412c85fcde25edc4a56fb8164",
+      "syntax_valid": true,
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 1752,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "E1-C__AN-E01",
+      "task_id": "AN-E01",
+      "group": "E3-D",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 330,
+          "prompt_tokens": 3366,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 3696
+        },
+        "finish_reason": "stop",
+        "request_sha256": "16e4586b5e9e33d3b0b7915e3edc8227213c22e33cc8ca7949b9495b377719ff",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 3405
+      },
+      "path": "e3_memberC/e3_1_repair/E3-D/E1-C__AN-E01_r1.spec.mjs",
+      "sha256": "a3d8772dbb1561778c4082c63e5915b1fbe9ad9cf9bb1b294b6199534615f9b9",
+      "syntax_valid": true,
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 1927,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "task_id": "AN-E09",
+      "group": "E3-B+",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 463,
+          "prompt_tokens": 4503,
+          "prompt_tokens_details": {
+            "cached_tokens": 4352
+          },
+          "total_tokens": 4966
+        },
+        "finish_reason": "stop",
+        "request_sha256": "e7ad38a145639fc7d7763fbfd26be1658d54c10a3100ef21d0d40bc8730c5ba6",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 5336
+      },
+      "path": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E09-01_r1.spec.mjs",
+      "sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+      "syntax_valid": true,
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 3282,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "task_id": "AN-E09",
+      "group": "E3-D",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 514,
+          "prompt_tokens": 5150,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 5664
+        },
+        "finish_reason": "stop",
+        "request_sha256": "96328d951ec9a4a14f7d62212767cbe6d3e3527688740386e041a5a1e124d932",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 5760
+      },
+      "path": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E09-01_r1.spec.mjs",
+      "sha256": "7afa82469a2b78a0c3d1e246a03529648e4546877c6e06dccd51b1b350165673",
+      "syntax_valid": true,
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 3034,
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"已叫号\"\nReceived: \"排队中\"",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "task_id": "AN-E06",
+      "group": "E3-B+",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 457,
+          "prompt_tokens": 5033,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 5490
+        },
+        "finish_reason": "stop",
+        "request_sha256": "f671b3737d604ac127c1c317b09dcea18892664db92374c9134617f023895178",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 4837
+      },
+      "path": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E06-01_r1.spec.mjs",
+      "sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "syntax_valid": true,
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 3972,
+          "message": "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"夏粮\"\nReceived string:        \"V05夏粮小麦集中收购公告\"",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "task_id": "AN-E06",
+      "group": "E3-D",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 555,
+          "prompt_tokens": 5813,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 6368
+        },
+        "finish_reason": "stop",
+        "request_sha256": "d1b4e803040fbc5ce48bc583077d007ad8ab3304edfbd718c0e15df0cadc8b9c",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 7815
+      },
+      "path": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E06-01_r1.spec.mjs",
+      "sha256": "501ae4c862a79cb4d6639a5cda8bd00d593c16e84a52eff8d52c592cfad01a34",
+      "syntax_valid": true,
+      "outcome": "passed",
+      "results": [
+        {
+          "status": "passed",
+          "wall_ms": 4201,
+          "message": "",
+          "line": null
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "task_id": "AN-E12",
+      "group": "E3-B+",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 563,
+          "prompt_tokens": 6035,
+          "prompt_tokens_details": {
+            "cached_tokens": 5888
+          },
+          "total_tokens": 6598
+        },
+        "finish_reason": "stop",
+        "request_sha256": "af409c466151a8b8fc1a2020cbe80abf0ce817dc6fe0f91f402365cdb766f4e0",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 5637
+      },
+      "path": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E12-01_r1.spec.mjs",
+      "sha256": "5b9a19b2dcccd7f4a8cda9a128bfcf07e3abcce9df5965cd5ce16947f9e9618c",
+      "syntax_valid": true,
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 12048,
+          "message": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('text=本周三上午复核南仓小麦留样，复核记录提交质检室。').first()",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "task_id": "AN-E12",
+      "group": "E3-D",
+      "round": 1,
+      "generation": {
+        "usage": {
+          "completion_tokens": 576,
+          "prompt_tokens": 6830,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 7406
+        },
+        "finish_reason": "stop",
+        "request_sha256": "f73f49a92a6dbc94af9b6ffaaae91dd599babd55706ebbf1bcee77653adb431d",
+        "model": "qwen3-coder-flash",
+        "wall_ms": 8686
+      },
+      "path": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E12-01_r1.spec.mjs",
+      "sha256": "f5f96d14c3773440dea7f38e16d9d0f7d46b979768046812f54abe68ea9b67dd",
+      "syntax_valid": true,
+      "outcome": "failed",
+      "results": [
+        {
+          "status": "failed",
+          "wall_ms": 2993,
+          "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '编辑' }) resolved to 6 elements:\n    1) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).first()\n    2) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).nth(1)\n    3) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).nth(2)\n    4) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).nth(3)\n    5) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).nth(4)\n    6) <button type=\"button\" data-v-dbea4265=\"\" aria-disabled=\"false\" class=\"el-button el-button--primary el-button--small is-link\">…</button> aka getByRole('button', { name: '编辑' }).nth(5)\n\nCall log:\n  - waiting for getByRole('button', ",
+          "line": 12
+        }
+      ]
+    }
+  ]
+}
