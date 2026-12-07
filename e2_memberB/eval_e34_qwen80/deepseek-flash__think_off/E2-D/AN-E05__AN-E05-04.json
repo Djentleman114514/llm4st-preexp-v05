@@ -1,0 +1,152 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.62,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5/F6/F7/F8：登录、定位 D1、打开编辑弹窗、校验线上合计 6 均存在。缺陷：编辑弹窗内未读取/断言『现场合计 2』与『当日最大车辆配额 11』（assertion_missing）；线上 6 仅 toBeVisible 未精确校验（condition_weakened）。建议在 L18 附近补充现场配额 '0 / 2' 与最大车辆配额 '11' 的读取与精确断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 命中 F9/F10/F11/F12/F13：填 14 并点击确定，断言出现 /超出|超过/ 提示。缺陷：仅修改单个 spinbutton（nth(1)），未按需求修改『两个时间段』使合计为 14（object_mismatch）；提示断言过宽，未校验具体文案与保存被拒绝（condition_weakened）。建议分别对两个时间段 spinbutton 填值使合计 14，并断言具体拒绝提示文案。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 命中 F14/F15：填 8 并点击保存。缺陷：仅单 spinbutton 填 8，未实现两时间段合计 8（object_mismatch）；保存后无成功断言（assertion_missing）。建议两时间段分别填值合计 8，并断言保存成功（弹窗关闭或成功提示）。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F16/F17/F18/F19/F20/F21：reload 后精确校验 D1 线上 8、现场 2，时序与目标均正确，满足需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 53,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F22/F23/F24/F25/F26：reload 后精确校验 D2 线上 5、现场 1 保持初始值，满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7677.46,
+    "input_tokens": 7202,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2236,
+    "reasoning_output_tokens": 0
+  }
+}

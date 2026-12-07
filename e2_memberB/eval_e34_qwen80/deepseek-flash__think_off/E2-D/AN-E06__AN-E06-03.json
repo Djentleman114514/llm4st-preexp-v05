@@ -1,0 +1,107 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1 会话导航与 F7 表格行定位，基线成立，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F2/F3/F4/F5/F6，三个过滤条件文字与需求逐字匹配，顺序正确，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F7/F8，toHaveCount(1) 精确排除全部干扰公告，时序在过滤之后，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F9/F10/F11/F12，对唯一结果行同时校验标题（含夏粮）、类型、状态三条件，与需求交集语义一致，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5407.68,
+    "input_tokens": 4932,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1465,
+    "reasoning_output_tokens": 0
+  }
+}

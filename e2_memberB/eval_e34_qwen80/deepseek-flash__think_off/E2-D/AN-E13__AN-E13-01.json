@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E13",
+  "script_id": "AN-E13-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F2/F3/F4，正确对周景川执行冻结并填写处置说明点击「仍然冻结」，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5/F6/F7，正确对沈立新执行确认并填写处置说明点击「确认」，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F8/F9/F10/F11，刷新后切换全部并精确断言周景川「已冻结」、沈立新「已确认」，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F12/F13/F14，切换预约限制页签后正向断言周景川存在、反向断言沈立新不存在，覆盖完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4936.71,
+    "input_tokens": 5736,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1437,
+    "reasoning_output_tokens": 0
+  }
+}

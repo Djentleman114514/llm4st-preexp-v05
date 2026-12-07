@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5，基线状态与按钮可见性断言完整且时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F6/F7/F8/F9/F10，提交审核→刷新→待审核及按钮隐藏断言完整，时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U3 缺陷：L32 仅点击「详情」而非「通过」，且无审核通过/发布确认断言。修复建议：在会话2定位目标行点击「通过」按钮，并断言审核通过后状态或成功提示。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U4 缺陷：会话1刷新后仅断言「已发布」，缺少编辑隐藏与撤回可见断言（F17/F18 属会话2）。修复建议：在 page1 reload 后对目标行断言编辑 not.toBeVisible 与撤回 toBeVisible。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F21/F22/F23/F24/F25，撤回→刷新→草稿及按钮恢复断言完整，时序正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6403.19,
+    "input_tokens": 8851,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1882,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 18,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F11，初始状态与过号次数读取在操作前完成且精确断言，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F12-F13，叫号操作与已叫号断言均作用于 V1，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F14-F17，过号+刷新后精确断言 V1 过号次数为初始+1，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F18-F21，刷新后精确断言 V2 状态与过号次数不变，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4316.37,
+    "input_tokens": 6400,
+    "cached_input_tokens": 3072,
+    "output_tokens": 1477,
+    "reasoning_output_tokens": 0
+  }
+}

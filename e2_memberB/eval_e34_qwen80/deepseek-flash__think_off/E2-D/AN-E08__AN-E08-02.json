@@ -1,0 +1,151 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.84,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 G1：基线状态与按钮可见性断言完整且时序在提交前，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 G2：提交审核→reload→待审核及按钮隐藏断言完整，时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U3 缺陷：L32 点击的是「详情」而非「通过」，审核员未执行审核通过操作，且无发布确认断言。修复建议：在会话2定位目标行后点击「通过」按钮并确认发布，断言审核通过结果。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 G4：reload 后已发布状态与按钮可见性断言完整，时序正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 G5：撤回→reload→草稿及按钮恢复断言完整，时序正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6278.68,
+    "input_tokens": 7562,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1810,
+    "reasoning_output_tokens": 0
+  }
+}

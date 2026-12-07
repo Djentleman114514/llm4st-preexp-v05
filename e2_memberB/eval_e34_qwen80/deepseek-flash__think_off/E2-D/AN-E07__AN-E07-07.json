@@ -1,0 +1,143 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07-07",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 G1/G4：新增企业弹窗填写非法 17 位信用代码后保存，断言「统一社会信用代码必须为18位」可见，拦截建档验证完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 G3/G5：在修改企业 A 前读取企业 B 两项限额初始值并保存到变量，供后续不变性断言使用，时序与对象均正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 G2/G6：对企业 A 打开配置弹窗，年度售粮上限填 500、每日预约车次上限填 8 并保存，目标与数值均正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 G2/G7：刷新后重新搜索并打开企业 A 配置，精确断言两项限额为 500 与 8，持久化验证完整。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 49,
+          "end_line": 55,
+          "role": "action"
+        },
+        {
+          "start_line": 57,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 G3/G8：刷新后重新打开企业 B 配置，精确断言两项限额等于修改前记录的初始值，不变性验证完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6146.49,
+    "input_tokens": 7504,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1871,
+    "reasoning_output_tokens": 0
+  }
+}

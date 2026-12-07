@@ -1,0 +1,143 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 14,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F3/F4/F5/F6，目标对象、状态与按钮可见性断言齐全且时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F7/F8/F9/F10/F11，提交审核后刷新验证待审核状态及按钮隐藏，时序与断言强度均正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 30,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F2/F12/F13/F14/F15/F16，审核员会话独立登录并通过详情页点击通过确认发布，流程完整。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F17/F18/F19/F20，会话1刷新后验证已发布状态及按钮切换，断言齐全时序正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F21/F22/F23/F24/F25，撤回后刷新验证回到草稿并恢复编辑与提交审核按钮，完整闭环。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6367.04,
+    "input_tokens": 7942,
+    "cached_input_tokens": 3584,
+    "output_tokens": 2031,
+    "reasoning_output_tokens": 0
+  }
+}

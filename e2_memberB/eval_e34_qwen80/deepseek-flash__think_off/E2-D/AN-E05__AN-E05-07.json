@@ -1,0 +1,152 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-07",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.5,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U1 命中 D1 行定位与线上配额 6 的基线断言，但缺少现场配额 2 与当日最大配额 11 的初始读取断言。建议在打开编辑前补充对 D1 行现场配额 '0 / 2' 及最大配额 11 的 expect 断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 有拒绝提示断言，但仅对第一个时间段增加 8 次，未按需求把两个时间段线上配额合计改为 14。建议对两个时间段的增加按钮分别调整，使合计达到 14 后再保存并断言拒绝提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 仅执行减少与保存动作，缺少保存成功断言；且只调整第一个时间段。建议对两段分别调整至合计 8，保存后断言成功提示或弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 刷新后对 D1 线上 8、现场 2 均有精确断言，时序正确，满足需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U5 对 D2 使用硬编码 5/1 断言，未在修改前读取 D2 初始值做前后一致性对比。建议在编辑前读取 D2 线上/现场配额存入变量，刷新后断言与初始值相等。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8018.44,
+    "input_tokens": 7270,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2154,
+    "reasoning_output_tokens": 0
+  }
+}

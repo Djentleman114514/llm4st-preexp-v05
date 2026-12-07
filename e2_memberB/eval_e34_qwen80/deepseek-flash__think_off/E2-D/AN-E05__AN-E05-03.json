@@ -1,0 +1,145 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.58,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L7-L8 仅定位并断言 D1 行可见，未读取/断言初始线上合计 6、现场合计 2、最大配额 11。建议在编辑前对 d1Row 断言包含初始配额文本（如 '6'、'2'、'11'）以建立基线。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L18-L19 操作的是『当日最大车辆配额』而非两个时间段的线上配额字段，目标对象错误；应分别填写两个时间段线上配额使其合计 14。L26 拒绝提示断言过宽，建议断言具体提示文案并确认保存未生效。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "L29 应改为分别设置两个时间段线上配额合计 8，而非填写『当日最大车辆配额』。保存成功断言（弹窗关闭）可保留。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "L38 reload 后 L42-L43 精确断言 D1 线上 8、现场 2，持久化验证正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "L46-L48 在 reload 后精确断言 D2 配额保持初始值，对照不变性验证正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6802.72,
+    "input_tokens": 7029,
+    "cached_input_tokens": 4352,
+    "output_tokens": 1956,
+    "reasoning_output_tokens": 0
+  }
+}

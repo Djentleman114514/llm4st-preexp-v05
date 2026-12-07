@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.72,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3，正确登录并定位 2026-12-08 行，断言可见，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U2 点击编辑并断言弹窗可见正确，但 F7/F8 修改的是「当日最大车辆配额」而非两个时间段的线上配额，目标字段错配（object_mismatch）。应改为定位两个时间段各自的线上配额输入框并分别填写使合计为 14，再保存验证拒绝提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 保存后弹窗关闭断言合理，但 F13 修改的是最大车辆配额而非时间段线上配额合计 8，目标字段错配（object_mismatch）。应改为修改两个时间段线上配额使合计为 8。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 在 reload 后精确断言 D1 线上 '0 / 8'、现场 '0 / 2'，时序与强度均满足，无偏差。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 53,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 精确断言 D2 线上 '0 / 5'、现场 '0 / 1' 不变，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6918.12,
+    "input_tokens": 7251,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2063,
+    "reasoning_output_tokens": 0
+  }
+}

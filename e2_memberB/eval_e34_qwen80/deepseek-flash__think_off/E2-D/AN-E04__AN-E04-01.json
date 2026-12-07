@@ -1,0 +1,137 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "AN-E04-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：登录会话 F1、D2 行定位 F10、线上/现场初始值 F11/F12，均在设置放号动作前读取，基线采集正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：设置放号弹窗内所有字段常量与需求完全一致，保存动作 F27 存在，操作链完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 59,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 63,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 72,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：reload 后对 D3 的最大配额、线上 8、现场 3、时间段 2/2 段启用均做严格相等断言，强度与时序均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 75,
+          "end_line": 76,
+          "role": "state_read"
+        },
+        {
+          "start_line": 77,
+          "end_line": 78,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：reload 后读取 D2 线上/现场并与初始值严格相等比对，对照对象不变性验证完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6286.91,
+    "input_tokens": 8996,
+    "cached_input_tokens": 3840,
+    "output_tokens": 1787,
+    "reasoning_output_tokens": 0
+  }
+}

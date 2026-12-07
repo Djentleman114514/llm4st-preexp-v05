@@ -1,0 +1,123 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.825,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "基线采集正确：V1/V2 行定位 nth(0)/nth(1)，状态列 nth(7)、过号次数列 nth(8) 与表头一致，且读取发生在任何修改动作之前。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "缺失叫号后状态断言：F8 点击叫号后应重新读取 v1Row 状态列（td nth(7)）并 expect(...).toBe(\"已叫号\")。当前 v1Status 仅读取未断言，需在 L16 之后补充状态读取与断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "V1 过号次数持久化验证正确：基线在动作前读取，reload 后读取新值，严格 toBe 断言 current+1，精确增量语义与刷新时序均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "V2 不变性验证正确：状态与过号次数均严格 toBe 基线值，且在 reload 之后读取断言，对象定位为 v2Row 对应列。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5783.44,
+    "input_tokens": 5738,
+    "cached_input_tokens": 5504,
+    "output_tokens": 1669,
+    "reasoning_output_tokens": 0
+  }
+}

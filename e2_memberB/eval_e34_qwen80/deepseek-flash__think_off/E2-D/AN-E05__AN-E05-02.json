@@ -1,0 +1,130 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.72,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F9：登录会话、D1 行定位、点击编辑、线上 0/6、现场 0/2、最大配额 11 均有精确断言，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 偏差：L21-L22 仅对单个线上配额输入框 fill(\"14\")，未同时修改两个时间段的线上配额使合计为 14；应分别对两个时间段的线上输入框赋值（如 7+7 或保持原分布使合计 14），再点确定并断言拒绝提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U3 偏差：L29 仅改单个输入框为 8，未使两时间段合计 8；L32 点击确定后缺少保存成功断言（应断言成功提示可见或错误提示消失/弹窗关闭）。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F17-F20：reload 后对 D1 行断言 0/8 与 0/2，精确且时序正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F21-F26：刷新后对 D2 行断言 0/5 与 0/1，目标与强度满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7447.91,
+    "input_tokens": 7327,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2034,
+    "reasoning_output_tokens": 0
+  }
+}

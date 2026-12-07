@@ -1,0 +1,159 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.64,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F7/F8：登录与 D1 行定位正确，线上初始 6 有可见性断言。缺陷：未读取/断言现场配额 2 与当日最大配额 11（assertion_missing），且初始配额仅 toBeVisible 未做精确数值断言（condition_weakened）。建议在 L18 附近补充现场配额 '0 / 2' 与最大配额 11 的读取与精确断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 命中编辑打开、fill('14')、保存与拒绝提示断言。缺陷：仅对 .first() 第一个时间段填 14，未同时设置第二个时间段使线上合计为 14（object_mismatch）。建议分别定位两个时间段的线上配额输入框，按合计 14 分配填写后再保存并断言拒绝提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 命中 fill('8')、保存与弹窗关闭断言。缺陷：仅修改第一个时间段输入框，未使两个时间段线上合计为 8（object_mismatch）。建议对两个时间段分别填写使合计为 8，再保存并断言弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 47,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 reload 后 D1 行线上 8、现场 2 的精确断言，时序正确，满足需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "state_read"
+        },
+        {
+          "start_line": 51,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 reload 后 D2 行线上 5、现场 1 的精确断言，D2 保持初始值，满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7304.16,
+    "input_tokens": 7359,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2162,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "AN-E04-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：D2 基线在 F11/F12 于目标操作前读取，定位器按 d2Str 过滤行、td[5]/td[6] 取配额，符合需求。无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 50,
+          "role": "action"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：D3 新建计划全部字段与数值正确，first/last 定位两段正确，保存动作 F27 存在。无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 66,
+          "end_line": 67,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：reload 后对 D3 线上配额严格断言 '0 / 8'，时序与强度均正确。无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 71,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：reload 后对 D3 现场配额严格断言 '0 / 3'，正确。无需修复。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 62,
+          "end_line": 63,
+          "role": "assertion"
+        },
+        {
+          "start_line": 74,
+          "end_line": 75,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中：reload 后对 D3 最大配额 '11' 与时间段 '2 / 2 段启用' 均严格断言，正确。无需修复。"
+    },
+    {
+      "unit_id": "U6",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 78,
+          "end_line": 79,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 81,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U6 命中：D2 基线在操作前读取、最终值在 reload 后读取并严格相等断言，对照对象不变性验证完整。无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8321.93,
+    "input_tokens": 9174,
+    "cached_input_tokens": 3840,
+    "output_tokens": 2560,
+    "reasoning_output_tokens": 0
+  }
+}

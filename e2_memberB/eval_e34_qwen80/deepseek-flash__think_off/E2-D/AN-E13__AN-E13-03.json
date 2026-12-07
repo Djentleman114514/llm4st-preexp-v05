@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E13",
+  "script_id": "AN-E13-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L10 冻结操作错误作用于「沈立新」，应改为对「周景川」行点击「冻结」。修复：page.getByText(\"周景川\").locator(\"..\").getByRole(\"button\",{name:\"冻结\"}).click()。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L15 确认操作错误作用于「周景川」，应改为对「沈立新」行点击「确认」。修复：page.getByText(\"沈立新\").locator(\"..\").getByRole(\"button\",{name:\"确认\"}).click()。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L26/L29 断言对象与需求映射相反：应断言「周景川」为「已冻结」、「沈立新」为「已确认」。修复需先纠正 U1/U2 操作对象，再对应调整断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L35/L38 断言对象颠倒：应断言「周景川」可见、「沈立新」不可见。修复：expect(page.getByText(\"周景川\")).toBeVisible() 与 expect(page.getByText(\"沈立新\")).not.toBeVisible()。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5143.96,
+    "input_tokens": 5820,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1652,
+    "reasoning_output_tokens": 0
+  }
+}

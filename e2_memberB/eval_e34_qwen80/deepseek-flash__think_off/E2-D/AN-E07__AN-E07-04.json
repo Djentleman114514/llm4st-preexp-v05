@@ -1,0 +1,122 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F2-F6，非法信用代码警告断言完整且时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 29,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F11-F14，在修改企业 A 之前读取企业 B 两项限额作为基线，时序与对象正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F15-F25，企业 A 限额修改为 500/8 并在 reload 后精确断言持久化，时序与强度均正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F26-F29，刷新后打开企业 B 弹窗并精确断言其限额仍为 300/5，未受企业 A 修改影响，对象与时序正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6258.69,
+    "input_tokens": 7101,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1722,
+    "reasoning_output_tokens": 0
+  }
+}

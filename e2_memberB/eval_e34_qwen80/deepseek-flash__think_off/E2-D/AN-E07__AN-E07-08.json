@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07-08",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.86,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F2-F6，非法 17 位信用代码触发「统一社会信用代码必须为18位」警告断言，拦截建档验证完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 31,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F8-F10，企业 B 两项限额基线在修改前被正确读取记录。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U3 偏差：F11(L34) 点击的是 enterpriseBRow 的「查看及配置」，应改为 enterpriseARow（东昌府宏丰粮贸有限公司）的「查看及配置」，否则 500/8 被写入企业 B，导致后续 A 持久化断言失败且 B 不变性被破坏。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 断言语义与刷新时序均正确（reload 后对企业 A 精确 toHaveValue 500/8）；运行失败根因是 U3 操作对象错误，需先修复 U3。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 断言语义正确（企业 B 与基线精确比对，reload 后执行）；运行失败根因是 U3 误改企业 B，需先修复 U3 的操作对象。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6681.09,
+    "input_tokens": 6021,
+    "cached_input_tokens": 3328,
+    "output_tokens": 1977,
+    "reasoning_output_tokens": 0
+  }
+}

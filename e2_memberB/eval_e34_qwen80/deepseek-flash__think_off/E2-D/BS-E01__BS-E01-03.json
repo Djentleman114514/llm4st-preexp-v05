@@ -1,0 +1,122 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1，正确打开 Page Template 页面，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F2-F5，在操作前正确采集初始评论基线。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F6-F9，正确填写并保存目标评论。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "assertion"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 时序与目标对象正确，但断言强度不足：L49-51 与 L54 使用 toContainEqual 仅验证包含关系，L46 仅验证总数 +1，无法排除重复节点或严格相等。建议改为 expect(updatedComments).toEqual([...initialComments, {author:\"Admin\", content:\"I like this template\"}]) 或对 updatedComments 做严格长度与逐项唯一性/顺序比对，以满足「严格等于初始评论树且恰好新增一条、不重复不丢失」。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6099.59,
+    "input_tokens": 5712,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1597,
+    "reasoning_output_tokens": 0
+  }
+}
