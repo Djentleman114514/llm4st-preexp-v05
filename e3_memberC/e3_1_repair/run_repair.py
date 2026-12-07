@@ -65,7 +65,7 @@ def audit(path, task):
 def replay(task, path, fixture_data, runtime, repeat=1, extra_env=None):
     fixture = fixture_data[task]
     key = path.relative_to(ROOT).as_posix().replace('/', '__')
-    report = runtime / f'{key}.json'
+    report = runtime / f'{hash_text(key)[:12]}-{path.stem}.json'
     log = report.with_suffix('.log')
     report.unlink(missing_ok=True)
     env = {key: value for key, value in os.environ.items() if key in ENV_NAMES}
@@ -112,9 +112,8 @@ def generate(job):
         '不要臆造控件或文本。请直接输出 JavaScript 代码。'
     )
     user = {'requirement': case['requirement'], 'context': case['context'], 'script': original}
-    if group in ('E3-B+', 'E3-D'):
-        user['normal_replay'] = dynamic
-    if group in ('E3-C', 'E3-D'):
+    user['normal_replay'] = dynamic
+    if group == 'E3-D':
         user['intent_diagnostics'] = feedback
     payload = {
         'model': os.environ['OPEN_MODEL_NAME'],
@@ -162,6 +161,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fixtures', required=True, type=Path)
     parser.add_argument('--runtime', required=True, type=Path)
+    parser.add_argument('--extended', action='store_true', help='Use eight cases and at most two rounds')
     parser.add_argument('--retry-runner', action='store_true', help='Retry existing scripts whose runner produced no tests')
     args = parser.parse_args()
     args.runtime.mkdir(parents=True, exist_ok=True)
@@ -170,7 +170,9 @@ def main():
     whitelist = {t['task_id']:t for t in read_json(ROOT/'shared/agent_inputs_whitelist.json')['tasks']}
     contexts = ROOT/'e3_memberC/e3_4_rl_feasibility/run-20261207/contexts'
     fixture = read_json(args.fixtures)
-    trace_path = FOLDER/'trajectories.json'
+    if args.extended and args.retry_runner:
+        parser.error('--extended does not use --retry-runner')
+    trace_path = FOLDER/('extended-trajectories.json' if args.extended else 'trajectories.json')
     if args.retry_runner:
         trace = read_json(trace_path)
         for row in trace['rounds']:
@@ -183,9 +185,14 @@ def main():
         write_json(trace_path, trace)
         return
     targets = {t['script_id']:t for t in manifest['e3_1_repair_targets']}
-    baseline = []
-    jobs = []
-    for key in SELECTED:
+    baseline, records = [], []
+    cases = {}
+    if args.extended:
+        prior = read_json(FOLDER/'trajectories.json')
+        baseline = prior['baseline']
+        records = [{**row, 'reused_from_sprint': True} for row in prior['rounds']]
+    verified = {r['script_id']:r for r in baseline}
+    for key in targets if args.extended else SELECTED:
         case = targets[key]
         task = case['task_id']
         meta = whitelist[task]
@@ -196,36 +203,57 @@ def main():
         case['context'] = PHONE.sub('[合成账号]',context.read_text())
         source = ROOT/case['script_rel']
         original = source.read_text()
-        flag = audit(source, task)
-        outcome = {'outcome':flag,'results':[]} if flag else replay(task, source, fixture, args.runtime)
-        baseline.append({'script_id':key, 'task_id':task, 'path':case['script_rel'],
-                         'sha256':hash_text(original), **outcome})
-        print('baseline', key, outcome['outcome'], flush=True)
-        feedback = read_json(handoff/'e2d_diagnostics'/f'{key}.json')['unit_results']
-        jobs.extend((case, group, 1, original, outcome, feedback, args.runtime) for group in GROUPS)
+        if key not in verified:
+            flag = audit(source, task)
+            outcome = {'outcome':flag,'results':[]} if flag else replay(task,source,fixture,args.runtime)
+            row = {'script_id':key,'task_id':task,'path':case['script_rel'],
+                   'sha256':hash_text(original),**outcome}
+            baseline.append(row)
+            verified[key] = row
+        if verified[key]['sha256'] != hash_text(original):
+            raise ValueError(f'Source changed for {key}')
+        print('baseline',key,verified[key]['outcome'],flush=True)
+        cases[key] = (case,original,read_json(handoff/'e2d_diagnostics'/f'{key}.json')['unit_results'])
 
-    records = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for job,(stem,code,generation) in zip(jobs,pool.map(generate,jobs)):
-            case,group,round_id,*_ = job
-            key,task = case['script_id'],case['task_id']
-            path = FOLDER/group/f'{key}_r1.spec.mjs'
-            row = {'script_id':key,'task_id':task,'group':group,'round':round_id,'generation':generation}
-            if code:
-                path.parent.mkdir(exist_ok=True)
-                path.write_text(code)
-                syntax_valid = subprocess.run(['node','--check',path],capture_output=True).returncode == 0
-                flag = audit(path,task)
-                row.update(path=str(path.relative_to(ROOT)),sha256=hash_text(code),syntax_valid=syntax_valid)
-                if flag:
-                    row.update(outcome=flag,results=[])
+    def run_round(jobs):
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for job,(stem,code,generation) in zip(jobs,pool.map(generate,jobs)):
+                case,group,round_id,*_ = job
+                key,task = case['script_id'],case['task_id']
+                folder = FOLDER/(f'{group}-extended' if args.extended else group)
+                path = folder/f'{key}_r{round_id}.spec.mjs'
+                row = {'script_id':key,'task_id':task,'group':group,'round':round_id,'generation':generation}
+                if code:
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_text(code)
+                    syntax_valid = subprocess.run(['node','--check',path],capture_output=True).returncode == 0
+                    flag = audit(path,task)
+                    row.update(path=str(path.relative_to(ROOT)),sha256=hash_text(code),syntax_valid=syntax_valid)
+                    if flag:
+                        row.update(outcome=flag,results=[])
+                    else:
+                        row.update(replay(task,path,fixture,args.runtime))
                 else:
-                    row.update(replay(task,path,fixture,args.runtime))
-            else:
-                row.update(outcome='generation_failed',results=[],syntax_valid=False)
-            records.append(row)
-            print('repair',stem,row['outcome'],flush=True)
-            write_json(trace_path,{'baseline':baseline,'rounds':records})
+                    row.update(outcome='generation_failed',results=[],syntax_valid=False)
+                records.append(row)
+                write_json(trace_path,{'baseline':baseline,'rounds':records})
+                print('repair',stem,row['outcome'],flush=True)
+
+    run_round([(case,group,1,original,verified[key],feedback,args.runtime)
+               for key,(case,original,feedback) in cases.items()
+               if not args.extended or key not in SELECTED for group in GROUPS])
+    if args.extended:
+        jobs = []
+        for previous in records:
+            if previous['round'] != 1 or previous['outcome'] == 'passed':
+                continue
+            key = previous['script_id']
+            case, original, feedback = cases[key]
+            source = (ROOT/previous['path']).read_text() if previous.get('path') else original
+            # Round-one location evidence belongs to the old version.
+            feedback = [{k:v for k,v in unit.items() if k!='fragment_spans'} for unit in feedback]
+            jobs.append((case,previous['group'],2,source,previous,feedback,args.runtime))
+        run_round(jobs)
 
 
 if __name__ == '__main__':
