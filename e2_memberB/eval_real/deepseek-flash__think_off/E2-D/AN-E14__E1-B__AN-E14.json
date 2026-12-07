@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-B__AN-E14",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：提交审核前草稿断言、提交后待审核断言、reload 后待审核断言均存在且时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：reload 后断言待他人审核可见且通过/驳回按钮不存在，完全满足需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：会话2审核员打开页面、定位目标公告、点击通过并确认，流程完整。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：会话2 reload 后断言已发布，满足持久化验证要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中：会话1最终 reload 后断言已发布且待他人审核消失，跨会话状态同步验证完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6129.34,
+    "input_tokens": 8979,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1738,
+    "reasoning_output_tokens": 0
+  }
+}

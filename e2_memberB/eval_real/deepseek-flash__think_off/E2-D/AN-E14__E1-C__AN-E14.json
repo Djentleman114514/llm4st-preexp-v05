@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C__AN-E14",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5，创建人会话提交审核操作正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F6-F12，刷新后持久化与「创建人不能审自己」的按钮缺失断言均完整，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F13/F14/F15/F16，审核员会话与待审核状态确认正确，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F17-F20，审批通过操作与确认弹窗处理正确，无需修复。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F21-F28，会话2与会话1刷新后均断言「已发布」，跨会话持久化验证完整，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6284.89,
+    "input_tokens": 8277,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1877,
+    "reasoning_output_tokens": 0
+  }
+}

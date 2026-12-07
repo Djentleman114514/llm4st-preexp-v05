@@ -1,0 +1,92 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C__AN-E14",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 14,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1以创建人账号打开公告管理页，定位标题为 TITLE 的草稿行并断言存在且为「草稿」，随后点击「提交审核」，符合需求中创建人提交自己草稿公告的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "提交后刷新会话1，断言该公告仍存在、状态为「待审核」且显示「待他人审核」，并断言「通过」「驳回」按钮数量为0，完整覆盖创建人不能审核自己的核心意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 30,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在独立会话2以 city_admin_reviewer 登录公告管理页，断言该公告为「待审核」，点击「通过」并在确认弹窗中点击「确定」，符合跨角色审批意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "审核后刷新会话2断言状态为「已发布」，再刷新会话1断言同一公告状态也为「已发布」，完整验证双会话状态同步与持久化。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2474.66,
+    "input_tokens": 3903,
+    "cached_input_tokens": 3072,
+    "output_tokens": 508,
+    "reasoning_output_tokens": 0
+  }
+}

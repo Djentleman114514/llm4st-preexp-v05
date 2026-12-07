@@ -1,0 +1,59 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C-noDep__AN-E01",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证停用账号登录被拒绝并留在登录页；验证失败提示出现；验证访问受保护页面时被路由守卫重定向回登录页。脚本完整实现了上述三个子意图，断言语义准确、时序合理，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3306.26,
+    "input_tokens": 2260,
+    "cached_input_tokens": 768,
+    "output_tokens": 319,
+    "reasoning_output_tokens": 0
+  }
+}

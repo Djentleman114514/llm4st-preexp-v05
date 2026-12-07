@@ -1,0 +1,131 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C-noDep__BS-E02",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功定位并验证了「Recent Activity」卡片的存在与可见性，符合需求描述。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功提取并验证了至少6条活动记录，其中包含至少两个不同的时间戳，并完成了时间排序验证，满足需求要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 58,
+          "role": "state_read"
+        },
+        {
+          "start_line": 60,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "state_read"
+        },
+        {
+          "start_line": 71,
+          "end_line": 73,
+          "role": "action"
+        },
+        {
+          "start_line": 76,
+          "end_line": 78,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功实现时间解析与排序验证功能，确保活动按照从新到旧的顺序排列，符合需求规范。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 12808.7,
+    "input_tokens": 6365,
+    "cached_input_tokens": 1792,
+    "output_tokens": 1350,
+    "reasoning_output_tokens": 0
+  }
+}

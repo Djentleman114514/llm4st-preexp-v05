@@ -1,0 +1,180 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-B__AN-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段完整实现了U1的意图：输入车牌号查询，并验证结果中仅有一条记录，且该记录的车牌号为'鲁P12345'，符合预期。 | 片段中读取了第4列（车牌号）的表格单元，并断言其数量为1且内容为'鲁P12345'，符合U1中关于查询结果仅显示目标车牌的要求。 | 该片段验证了页面加载、标题、输入框、按钮和列标题的可见性，但未涉及实际的查询操作或结果验证。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 63,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 79,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段验证了详情页中的车牌号、农户姓名、净重等字段，并通过计算验证了净重等于毛重减皮重，符合U2的预期检查要求。 | 片段中点击了记录并验证了详情页URL和部分文本可见性，但未明确比对详情页中的关键字段（如车牌号、农户姓名、净重）与列表页的一致性，因此无法确认是否满足U2要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8809.15,
+    "input_tokens": 5224,
+    "cached_input_tokens": 1280,
+    "output_tokens": 1612,
+    "reasoning_output_tokens": 0
+  }
+}

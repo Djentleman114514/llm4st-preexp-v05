@@ -1,0 +1,129 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C__AN-E05",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 23,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在编辑前读取并断言了 D1（线上 0/6、现场 0/2、最大 11）与 D2（线上 0/5、现场 0/1、最大 11）的初始值，符合需求中定位既有计划与记录相邻日期初始值的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 38,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击 D1 行「编辑」打开弹窗，并校验弹窗内两个时间段线上配额输入框（4、2）及汇总信息，正确进入编辑状态。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上配额改为 10+4=14 后点击确定，断言弹窗仍可见且出现提示消息，正确验证了超限被拒绝并给出提示。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 48,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上配额改为 6+2=8 后保存，断言弹窗关闭且 D1 线上配额变为 0/8，符合改回合计 8 并保存成功的意图。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 62,
+          "role": "action"
+        },
+        {
+          "start_line": 58,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后断言 D1 线上为 0/8、现场仍为 0/2、最大配额 11，正确验证了持久化与现场配额不变。"
+    },
+    {
+      "unit_id": "U6",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 64,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言 D2 的线上 0/5、现场 0/1、最大 11 保持初始值不变，正确验证了相邻日期不受影响。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2764.86,
+    "input_tokens": 4376,
+    "cached_input_tokens": 3072,
+    "output_tokens": 744,
+    "reasoning_output_tokens": 0
+  }
+}

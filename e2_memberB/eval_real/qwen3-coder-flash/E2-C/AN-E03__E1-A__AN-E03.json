@@ -1,0 +1,192 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-A__AN-E03",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过openSession以depot_admin角色进入/personnel/staff页面，并验证了新增员工按钮可见，符合U1意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 48,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段完整展示了填写姓名、手机号、岗位选择的过程，并进行了相应断言，符合U2要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 75,
+          "end_line": 75,
+          "role": "action"
+        },
+        {
+          "start_line": 76,
+          "end_line": 76,
+          "role": "state_read"
+        },
+        {
+          "start_line": 77,
+          "end_line": 77,
+          "role": "assertion"
+        },
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        },
+        {
+          "start_line": 82,
+          "end_line": 82,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含页面刷新（reload）、输入手机号搜索以及点击查询按钮，并验证了搜索结果只有一条记录，符合U3的预期检查。 | 片段中通过toContainText验证了搜索结果中包含员工姓名、手机号、岗位和库点信息，符合U3中通过手机号搜索员工的要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "assertion"
+        },
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "assertion"
+        },
+        {
+          "start_line": 64,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        },
+        {
+          "start_line": 82,
+          "end_line": 82,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中验证了新员工行显示了正确的姓名、岗位和库点信息，满足U4关于信息展示一致性的要求。 | 片段中验证了搜索结果中显示的员工信息（姓名、手机号、岗位、库点）与预期一致，满足U4对信息展示正确性的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10982.32,
+    "input_tokens": 6534,
+    "cached_input_tokens": 768,
+    "output_tokens": 2171,
+    "reasoning_output_tokens": 0
+  }
+}

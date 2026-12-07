@@ -1,0 +1,82 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C-noDep__AN-E03",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 13,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：打开新增员工弹窗。脚本通过点击“新增员工”按钮并验证弹窗及标题可见性，完整实现了该意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：填写新的 11 位手机号、真实姓名并选择现场岗位后保存。脚本正确填充姓名和手机号，并选择岗位为‘现场’，最后点击确定按钮完成提交。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 47,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新页面并按该手机号搜索。脚本执行了页面刷新并使用搜索框输入手机号进行查询，符合要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证新员工持久存在、手机号、真实姓名、所选岗位与所属收储点均准确展示。脚本通过定位表格行并逐一校验姓名、手机号、岗位和收储点字段内容，满足全部展示验证要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5532.21,
+    "input_tokens": 4394,
+    "cached_input_tokens": 3328,
+    "output_tokens": 542,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-A__AN-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段通过 openSession 进入 /#/personnel/staff 并断言「新增员工」按钮可见，但未验证页面标题「齐爱农后台管理系统」，也未验证按钮可点击，仅覆盖部分预期检查。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 58,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 64,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定义了员工姓名、手机号、岗位常量并点击了「新增员工」按钮，但未展示填写表单、选择岗位、保存及保存成功断言，无法验证保存成功。 | 片段展示了填写姓名、手机号、选择岗位并断言输入值，但未点击保存，也未验证保存成功提示或新员工记录出现在列表中。 | 片段包含点击确定保存及保存后列表出现新员工记录（手机号、姓名、岗位、收储点）的断言，但未展示表单填写 11 位手机号、真实姓名与选择现场岗位的过程，也未直接断言成功提示，证据不完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 71,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 77,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取搜索结果首行并断言包含员工姓名和手机号，但未展示刷新页面或搜索操作，无法确认持久化验证的完整上下文。 | 片段包含刷新页面后按手机号搜索并断言结果行数为 1 的操作，但未断言搜索结果行包含该员工记录（仅计数），持久化验证证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        },
+        {
+          "start_line": 82,
+          "end_line": 82,
+          "role": "assertion"
+        },
+        {
+          "start_line": 60,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 71,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言搜索结果行包含员工姓名、手机号、岗位和所属收储点，覆盖了U4要求的字段展示验证。 | 片段断言新员工行包含姓名、岗位和收储点，但未断言手机号文本与输入一致（仅用手机号过滤行），且未明确验证所属收储点为当前库点管理员所属收储点，证据不完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3908.31,
+    "input_tokens": 6410,
+    "cached_input_tokens": 512,
+    "output_tokens": 2133,
+    "reasoning_output_tokens": 0
+  }
+}

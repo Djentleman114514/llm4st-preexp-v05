@@ -1,0 +1,228 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-A__AN-E05",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.55,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 62,
+          "role": "state_read"
+        },
+        {
+          "start_line": 63,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含对当日最大车辆配额11、线上合计6、现场合计2、两个时间段及上午线上配额4的断言，但未展示登录动作，且现场配额合计2的断言对象为summaryRow（线上配额行），存在对象错配嫌疑；下午线上配额未断言，无法完整核对合计6。 | 片段仅断言了现场配额为1/1和时段启用状态，未展示线上配额合计6、现场合计2或最大车辆配额11的完整核对，也未展示登录进入页面的动作。 | 片段包含以库点管理员打开每日放号页、定位 D1 行并断言最大车辆配额 11、线上配额 0/6、现场配额 0/2、2/2 段启用，覆盖了 U1 的登录进入、定位 D1 及核对初始配额的主要动作与断言；但未直接断言“两个时间段”的明细，仅通过段启用数间接体现，证据不完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 77,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "action"
+        },
+        {
+          "start_line": 82,
+          "end_line": 83,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段展示了将线上配额改为10和4（合计14）、点击确定、断言对话框可见及出现超限提示，但未断言保存被拒绝后D1配额未被修改。 | 片段仅执行了点击 D1 的「编辑」并断言编辑对话框可见，未包含修改线上配额为合计 14、保存、验证拒绝提示及配额未变的任何动作或断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 96,
+          "end_line": 96,
+          "role": "assertion"
+        },
+        {
+          "start_line": 98,
+          "end_line": 98,
+          "role": "assertion"
+        },
+        {
+          "start_line": 86,
+          "end_line": 87,
+          "role": "action"
+        },
+        {
+          "start_line": 89,
+          "end_line": 91,
+          "role": "assertion"
+        },
+        {
+          "start_line": 94,
+          "end_line": 94,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含对话框隐藏及D1线上配额为0/8的断言，可间接反映保存成功，但未展示保存动作及成功反馈提示。 | 片段展示了将线上配额改为6和2（合计8）、断言输入值及汇总文本8/11、点击确定，但未断言保存成功或出现成功反馈。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 103,
+          "end_line": 103,
+          "role": "action"
+        },
+        {
+          "start_line": 112,
+          "end_line": 112,
+          "role": "assertion"
+        },
+        {
+          "start_line": 113,
+          "end_line": 113,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含刷新页面动作，并断言刷新后D1线上配额为0/8、现场配额为0/2，符合预期。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 117,
+          "end_line": 117,
+          "role": "assertion"
+        },
+        {
+          "start_line": 118,
+          "end_line": 118,
+          "role": "assertion"
+        },
+        {
+          "start_line": 119,
+          "end_line": 119,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言D2最大车辆配额为11、线上配额为0/5、现场配额为0/1，与初始值一致，未被D1编辑影响。 | 片段定位了 D2 行并断言其初始配额（最大车辆 11、线上 0/5、现场 0/1、1/1 段启用），但未包含 D1 编辑保存后的再次读取或对比断言，无法验证 D2 在保存后保持不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4083.52,
+    "input_tokens": 6995,
+    "cached_input_tokens": 512,
+    "output_tokens": 2743,
+    "reasoning_output_tokens": 0
+  }
+}

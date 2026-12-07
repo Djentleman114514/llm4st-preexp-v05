@@ -1,0 +1,101 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-A__BS-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5/F8，正确读取 Recent Activity 全部条目及相对时间，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F10/F11，去重时间集合大小 >= 2 断言正确，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 50,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "state_read"
+        },
+        {
+          "start_line": 61,
+          "end_line": 63,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F12/F13/F14/F15，相邻条目解析秒数非递增断言完整覆盖排序要求并允许相同时间，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4605.51,
+    "input_tokens": 5588,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1108,
+    "reasoning_output_tokens": 0
+  }
+}

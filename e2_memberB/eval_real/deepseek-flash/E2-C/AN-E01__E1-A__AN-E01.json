@@ -1,0 +1,101 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-A__AN-E01",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.5,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取停用账号并填写用户名和密码，但未提交登录，也未断言登录被拒绝或出现失败提示。 | 片段包含点击登录按钮的动作及错误提示可见的断言，但未展示账号停用相关文案或会话未建立的验证，且缺少提交前的账号密码输入上下文，无法确认是针对停用账号的登录失败验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言初始 URL 为 /#/login，但未执行停用账号登录提交，也未在提交后验证 URL 仍为 /#/login。 | 片段断言 URL 匹配 /#/login 且登录表单元素可见，但未明确验证 URL 完全等于 http://127.0.0.1:4176/#/login，也未验证未进入系统内部页面，证据不充分。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段导航至 /#/booking/order，并断言最终 URL 匹配 /#/login，且登录页标题与登录按钮可见，符合路由守卫重定向回登录页的预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3013.73,
+    "input_tokens": 3995,
+    "cached_input_tokens": 768,
+    "output_tokens": 1319,
+    "reasoning_output_tokens": 0
+  }
+}

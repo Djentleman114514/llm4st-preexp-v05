@@ -1,0 +1,126 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C-noDep__BS-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 71,
+          "end_line": 73,
+          "role": "action"
+        },
+        {
+          "start_line": 76,
+          "end_line": 78,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过Set收集不同时间文本，并断言其数量不少于2，满足U1对活动条目数量和时间信息的要求。 | 片段验证了活动卡片和标题可见性，并定位了活动条目，但未检查条目数量或时间信息。 | 片段中通过toHaveCount(6)验证了至少有6条活动记录，满足至少两条的要求；同时提取了每条记录的时间文本和链接信息，为后续验证提供数据基础。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 76,
+          "end_line": 78,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段通过比较parsed[i]与parsed[i-1]的大小关系，验证了活动条目按从新到旧排序（即降序），满足U2要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 36,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段提取了时间文本并进行了长度验证，但未检查其具体格式是否符合规范（如 YYYY-MM-DD HH:MM），因此仅部分满足要求。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8650.42,
+    "input_tokens": 4363,
+    "cached_input_tokens": 1280,
+    "output_tokens": 1586,
+    "reasoning_output_tokens": 0
+  }
+}

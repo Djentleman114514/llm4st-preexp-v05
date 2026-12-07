@@ -1,0 +1,86 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C-noDep__AN-E01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F4-F6 登录操作与 F7-F8 失败提示及 URL 断言，覆盖停用账号登录被拒绝并给出提示，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F7 的 toHaveURL(/#\\/login/) 断言，位于登录点击之后，验证页面停留 /login，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F9 导航与 F10-F11 重定向断言，验证受保护页面被守卫重定向回 /login，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4019.93,
+    "input_tokens": 4251,
+    "cached_input_tokens": 2816,
+    "output_tokens": 1035,
+    "reasoning_output_tokens": 0
+  }
+}

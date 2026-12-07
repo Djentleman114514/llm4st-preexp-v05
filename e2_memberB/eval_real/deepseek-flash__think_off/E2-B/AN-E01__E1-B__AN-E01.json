@@ -1,0 +1,82 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-B__AN-E01",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 14,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本打开 /#/login 并断言登录页关键元素（欢迎回来标题、用户名/密码输入框、登录按钮）可见，符合登录页初始状态意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "从 accounts 读取 disabled_user 的 username/password 填入并回读校验，使用停用账号及其原正确密码，符合意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击登录后断言错误提示 .el-message--error 可见且 URL 仍为 /#/login，验证登录被拒绝并停留登录页，符合意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "直接 goto 受保护页面 /#/booking/order 后断言被重定向回 /#/login 且登录页元素可见，验证路由守卫重定向，符合意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1605.12,
+    "input_tokens": 2388,
+    "cached_input_tokens": 1664,
+    "output_tokens": 433,
+    "reasoning_output_tokens": 0
+  }
+}

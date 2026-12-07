@@ -1,0 +1,178 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C__AN-E14",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅断言创建人视角下该公告行存在且包含「待审核」文本，未展示提交审核动作或刷新动作，无法确认提交成功无报错。 | 片段包含创建人打开公告页、定位草稿行、点击提交审核并刷新，但刷新后仅重新读取行，未断言状态变为「待审核」，缺少关键断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言创建人公告行包含「待他人审核」，且「通过」「驳回」按钮数量为0，符合预期。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅打开审核员会话并定位公告行，未展示点击「通过」及确认交互的断言。 | 片段中审核员会话定位到公告行并断言其存在且含「待审核」，点击「通过」后确认弹窗可见并点击「确定」，覆盖了审核员点击通过并确认的核心动作与交互断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅包含审核员页面刷新动作，刷新后未断言公告状态变为「已发布」。 | 片段读取审核员页面公告行并断言其存在且包含「已发布」，满足U4刷新后状态验证。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段刷新创建人页面并断言公告行存在且包含「已发布」，满足U5刷新后状态同步验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3596.47,
+    "input_tokens": 5056,
+    "cached_input_tokens": 2048,
+    "output_tokens": 2230,
+    "reasoning_output_tokens": 0
+  }
+}

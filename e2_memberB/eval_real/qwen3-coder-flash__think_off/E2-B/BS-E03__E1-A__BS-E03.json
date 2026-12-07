@@ -1,0 +1,44 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-A__BS-E03",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 50,
+          "role": "action"
+        },
+        {
+          "start_line": 51,
+          "end_line": 64,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录个人主页 Pages 统计数字N并验证其与实际创建页面总数M一致。脚本首先定位并提取主页中“Created Content”区域的Pages统计项N，然后通过搜索页获取用户创建的所有页面数量M，并验证两者相等。断言部分包括对N和M的数值有效性检查、K与M的一致性校验及页面类型过滤校验，完全满足需求语义。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2913.25,
+    "input_tokens": 3651,
+    "cached_input_tokens": 0,
+    "output_tokens": 262,
+    "reasoning_output_tokens": 0
+  }
+}

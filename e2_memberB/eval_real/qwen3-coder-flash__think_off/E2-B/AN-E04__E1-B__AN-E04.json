@@ -1,0 +1,102 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-B__AN-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 71,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录D2的线上/现场配额初始值。脚本通过定位D2行并读取其线上/现场配额单元格内容，使用正则表达式校验初始值为'0 / 6'和'0 / 2'，符合预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：设置D3的放号计划并保存。脚本正确填写日期、最大配额，并配置两个时间段，最后点击确定按钮完成设置，且断言了合计配额为9/11，符合预期。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 88,
+          "role": "action"
+        },
+        {
+          "start_line": 80,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新后验证D3的配额汇总及状态。脚本重新加载页面后，验证了D3行的线上配额为'0 / 8'、现场配额为'0 / 3'、时间段为'2 / 2 段启用'、最大配额为'11'，完全符合要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 85,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证D2的线上/现场配额保持初始值不变。脚本在刷新后再次读取D2行的线上/现场配额，并与之前记录的初始值进行断言比较，确认未发生变化，符合预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9572.0,
+    "input_tokens": 4856,
+    "cached_input_tokens": 768,
+    "output_tokens": 746,
+    "reasoning_output_tokens": 0
+  }
+}

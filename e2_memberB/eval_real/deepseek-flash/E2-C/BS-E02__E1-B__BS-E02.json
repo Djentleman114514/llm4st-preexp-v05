@@ -1,0 +1,121 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 62,
+          "role": "state_read"
+        },
+        {
+          "start_line": 64,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了 #recent-activity 卡片并断言其与标题可见，但未读取任何活动条目文本或相对时间，也未校验条目数量。 | 片段读取了 entries 并断言其 fullText 与 linkTexts 包含预期内容，但未展示如何获取 Recent Activity 列表及相对时间，也未断言条目数量与页面一致。 | 片段定位了活动条目并循环读取每条条目的时间文本、链接文本和完整文本，但未断言条目数量与页面显示一致（仅硬编码循环6次），也未验证获取结果与页面显示一致。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言条目数量为6（≥2），但未检查至少存在两条相对时间不同的条目，缺少对时间可区分性的验证。 | 通过 Set 统计不同 timeText 并断言 size >= 2，满足至少两条可区分时间的活动条目要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 45,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段通过循环比较相邻条目的 rankOf(timeText)，使用 toBeLessThanOrEqual 允许相同时间，验证了从新到旧排序。 | 片段定义了时间排序 rankOf 函数，但未展示对相邻条目顺序的断言，无法验证从新到旧排列。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3141.91,
+    "input_tokens": 4044,
+    "cached_input_tokens": 2176,
+    "output_tokens": 1454,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C__BS-E02",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "命中片段组 G1，成功定位并验证了 \"Recent Activity\" 区域的可见性。无偏差，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 58,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "命中片段组 G2-G5，完整验证了活动条目数量、时间唯一性及从新到旧排序。所有断言均满足需求，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 20306.02,
+    "input_tokens": 6234,
+    "cached_input_tokens": 3840,
+    "output_tokens": 1330,
+    "reasoning_output_tokens": 0
+  }
+}

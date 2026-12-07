@@ -1,0 +1,117 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-B__AN-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F10，登录进入承运单管理页并校验 URL、标题、搜索框、查询/重置按钮及关键表头，证据充分，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F11-F22，按车牌查询后精确断言共 1 条、车牌列与农户列文本，且全列车牌计数为 1 排除混入，证据充分。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 60,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F23-F29，进入明细页后精确校验车牌号与农户姓名，与列表及种子单据一致，证据充分。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 63,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 80,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F30-F36，明细页净重（kg）精确断言为 18560.00 并校验毛重-皮重一致性，证据充分。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6024.55,
+    "input_tokens": 8875,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1648,
+    "reasoning_output_tokens": 0
+  }
+}

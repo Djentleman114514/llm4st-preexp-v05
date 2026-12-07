@@ -1,0 +1,191 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-A__BS-E04",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中定位并验证了 Recent Activity 列表中的 'Page Template' 创建记录，并检查了操作用户（Admin）可见性，满足 U1 的预期检查。 | 片段读取并验证了活动记录中的用户（Admin）和时间戳（20 hours ago），符合U1对「Recent Activity」中操作用户与时间戳的检查要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段确认页面标题为「Page Template」，并验证了页面标题和头部可见性，同时点击了「Toggle Details」按钮并验证详情面板可见，符合 U2 的预期检查。 | 片段执行了点击链接跳转到「Page Template」页面，并验证了URL正确性，满足U2关于页面跳转及URL验证的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "state_read"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了「Details」区域的时间戳文本，并通过断言验证其存在性和与 timeT 的一致性，符合 U3 中关于创建者与时间戳匹配的要求。 | 片段读取了创建者信息并验证其存在，但未将该信息与「Recent Activity」中的记录进行比对，因此无法确认是否一致，属于局部证据不足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10569.19,
+    "input_tokens": 4377,
+    "cached_input_tokens": 1280,
+    "output_tokens": 1956,
+    "reasoning_output_tokens": 0
+  }
+}

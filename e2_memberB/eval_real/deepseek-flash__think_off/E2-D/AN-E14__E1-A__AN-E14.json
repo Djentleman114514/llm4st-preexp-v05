@@ -1,0 +1,208 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-A__AN-E14",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中完整：提交审核→确认→reload→断言'待审核'，时序与对象均正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中完整：刷新后断言'待他人审核'可见且'通过'/'驳回'按钮数量为0，精确排除。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中完整：会话2审核员对目标公告点击'通过'并确认，对象与角色正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中完整：会话2 reload 后断言'已发布'，持久化验证到位。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "action"
+        },
+        {
+          "start_line": 62,
+          "end_line": 64,
+          "role": "state_read"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中完整：会话1 reload 后断言'已发布'并排除旧状态与按钮，跨会话状态同步验证到位。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7123.24,
+    "input_tokens": 11651,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2111,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.56,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段以 depot_admin 打开配额页并读取 D2 行线上/现场初始值，但仅校验格式，未记录为后续比对基准的完整证据。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 72,
+          "end_line": 73,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 54,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含下午时间段配置（14:00-16:00 线上3/现场1）及保存动作，但未展示上午时间段配置、当日最大车辆配额11的填写，也未展示保存成功的断言，证据不完整。 | 片段点击「设置放号」并打开对话框、填写 D3 日期，但未填写最大配额 11 及两个时间段配置，也未保存。 | 片段包含填写 D3 日期、最大配额 11、上午时间段 08:00-10:00 线上 5/现场 2 的部分动作，但未展示下午时间段配置及保存动作，也未断言保存成功或完整配置。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 84,
+          "end_line": 84,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 88,
+          "end_line": 88,
+          "role": "state_read"
+        },
+        {
+          "start_line": 89,
+          "end_line": 89,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "片段读取了 D3 线上/现场配额并断言，但使用正则 /^\\d+\\s*\\/\\s*8$/ 和 /^\\d+\\s*\\/\\s*3$/ 仅验证分母为 8 和 3，未严格断言分子等于 8 和 3（允许任意数字），弱化了严格相等要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 92,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "第92行断言 D3 行第7列包含「2 / 2 段启用」，第95行断言第4列文本为「11」，满足单元要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 98,
+          "end_line": 98,
+          "role": "state_read"
+        },
+        {
+          "start_line": 99,
+          "end_line": 99,
+          "role": "assertion"
+        },
+        {
+          "start_line": 100,
+          "end_line": 100,
+          "role": "assertion"
+        },
+        {
+          "start_line": 101,
+          "end_line": 101,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定位 D2 行并断言其存在，且第100-101行断言 D2 线上/现场配额文本分别等于 d2OnlineInit 和 d2OnsiteInit，验证了不变性。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4348.73,
+    "input_tokens": 6971,
+    "cached_input_tokens": 2048,
+    "output_tokens": 2593,
+    "reasoning_output_tokens": 0
+  }
+}

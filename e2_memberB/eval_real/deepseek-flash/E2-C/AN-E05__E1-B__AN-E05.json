@@ -1,0 +1,233 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-B__AN-E05",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段点击了 D1 的编辑按钮并打开编辑对话框，断言了线上配额合计 6（4+2）、现场配额合计 2（1+1）以及当日最大车辆配额 11，覆盖了 U1 的初始配额核对部分；但未展示登录后进入每日放号页及定位 D1 的完整前置动作。 | 片段打开库点管理员会话进入配额页，定位 D1 行并断言存在 1 行、最大车辆配额 11、线上 0/6、现场 0/2、2/2 段启用及编辑按钮可见，覆盖了 U1 的初始配额核对。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中填写线上配额 8 和 6（合计 14）后点击确定，并断言对话框仍可见且出现“超过当日最大车辆配额”提示，符合保存被拒绝并提示的预期。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 60,
+          "end_line": 61,
+          "role": "action"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中填写线上配额 5 和 3（合计 8）并点击确定，但片段内未见保存成功或成功反馈的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 71,
+          "role": "action"
+        },
+        {
+          "start_line": 73,
+          "end_line": 73,
+          "role": "state_read"
+        },
+        {
+          "start_line": 76,
+          "end_line": 76,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含刷新页面（L71），读取D1行（L73），并断言D1线上配额为8（L80）和现场配额为2（L81），符合U4预期。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "state_read"
+        },
+        {
+          "start_line": 77,
+          "end_line": 77,
+          "role": "assertion"
+        },
+        {
+          "start_line": 84,
+          "end_line": 84,
+          "role": "assertion"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 86,
+          "end_line": 86,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取D2行（L74），并断言D2的当日最大车辆配额为11（L84）、线上配额为5（L85）、现场配额为1（L86），与初始值一致，符合U5预期。 | 片段定位 D2 并断言其存在、最大车辆配额 11、线上 0/5、现场 0/1，但这是编辑前的初始值读取，未展示编辑后对 D2 保持不变的验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4087.16,
+    "input_tokens": 6108,
+    "cached_input_tokens": 1920,
+    "output_tokens": 2720,
+    "reasoning_output_tokens": 0
+  }
+}

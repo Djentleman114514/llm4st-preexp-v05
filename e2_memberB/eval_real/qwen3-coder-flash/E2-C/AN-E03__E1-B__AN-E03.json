@@ -1,0 +1,283 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-B__AN-E03",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段展示了以depot_admin角色登录并导航至员工管理页面，同时点击了新增员工按钮，并验证了相关UI元素可见性，符合U1的预期检查项。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段完整地执行了填写姓名、手机号、岗位并点击确定的操作，并对输入内容进行了断言验证。 | 片段验证了表单字段的存在性和初始状态，但未实际填写或提交表单，因此无法证明U2中关于输入和保存操作的完成情况。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了表格行数并验证了总条目数，但没有实际执行搜索操作，无法确认是否通过手机号搜索。 | 片段展示了通过手机号搜索员工的过程，包括页面刷新后验证员工列表加载以及使用手机号精确查找员工的操作。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "state_read"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段通过多个断言验证了员工信息在表格中的正确展示，包括手机号、姓名、岗位和所属收储点。 | 片段中包含了对特定手机号和姓名的断言，表明已验证搜索结果中显示了正确的员工信息，但未明确提及岗位和收储点信息。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段仅验证了某些特定名称不会出现在员工列表中，但未直接验证新员工记录的存在性和持久性。 | 片段中包含页面刷新操作，并随后验证了员工记录依然存在于列表中，符合U5关于数据持久化的预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 15370.22,
+    "input_tokens": 5784,
+    "cached_input_tokens": 2560,
+    "output_tokens": 2926,
+    "reasoning_output_tokens": 0
+  }
+}

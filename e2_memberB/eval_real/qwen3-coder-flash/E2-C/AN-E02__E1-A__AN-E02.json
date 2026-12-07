@@ -1,0 +1,180 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-A__AN-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 91,
+          "end_line": 91,
+          "role": "assertion"
+        },
+        {
+          "start_line": 92,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 94,
+          "end_line": 94,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        },
+        {
+          "start_line": 96,
+          "end_line": 96,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 50,
+          "end_line": 52,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段完整展示了从输入车牌号到点击查询并验证结果条数为1的流程，符合U1中关于按车牌号查询并验证结果的意图。 | 片段验证了查询后列表仅显示一条记录，并确认了车牌号和农户姓名正确，符合U1的部分要求。 | 该片段验证了查询结果中仅有一条记录，且车牌号和农户姓名符合预期，同时通过遍历确认所有车牌号均为'鲁P12345'，满足U1的全部要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 64,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 86,
+          "end_line": 86,
+          "role": "assertion"
+        },
+        {
+          "start_line": 90,
+          "end_line": 90,
+          "role": "assertion"
+        },
+        {
+          "start_line": 91,
+          "end_line": 91,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        },
+        {
+          "start_line": 96,
+          "end_line": 96,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段验证了从列表页跳转后的明细页URL、返回按钮可见性、订单编号、状态、当事人信息（农户姓名）、车牌号等关键字段，符合U2对明细页信息一致性验证的要求。 | 片段验证了从明细页返回列表页后，再次查询并确认了列表中仅有一条记录，且车牌号和农户姓名与预期一致，间接支持U2关于一致性验证的要求。 | 该片段仅执行了点击操作进入明细页，并未对明细页内容进行验证，因此无法判断是否与列表页或种子单据一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8993.33,
+    "input_tokens": 5635,
+    "cached_input_tokens": 256,
+    "output_tokens": 1600,
+    "reasoning_output_tokens": 0
+  }
+}

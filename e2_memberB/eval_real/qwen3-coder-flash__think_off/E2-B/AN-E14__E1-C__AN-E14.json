@@ -1,0 +1,70 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C__AN-E14",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图1：验证创建人提交审核后，其自身会话中公告状态为'待审核'且不显示'通过/驳回'按钮。脚本通过点击'提交审核'并刷新页面，验证了公告状态为'待审核'和'待他人审核'，并断言'通过'和'驳回'按钮不存在，符合预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图2：验证跨角色审批后，公告状态变为'已发布'，且两个会话中状态一致。脚本在另一个会话中点击'通过'并确认弹窗，刷新后验证了公告状态为'已发布'，并在创建人会话中也刷新验证状态，满足全部要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5174.1,
+    "input_tokens": 4277,
+    "cached_input_tokens": 3584,
+    "output_tokens": 470,
+    "reasoning_output_tokens": 0
+  }
+}

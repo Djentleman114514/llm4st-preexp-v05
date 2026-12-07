@@ -1,0 +1,76 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C-noDep__BS-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 16,
+          "end_line": 36,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本登录后定位 Recent Activity 卡片，读取全部 6 条活动条目的描述、关联对象链接与相对时间文本，并逐条断言时间、链接与全文非空，完整实现了“读取全部活动条目及其相对时间”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "通过 Set 统计不同时间文本并断言 size >= 2，正确验证了“至少有两条可区分时间的活动”。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 73,
+          "role": "state_read"
+        },
+        {
+          "start_line": 75,
+          "end_line": 78,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将相对时间按页面显示精度映射为小时数值，并逐对断言后一条数值 >= 前一条，允许相同时间相邻条目，准确实现了从新到旧的排序验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1531.34,
+    "input_tokens": 3638,
+    "cached_input_tokens": 2432,
+    "output_tokens": 384,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-A__BS-E01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3：正确打开 Page Template 页面并断言标题与描述可见，满足基线加载要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F4/F6/F7：在评论操作前采集 t0，包含文本与层级 depth，基线完整且时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F8/F9/F10/F11：正确填入目标评论文本、保存并刷新，动作与时序均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F13-F19：reload 后采集 t1，F17 断言目标评论恰 1 条、F18 toEqual 严格比对剔除目标后的树与 t0、F19 断言总数精确 +1，完整覆盖“严格等于初始树且恰好新增一条”的要求，时序在刷新之后，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5952.04,
+    "input_tokens": 6141,
+    "cached_input_tokens": 5888,
+    "output_tokens": 1482,
+    "reasoning_output_tokens": 0
+  }
+}

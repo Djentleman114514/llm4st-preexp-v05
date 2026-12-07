@@ -1,0 +1,59 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-B__BS-E01",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 63,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录初始评论树结构，并在新增评论后验证其完整性与新增内容的一致性。脚本通过定位评论节点、提取文本和层级信息构建初始树，提交新评论并刷新页面后重新提取评论树，最终比对新旧树结构及新增评论数量与内容，完全满足需求语义。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5482.35,
+    "input_tokens": 3636,
+    "cached_input_tokens": 768,
+    "output_tokens": 327,
+    "reasoning_output_tokens": 0
+  }
+}

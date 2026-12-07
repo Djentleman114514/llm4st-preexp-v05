@@ -1,0 +1,132 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-A__AN-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 8,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3-F7：会话以 depot_admin 打开 /#/booking/order，标题断言精确，页面控件可见性断言齐全，满足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F10-F22 与 F23 循环：查询「鲁P12345」后总数=1、行数=1、车牌列与农户列精确断言，且逐项校验所有车牌单元格均为「鲁P12345」，排除混入其他车牌，满足。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F24-F32：进入明细页后对当事人区块的「农户姓名」与「车牌号」行做精确文本断言，与列表一致，满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 72,
+          "end_line": 73,
+          "role": "state_read"
+        },
+        {
+          "start_line": 74,
+          "end_line": 84,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 86,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F33-F39：净重（kg）精确断言 18560.00 且与毛重-皮重交叉校验，满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6495.33,
+    "input_tokens": 10516,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1716,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C-noDep__AN-E01",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.5,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段执行了填写用户名、密码和点击登录按钮的操作，但未包含任何关于登录结果或提示信息的断言，因此无法验证登录是否被拒绝及提示信息是否正确显示。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含对当前 URL 是否为 '/login' 的断言，符合 U2 中关于路由停留的要求。 | 此片段仅执行了登录操作，未包含对当前 URL 是否保持在 /login 的检查，因此无法验证路由是否未发生跳转。 | 片段中通过 `toHaveURL(/#\\/login/)` 断言当前 URL 为登录页，符合 U2 的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中执行了前往 '/booking/order' 的动作，但没有后续断言验证是否被重定向回 '/login'，因此证据不足。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7826.68,
+    "input_tokens": 3497,
+    "cached_input_tokens": 2048,
+    "output_tokens": 1488,
+    "reasoning_output_tokens": 0
+  }
+}

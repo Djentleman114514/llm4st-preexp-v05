@@ -1,0 +1,59 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C-noDep__BS-E02",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 78,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图U1：登录后读取仪表盘「Recent Activity」中显示的全部活动条目及其相对时间。脚本通过定位#recent-activity并验证其标题可见性、活动条目数量为6，成功实现该意图。测试意图U2：确认至少有两条可区分时间的活动。脚本提取所有时间文本并使用Set去重，验证不同时间数不少于2，满足要求。测试意图U3：按页面显示精度验证活动从新到旧排列。脚本解析时间字符串为小时数，并验证相邻条目时间值非递减，符合从新到旧的排序要求。整体脚本逻辑完整、断言充分且时序正确，无任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6144.01,
+    "input_tokens": 3907,
+    "cached_input_tokens": 0,
+    "output_tokens": 411,
+    "reasoning_output_tokens": 0
+  }
+}

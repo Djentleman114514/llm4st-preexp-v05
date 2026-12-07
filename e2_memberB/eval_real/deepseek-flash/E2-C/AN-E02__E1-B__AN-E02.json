@@ -1,0 +1,203 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-B__AN-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅完成登录进入承运单管理页并验证页面元素可见，未执行按车牌号查询动作，也未验证查询结果仅包含目标车牌号。 | 片段执行了按车牌查询并断言结果总数为1条、行数为1，且第4列文本为鲁P12345，但未遍历所有行验证每行车牌号均等于目标车牌号，仅验证了单行单列，证据不完整。 | 片段读取了车牌列并断言仅有一行且车牌为鲁P12345，但未展示登录、进入承运单管理页及执行查询的动作，也未验证结果列表每一行车牌均等于目标车牌（仅检查了单行），证据不完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言了农户列头可见及车牌号单元格文本，但未断言农户姓名单元格的值、非空性或与种子单据的一致性。 | 片段断言了农户姓名单元格为张农场及车牌为鲁P12345，但未展示与种子单据的比对，也未验证农户姓名非空、无错位，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言了明细页（partyCard）车牌号为鲁P12345，但未与列表所选行或种子单据进行比对，无法确认一致性。 | 片段点击了目标承运单并断言URL及单号可见，但未展示明细页车牌号字段的读取与断言，无法验证与列表及种子单据一致。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 58,
+          "end_line": 60,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言了明细页农户姓名为张农场，但未与列表所选行或种子单据进行比对，无法确认一致性。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 66,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 74,
+          "role": "state_read"
+        },
+        {
+          "start_line": 75,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言了明细页净重为18560.00，并验证净重等于毛重减皮重，但未与列表所选行或种子单据的净重值进行比对，无法确认一致性。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3973.83,
+    "input_tokens": 5635,
+    "cached_input_tokens": 1408,
+    "output_tokens": 2528,
+    "reasoning_output_tokens": 0
+  }
+}

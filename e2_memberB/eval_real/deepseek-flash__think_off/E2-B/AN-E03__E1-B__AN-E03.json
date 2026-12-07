@@ -1,0 +1,98 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-B__AN-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "以 depot_admin 打开员工管理页并点击新增员工，验证对话框及姓名/手机号/岗位字段可见，收储点禁用且预填为东昌府区运河粮库，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 30,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "填写 11 位手机号 13900000007、真实姓名并选择现场岗位，回填校验后点击确定并断言对话框关闭，操作完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "保存后断言列表出现该手机号行且含姓名，刷新后再次断言该行仍存在，验证持久化。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按手机号搜索后断言结果仅 1 行，并逐列校验姓名、手机号、岗位、收储点四列内容准确展示。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 59,
+          "end_line": 61,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "额外断言其他干扰员工记录不出现，保证搜索结果对象正确，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2079.58,
+    "input_tokens": 4304,
+    "cached_input_tokens": 2944,
+    "output_tokens": 515,
+    "reasoning_output_tokens": 0
+  }
+}

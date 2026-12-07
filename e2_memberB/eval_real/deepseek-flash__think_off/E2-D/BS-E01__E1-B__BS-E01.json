@@ -1,0 +1,133 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-B__BS-E01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3：正确打开 Page Template 页面并断言标题与描述可见，满足需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F4/F5/F6/F7：在评论操作前完整采集初始评论树（text+depth），基线时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F8/F9/F10/F11：正确填写并保存目标评论，且保存后断言其可见。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F12/F14/F15：刷新后读取计数并精确断言新增 1 条，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 59,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 63,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F16/F17/F18/F19/F20/F21：刷新后重建评论树，精确断言目标评论恰好 1 条且剩余树与初始树深等，完整覆盖保留/不重复/不丢失要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6406.96,
+    "input_tokens": 6579,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1720,
+    "reasoning_output_tokens": 0
+  }
+}

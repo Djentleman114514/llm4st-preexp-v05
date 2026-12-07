@@ -1,0 +1,82 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C__BS-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "登录后打开仪表盘并确认 Recent Activity 区块及其标题可见，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 27,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "遍历采集全部活动条目的相对时间文本，并断言非空且数量一致，完整读取了全部活动条目。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "通过 Set 去重后断言至少存在 2 个可区分的时间取值，满足“至少两条可区分时间活动”的要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按页面显示精度解析相对时间并逐对比较相邻条目，使用 toBeLessThanOrEqual 允许相邻条目时间相同，正确验证了从新到旧的排序。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1538.91,
+    "input_tokens": 3455,
+    "cached_input_tokens": 2432,
+    "output_tokens": 403,
+    "reasoning_output_tokens": 0
+  }
+}

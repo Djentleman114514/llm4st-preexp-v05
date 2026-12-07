@@ -1,0 +1,82 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C-noDep__AN-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击新增员工按钮并断言弹窗可见，同时校验姓名、手机号输入框可见及收储点只读展示，符合打开新增弹窗的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 35,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "填写 11 位手机号与真实姓名，选择现场岗位并点击确定，随后断言弹窗关闭，完整实现新增员工操作。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 52,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后按手机号搜索，断言结果仅一行且包含该手机号，验证新员工持久存在。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "逐列断言姓名、手机号、岗位“现场”与所属收储点“东昌府区运河粮库”，字段展示校验完整准确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1639.94,
+    "input_tokens": 3987,
+    "cached_input_tokens": 2944,
+    "output_tokens": 351,
+    "reasoning_output_tokens": 0
+  }
+}

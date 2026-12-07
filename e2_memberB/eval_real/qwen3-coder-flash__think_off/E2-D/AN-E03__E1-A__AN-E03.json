@@ -1,0 +1,266 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-A__AN-E03",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了新增员工的所有操作步骤与验证点，包括姓名、手机号、岗位、收储点等字段的填写与确认，并在提交后验证了对话框关闭及页面数据更新。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "action"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 71,
+          "role": "assertion"
+        },
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 75,
+          "end_line": 75,
+          "role": "action"
+        },
+        {
+          "start_line": 76,
+          "end_line": 76,
+          "role": "state_read"
+        },
+        {
+          "start_line": 77,
+          "end_line": 77,
+          "role": "assertion"
+        },
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 80,
+          "end_line": 80,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        },
+        {
+          "start_line": 82,
+          "end_line": 82,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了刷新页面后验证持久化数据以及通过手机号搜索并验证员工信息的全过程，确保了数据的一致性和准确性。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 83,
+          "end_line": 83,
+          "role": "assertion"
+        },
+        {
+          "start_line": 84,
+          "end_line": 84,
+          "role": "assertion"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 88,
+          "end_line": 88,
+          "role": "action"
+        },
+        {
+          "start_line": 89,
+          "end_line": 89,
+          "role": "assertion"
+        },
+        {
+          "start_line": 90,
+          "end_line": 90,
+          "role": "assertion"
+        },
+        {
+          "start_line": 91,
+          "end_line": 91,
+          "role": "assertion"
+        },
+        {
+          "start_line": 92,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 93,
+          "end_line": 93,
+          "role": "assertion"
+        },
+        {
+          "start_line": 94,
+          "end_line": 94,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整验证了原有列表顺序不变性与干扰项排除，通过重置功能恢复初始状态，并确认了其他员工数据未受影响。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 42154.28,
+    "input_tokens": 15215,
+    "cached_input_tokens": 0,
+    "output_tokens": 3281,
+    "reasoning_output_tokens": 0
+  }
+}

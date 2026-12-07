@@ -1,0 +1,118 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-B__AN-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 3,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "以 depot_admin 会话打开 /#/booking/order，校验 URL、标题及查询表单（输入框、查询/重置按钮、表头）可见，符合登录进入承运单管理页的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按目标车牌 鲁P12345 填入查询框并点击查询，断言结果计数为“共 1 条”，实现了按车牌精准查询。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言结果行数为 1，行内车牌单元格为 鲁P12345、农户单元格为 张农场，并单独校验车牌列仅 1 个且等于目标车牌，满足精准呈现且不混入其他车牌的意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 49,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击承运单号 V05-E02-0001 进入明细页，断言 URL 为 /#/booking/order/1 且单号与状态可见，完成进入明细页的意图。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 80,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在明细页当事人区块断言车牌号 鲁P12345、农户姓名 张农场，与列表一致；作业记录区块断言净重（kg）为 18560.00，并额外校验净重=毛重-皮重，满足明细页与列表及种子单据一致的意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2401.92,
+    "input_tokens": 4385,
+    "cached_input_tokens": 2944,
+    "output_tokens": 679,
+    "reasoning_output_tokens": 0
+  }
+}

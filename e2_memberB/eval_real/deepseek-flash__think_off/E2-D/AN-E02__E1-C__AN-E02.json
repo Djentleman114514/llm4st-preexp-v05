@@ -1,0 +1,111 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C__AN-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F7，登录会话、查询控件与列表列头基线核查完整，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F8-F20，查询、行数精确断言、目标行车牌/农户精确断言与全列车牌逐项精确比对均齐备，无混入其他车牌风险。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F21-F30，明细页导航、车牌/农户/净重精确断言完整，净重使用精确文本相等断言，无弱化。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5333.63,
+    "input_tokens": 7837,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1598,
+    "reasoning_output_tokens": 0
+  }
+}

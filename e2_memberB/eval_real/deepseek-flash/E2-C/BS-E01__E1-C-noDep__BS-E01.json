@@ -1,0 +1,152 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-C-noDep__BS-E01",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段通过 openSession 导航至 /books/book/page/page-template，并断言一级标题「Page Template」可见；但未断言 URL 与评论区域存在/可交互，故仅部分覆盖。 | 片段仅断言了标题为「Page Template」的 h1 可见，未涉及 URL 或评论区域可见性，无法完整覆盖 U1。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位 .comment 节点、统计初始数量并初始化 initialTexts 数组，但未展示实际采集文本与层级结构的逻辑，无法确认完整快照。 | 片段通过循环收集初始评论文本，但仅收集文本，未体现层级关系，且片段内无断言验证快照完整性。 | 片段中读取了刷新后的评论节点文本（afterTexts），但未展示初始评论树快照的获取过程，无法确认初始基准。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位评论框、填入目标文本并点击保存按钮，但片段内未断言提交成功或新评论文本严格等于目标文本。 | 片段通过过滤文本并断言恰好存在一条包含目标文本的评论，但未展示评论提交动作，且使用 includes 而非严格相等，证据不完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅执行页面刷新，未包含刷新后评论树对比或新增评论数量验证的任何断言。 | 片段读取了刷新后的评论节点数量并断言等于初始数量加一，但未验证原有评论节点完整保留、无重复丢失，也未验证新增评论文本严格等于目标文本，证据不完整。 | 片段读取刷新后评论文本，断言恰好新增一条包含目标文本的评论（数量为1），并断言移除该评论后的剩余文本与初始文本完全相等，满足新增数量为1且原有评论保留的检查。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3845.12,
+    "input_tokens": 4369,
+    "cached_input_tokens": 1664,
+    "output_tokens": 2002,
+    "reasoning_output_tokens": 0
+  }
+}

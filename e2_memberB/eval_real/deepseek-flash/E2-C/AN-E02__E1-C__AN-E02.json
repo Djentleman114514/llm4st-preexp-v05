@@ -1,0 +1,172 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C__AN-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.625,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含进入承运单管理页、定位查询输入框并填入目标车牌号的动作，但未执行查询点击，也未对查询结果列表进行任何断言，无法验证结果仅包含该车牌记录。 | 片段读取目标行第4列并断言其文本为鲁P12345，同时遍历所有行的第4列文本并逐一断言等于鲁P12345，覆盖了查询结果列表仅呈现目标车牌记录的要求。 | 片段执行了查询点击，并断言结果共1条、行数为1，且首行车牌号为鲁P12345，满足仅呈现目标车牌记录的核心检查；但未显式断言所有行车牌均等于目标车牌（仅单行场景下等价）。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅断言列表存在“车牌号”和“农户”列头，未对任何记录的车牌号或农户姓名内容进行断言，无法验证每条记录精准展示对应信息。 | 片段仅验证了车牌号一致，未对农户姓名进行任何读取或断言，缺少农户姓名非空且与种子单据一致的检查。 | 片段断言首行车牌号为鲁P12345、农户姓名为张农场，覆盖了列表记录展示车牌与农户姓名的检查；但未与种子单据中的农户姓名做显式比对（仅硬编码期望值）。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段点击进入明细页并断言URL及单号可见，但未验证明细页的车牌号与农户姓名是否与列表一致。 | 片段在明细页当事人卡片中断言车牌号“鲁P12345”和农户姓名“张农场”可见，但未与列表对应记录进行一致性比对，仅能证明明细页展示了这两个值。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 53,
+          "role": "state_read"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "state_read"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段在明细页作业记录中定位净重（kg）行并断言其值为“18560.00”，但未与列表记录或种子单据中的净重数值进行比对，仅能证明明细页展示了该数值。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3381.68,
+    "input_tokens": 4932,
+    "cached_input_tokens": 1408,
+    "output_tokens": 2172,
+    "reasoning_output_tokens": 0
+  }
+}

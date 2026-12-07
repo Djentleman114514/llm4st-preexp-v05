@@ -1,0 +1,117 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-B__BS-E03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F4，正确打开并确认 Admin 个人主页，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5-F13，正确读取并解析 Pages 统计数字，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 52,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F14-F24，正确执行页面查询并读取结果总数与条目数，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 58,
+          "role": "state_read"
+        },
+        {
+          "start_line": 61,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F25-F30，使用严格相等断言验证 Pages 统计数字与实际页面条目总数一致，时序正确，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5510.84,
+    "input_tokens": 7129,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1523,
+    "reasoning_output_tokens": 0
+  }
+}

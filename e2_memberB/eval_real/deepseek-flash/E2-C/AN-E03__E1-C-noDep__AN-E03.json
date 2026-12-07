@@ -1,0 +1,198 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C-noDep__AN-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅通过 openSession 打开 /#/personnel/staff 页面，未断言页面标题或员工管理界面元素可见。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中出现了 dialog 内的手机号输入框可见性断言及收储点输入框断言，暗示弹窗已打开，但未直接断言新增员工表单/弹窗出现或包含手机号、真实姓名、岗位等输入项。 | 点击新增员工按钮后，断言新增员工对话框及标题可见，并定位到姓名、手机号输入框且断言姓名输入框可见。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了填写姓名、手机号、选择岗位并点击确定保存的动作，但未包含保存成功提示或表单关闭的断言。 | 片段定义了手机号和姓名并定位输入框，但未执行填写、选择岗位或保存操作，也无保存成功断言。 | 片段仅包含 dialog 隐藏的断言，可间接对应保存后表单关闭，但未展示填写手机号、姓名、选择岗位及保存成功提示的完整证据。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了搜索结果第一行并断言包含新手机号，暗示搜索后记录存在，但未展示刷新页面或搜索动作本身，证据不完整。 | 片段执行了刷新页面、按手机号搜索，并断言结果行数为 1，覆盖刷新后按手机号检索到新员工记录的核心验证。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 55,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言了目标行包含新手机号，并逐列验证真实姓名、手机号、岗位为“现场”、所属收储点为“东昌府区运河粮库”，覆盖了手机号、姓名、岗位和收储点的准确性检查。 | 片段仅断言表格中手机号可见及搜索结果行数为 1，未断言真实姓名、岗位、所属收储点与填写值一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4072.7,
+    "input_tokens": 5285,
+    "cached_input_tokens": 2432,
+    "output_tokens": 2519,
+    "reasoning_output_tokens": 0
+  }
+}

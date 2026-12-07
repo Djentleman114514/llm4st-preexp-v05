@@ -1,0 +1,136 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 62,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段确认了页面加载后存在#recent-activity元素，并且其中包含标题'Recent Activity'，满足U1对页面加载和活动区域显示的要求。 | 片段读取了活动条目并断言其数量为6，符合U1中关于页面加载及活动条目存在的预期。 | 片段中对活动条目进行了时间排序验证，但未直接检查页面是否成功加载并显示「Recent Activity」区域。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段未涉及对活动条目具体内容或时间标识的检查，因此无法验证是否包含至少两个不同时间标识的条目。 | 片段提取了活动条目的时间文本等信息，但未对时间差异进行断言或比较，无法确认是否至少存在两个不同时间标识的条目。 | 片段通过遍历活动条目确保每个条目有时间文本，并使用Set去重后验证不同时间数量不少于2，满足U2要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段未对活动条目的排序进行验证，因此无法确认其是否按从新到旧的顺序排列。 | 片段提取了活动条目及其时间信息，但未对条目顺序进行排序验证或比较，无法确认是否按从新到旧排列。 | 片段定义了时间排序函数rankOf，但未实际应用此函数来验证活动条目的顺序是否正确，因此无法确认U3是否被满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9477.57,
+    "input_tokens": 4191,
+    "cached_input_tokens": 1024,
+    "output_tokens": 1702,
+    "reasoning_output_tokens": 0
+  }
+}

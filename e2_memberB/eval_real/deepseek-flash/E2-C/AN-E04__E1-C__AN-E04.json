@@ -1,0 +1,218 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C__AN-E04",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段以 depot_admin 打开每日放号页并读取 D2 行线上/现场配额初始值，但未显式断言角色为 depot_admin，且读取值仅用于后续比对，本片段内无配额数值断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 54,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 68,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 50,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含下午现场配额填写、两个时段各字段的断言以及点击确定并断言弹窗关闭，但未展示 D3 最大车辆配额 11 的录入/断言，也未展示上午线上/现场配额填写动作，证据不完整。 | 片段展示了填写 D3 日期、最大配额 11 并断言其值、断言两个时间段行、填写上午与下午时段及配额的部分动作，但未包含保存操作及保存成功/无校验错误的断言，也未展示下午现场配额填写，证据不完整。 | 片段点击「设置放号」并断言弹窗可见，开始选择放号日期，但未填写最大车辆配额、时间段及保存，本片段内无相关断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 78,
+          "end_line": 79,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 82,
+          "end_line": 83,
+          "role": "state_read"
+        },
+        {
+          "start_line": 83,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取 D3 线上配额并断言严格等于 '0 / 8'，读取现场配额并断言严格等于 '0 / 3'，符合 U3 要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 86,
+          "end_line": 87,
+          "role": "state_read"
+        },
+        {
+          "start_line": 87,
+          "end_line": 87,
+          "role": "assertion"
+        },
+        {
+          "start_line": 90,
+          "end_line": 91,
+          "role": "state_read"
+        },
+        {
+          "start_line": 91,
+          "end_line": 91,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取 D3 时间段并断言严格等于 '2 / 2 段启用'，读取最大配额并断言严格等于 '11'，符合 U4 要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 94,
+          "end_line": 95,
+          "role": "state_read"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        },
+        {
+          "start_line": 96,
+          "end_line": 97,
+          "role": "state_read"
+        },
+        {
+          "start_line": 98,
+          "end_line": 99,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定位 D2 行并断言其线上、现场配额分别严格等于初始值 d2OnlineInit 和 d2OnsiteInit，符合 U5 要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4179.16,
+    "input_tokens": 6945,
+    "cached_input_tokens": 2048,
+    "output_tokens": 2650,
+    "reasoning_output_tokens": 0
+  }
+}

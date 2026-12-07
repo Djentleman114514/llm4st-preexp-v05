@@ -1,0 +1,122 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 28,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：打开会话、定位 Recent Activity 卡片、断言标题可见、读取全部 6 条条目的相对时间与链接文本。无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：distinctTimes.size >= 2 断言存在，精确对应「至少两条可区分时间」。无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：rankOf 粒度映射 + 相邻单调不减断言，允许相同相邻条目。无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 62,
+          "role": "state_read"
+        },
+        {
+          "start_line": 64,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：expected 列表与逐条 fullText/linkTexts 断言，目标对象与动作文本匹配页面上下文。无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5684.74,
+    "input_tokens": 5694,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1463,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C__BS-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 27,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5/F6/F8/F9/F10：正确打开 admin 会话首页，定位 Recent Activity 区域并断言可见，遍历全部 .activity-list-item 读取 small 相对时间文本，且断言读取数量等于条目总数。无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F8/F11/F12：用 Set 去重 timeTexts 并断言 distinctTimes.size >= 2，满足「至少两条可区分时间」要求。无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F13/F14/F15/F16：将相对时间解析为毫秒 age，逐对断言 ages[i-1] <= ages[i]，实现从新到旧且允许相同时间的相邻条目。虽 F16 被标记为 unasserted_action_group，但其中包含 expect(...).toBeLessThanOrEqual(...) 断言，语义完整。无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5748.58,
+    "input_tokens": 5829,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1413,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C__AN-E05",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段定位到D1日期行并验证了其初始状态，包括当日最大车辆配额、线上和现场合计数等关键信息，完全满足U1的预期检查要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中尝试修改线上配额并点击确定，随后验证了对话框可见及消息提示可见，符合U2中保存被拒绝且有提示的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "action"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中将线上配额调整为合法值8（通过fill操作），并点击确定后验证了对话框隐藏，表明保存成功，符合U3要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "action"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "assertion"
+        },
+        {
+          "start_line": 65,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "state_read"
+        },
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段通过reload()刷新页面后，验证了D1和D2两个日期的配额状态，符合U4中关于D1线上配额为8、现场配额为2，以及D2配额保持初始值的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 15849.85,
+    "input_tokens": 5753,
+    "cached_input_tokens": 2560,
+    "output_tokens": 2216,
+    "reasoning_output_tokens": 0
+  }
+}

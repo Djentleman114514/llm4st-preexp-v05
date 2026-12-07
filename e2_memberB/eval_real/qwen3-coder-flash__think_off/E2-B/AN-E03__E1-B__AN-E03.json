@@ -1,0 +1,98 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-B__AN-E03",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 62,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：以库点管理员登录进入员工管理页，点击新增员工，填写新的 11 位手机号、真实姓名并选择现场岗位后保存。脚本通过打开对话框、填写表单、点击确定完成新增操作，符合需求描述。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 37,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证新员工在保存后立即展示在表格中。脚本通过定位表格行并校验手机号和姓名存在性，确认新增员工已成功显示，满足要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：刷新页面后验证新员工持久存在。脚本使用 reload 方法刷新页面，并重新查找该员工记录，确保其依然可见，符合预期。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 51,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：按该手机号搜索，验证新员工持久存在、手机号、真实姓名、所选岗位与所属收储点均准确展示。脚本通过输入手机号并点击查询按钮进行搜索，然后校验结果行中的各项内容，完全覆盖需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：校验四列内容与干扰记录不出现。脚本通过定位目标行的各单元格并逐一校验其文本内容，同时排除其他干扰项，确保信息准确性，满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9293.17,
+    "input_tokens": 4723,
+    "cached_input_tokens": 768,
+    "output_tokens": 702,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-A__BS-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 12,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本验证了仪表盘加载（标题、Recent Activity 区域与标题可见），满足登录后进入仪表盘并定位 Recent Activity 的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 31,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本精确定位 created page + Page Template 的活动条目（count==1），读取并断言操作者 Admin 与时间戳 '20 hours ago' 作为基准 A/T，符合记录操作用户与时间戳的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击 Page Template 链接跳转并校验 URL/标题/一级标题，随后展开 Details 面板并断言可见，符合打开页面查看 Details 的意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本读取 Details 中创建者与创建时间，并分别与基准 A、T 做精确相等断言（toBe），完整实现一致性验证意图，无弱化或对象错配。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1836.38,
+    "input_tokens": 3450,
+    "cached_input_tokens": 640,
+    "output_tokens": 448,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-C-noDep__BS-E03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F3/F4/F5/F7 读取 Pages 统计并解析为 pagesCount，F6/F8/F9 提供解析有效性断言。基线读取在导航到搜索页之前完成，时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F10 搜索导航、F11-F14 解析 total results、F15-F16 统计页面条目数，目标对象与过滤条件精确匹配，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 由 F18 的 expect(pagesCount).toBe(itemCount) 提供严格相等断言，F17 补充 totalResults 与 itemCount 一致性校验。断言强度为严格相等，目标对象与基线/后态时序均正确，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5276.55,
+    "input_tokens": 5912,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1289,
+    "reasoning_output_tokens": 0
+  }
+}

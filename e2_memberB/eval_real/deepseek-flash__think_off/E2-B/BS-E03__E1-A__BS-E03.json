@@ -1,0 +1,92 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-A__BS-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "登录后打开 /user/admin 并断言标题为 Admin | BookStack，个人主页加载意图已满足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 26,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在 Created Content 区域定位 Pages 统计项并解析出整数 N，读取统计数字意图已满足。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 49,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "通过搜索 {created_by:admin} {type:page} 查询该用户创建的全部页面，并读取结果总数 M，查询实际页面列表意图已满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "统计实际渲染页面条目数 K，并断言 N 严格等于 K（expect(N).toBe(K)），严格相等意图已满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1908.39,
+    "input_tokens": 3437,
+    "cached_input_tokens": 640,
+    "output_tokens": 444,
+    "reasoning_output_tokens": 0
+  }
+}

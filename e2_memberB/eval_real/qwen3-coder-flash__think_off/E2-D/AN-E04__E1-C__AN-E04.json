@@ -1,0 +1,197 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C__AN-E04",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 14,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "成功命中记录D2初始配额所需的所有片段，包括获取页面、读取表格行、读取日期和配额信息，并进行了正则表达式验证。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 54,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 68,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "成功执行了设置放号的所有操作，包括日期选择、配额填写、时间段配置及保存，所有输入值均通过精确断言验证。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 75,
+          "role": "state_read"
+        },
+        {
+          "start_line": 78,
+          "end_line": 79,
+          "role": "state_read"
+        },
+        {
+          "start_line": 82,
+          "end_line": 83,
+          "role": "state_read"
+        },
+        {
+          "start_line": 86,
+          "end_line": 87,
+          "role": "state_read"
+        },
+        {
+          "start_line": 90,
+          "end_line": 91,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 83,
+          "end_line": 83,
+          "role": "assertion"
+        },
+        {
+          "start_line": 87,
+          "end_line": 87,
+          "role": "assertion"
+        },
+        {
+          "start_line": 91,
+          "end_line": 91,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "成功刷新页面并验证D3的配额信息，包括线上配额（8）、现场配额（3）、时间段（2/2）、最大配额（11），所有断言均为严格相等。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 94,
+          "end_line": 95,
+          "role": "state_read"
+        },
+        {
+          "start_line": 96,
+          "end_line": 99,
+          "role": "state_read"
+        },
+        {
+          "start_line": 98,
+          "end_line": 99,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "D2行在刷新后仍然存在，其线上和现场配额与初始值保持一致，验证了配额未被意外修改。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 41380.34,
+    "input_tokens": 13593,
+    "cached_input_tokens": 1792,
+    "output_tokens": 2552,
+    "reasoning_output_tokens": 0
+  }
+}

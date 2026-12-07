@@ -1,0 +1,152 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中所有 D2 初始值读取与验证片段，包括日期、线上/现场配额及其格式匹配断言。时序和目标对象均准确无误。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 59,
+          "end_line": 69,
+          "role": "state_read"
+        },
+        {
+          "start_line": 72,
+          "end_line": 73,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中所有设置放号操作片段，包括日期选择、配额填写、时间段配置及最终保存确认。所有断言均精确匹配目标实体，时序合理。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 76,
+          "end_line": 77,
+          "role": "action"
+        },
+        {
+          "start_line": 80,
+          "end_line": 89,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 89,
+          "role": "assertion"
+        },
+        {
+          "start_line": 92,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中刷新后 D3 验证片段，包括配额、时间段和最大配额的精确断言。时序和目标对象均符合需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 98,
+          "end_line": 101,
+          "role": "state_read"
+        },
+        {
+          "start_line": 100,
+          "end_line": 101,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中 D2 刷新后值验证片段，确保其线上/现场配额未变。断言精确匹配目标对象，时序合理。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 27707.69,
+    "input_tokens": 14250,
+    "cached_input_tokens": 1792,
+    "output_tokens": 2294,
+    "reasoning_output_tokens": 0
+  }
+}

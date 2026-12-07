@@ -1,0 +1,82 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-B__BS-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 11,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过 openSession 打开 /user/admin，并断言 URL、标题与 Admin 链接可见，正确完成登录后打开个人主页的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本定位 Created Content 区域并提取 Pages 统计数字，解析为整数并断言非空，符合记录 Pages 统计数字的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 58,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本通过搜索框提交 {created_by:admin} {type:page}，断言搜索结果页与总数文案，并统计条目数量，正确查询该用户实际创建的全部页面列表。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本使用 toBe 严格断言 pagesCount 与 totalResults、itemCount 相等，满足严格相等的验证意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1631.44,
+    "input_tokens": 3361,
+    "cached_input_tokens": 2304,
+    "output_tokens": 417,
+    "reasoning_output_tokens": 0
+  }
+}

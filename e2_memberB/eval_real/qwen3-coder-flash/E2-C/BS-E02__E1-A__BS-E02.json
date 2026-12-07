@@ -1,0 +1,188 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-A__BS-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过打开会话、定位活动卡片并验证标题可见性，满足了进入仪表盘并确认「Recent Activity」区域加载的基本要求。 | 片段验证了活动条目数量大于0，表明页面加载并显示了「Recent Activity」区域，满足U1的部分要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "state_read"
+        },
+        {
+          "start_line": 61,
+          "end_line": 63,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段通过检查不同时间文本的数量是否大于等于2来满足U2的要求。 | 片段中获取了活动条目列表，但未对条目数量或时间差异进行验证，因此无法判断是否至少存在两条可区分时间的活动记录。 | 片段通过遍历并比较时间戳（ages数组）来验证是否存在至少两个不同的时间值，满足U2中关于活动记录时间可区分的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 61,
+          "end_line": 63,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中获取了活动条目列表，但没有检查其排序逻辑，因此无法验证活动是否按从新到旧的顺序排列。 | 片段使用循环检查时间戳是否按非递增顺序排列（即从新到旧），直接支持U3中关于活动按时间倒序排列的预期。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 50,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定义了时间单位映射，但未实际验证时间显示格式或值的有效性。 | 片段中获取了活动条目列表，但未涉及时间显示格式或有效性验证，因此无法确认时间显示是否符合精度要求。 | 片段定义了解析相对时间文本的函数parseAge，并假设输入为合法格式，间接支持U4中时间显示格式为相对时间的要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中获取了活动条目列表，但未对条目内容与用户行为的一致性进行验证，因此无法确认活动描述是否与用户操作行为一致。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 13927.05,
+    "input_tokens": 4700,
+    "cached_input_tokens": 1024,
+    "output_tokens": 2609,
+    "reasoning_output_tokens": 0
+  }
+}

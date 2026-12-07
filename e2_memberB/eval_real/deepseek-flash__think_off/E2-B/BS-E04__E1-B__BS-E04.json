@@ -1,0 +1,76 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-B__BS-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在仪表盘 Recent Activity 中定位 created page + Page Template 条目，读取并断言操作用户 Admin 与时间戳 20 hours ago，同时确认 commented on 干扰条目存在，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 53,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击进入 Page Template 页面并验证 URL/标题/标题，随后读取右侧 Details 元数据的创建者与时间戳，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本将 Details 创建者与时间戳分别与仪表盘记录值做精确相等比对，语义强度完整，符合一致性验证需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1457.13,
+    "input_tokens": 3419,
+    "cached_input_tokens": 2432,
+    "output_tokens": 371,
+    "reasoning_output_tokens": 0
+  }
+}

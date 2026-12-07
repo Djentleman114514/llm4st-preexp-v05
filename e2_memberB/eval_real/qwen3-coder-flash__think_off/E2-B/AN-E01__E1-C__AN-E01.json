@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C__AN-E01",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U1要求验证登录被拒绝后页面仍停留在/login且表单可见。脚本通过toHaveURL(/#\\/login/)、toBeVisible()断言标题和输入框可见性，完整覆盖该意图，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U2要求直接访问受保护页面时被路由守卫重定向回/login。脚本通过page.goto('/#/booking/order')后使用toHaveURL(/#\\/login/)及表单项可见性验证，符合预期，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3047.61,
+    "input_tokens": 2286,
+    "cached_input_tokens": 1792,
+    "output_tokens": 306,
+    "reasoning_output_tokens": 0
+  }
+}

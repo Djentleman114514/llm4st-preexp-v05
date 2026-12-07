@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C__AN-E01",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 19,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "需求要求验证停用账号登录被拒绝并给出失败提示。脚本执行了填写与点击登录，并断言仍停留在 /#/login 且表单可见，但完全没有断言任何失败提示（如错误消息/提示文本），遗漏了关键业务结果验证。应补充对登录失败提示（错误消息元素或文本）的可见性/内容断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 25,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本直接导航至 /#/booking/order，随后断言 URL 被重定向回 /#/login 且登录表单可见，完整实现了路由守卫重定向的验证意图，时序正确（先导航后断言）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1726.69,
+    "input_tokens": 2222,
+    "cached_input_tokens": 1664,
+    "output_tokens": 249,
+    "reasoning_output_tokens": 0
+  }
+}

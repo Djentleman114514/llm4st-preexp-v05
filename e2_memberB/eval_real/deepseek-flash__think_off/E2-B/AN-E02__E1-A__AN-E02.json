@@ -1,0 +1,92 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-A__AN-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 37,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "以 depot_admin 登录进入 /#/booking/order，输入目标车牌鲁P12345并点击查询，断言分页总数共1条且结果行数为1，符合按车牌查询承运单的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言结果行车牌号为鲁P12345、农户为张农场，并遍历所有车牌单元格确认仅1条且均为鲁P12345，精准呈现且不混入其他车牌，语义完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击承运单号进入明细页，断言URL、单号V05-E02-0001，并在当事人区块校验车牌号鲁P12345与农户姓名张农场，与列表一致。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 72,
+          "end_line": 86,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在作业记录区块断言净重（kg）为18560.00，并用毛重减皮重交叉校验净重一致，满足净重与种子单据一致的意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1923.91,
+    "input_tokens": 4722,
+    "cached_input_tokens": 640,
+    "output_tokens": 500,
+    "reasoning_output_tokens": 0
+  }
+}

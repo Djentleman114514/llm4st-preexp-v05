@@ -1,0 +1,132 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-A__BS-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开 /user/admin 并断言标题为 'Admin | BookStack'，但未断言 URL 为 http://127.0.0.1:4180/user/admin，也未断言页面可见 'Recent Activity' 区域（仅断言 #recent-user-activity 可见，与预期区域名称不完全对应）。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取了数值 N 并断言其为非负整数，但未展示该数值来自 'Created Content' 中 Pages 统计数字，无法确认对象匹配。 | 片段定位 Pages 统计项并提取数字，但未断言该数值为非负整数，也未明确限定在 'Created Content' 区域内读取。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 53,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了搜索页面操作并验证了搜索页标题及筛选条件，但未展示获取全部页面条目集合或统计条目总数的逻辑。 | 片段通过 .entity-list .entity-list-item.page 定位并 count() 得到页面条目数 K，属于统计实际页面条目总数的动作，但该片段内未展示该集合是否确为该用户创建的全部页面，也无独立断言确认计数明确性。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含 expect(K).toBe(M) 与 expect(N).toBe(K) 的严格相等断言，涉及页面条目数与统计数字的比较，但 M、N 的来源未在本片段中展示，无法确认其即为 'Created Content' 中 Pages 统计数字，故证据不足。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3244.86,
+    "input_tokens": 4601,
+    "cached_input_tokens": 512,
+    "output_tokens": 1856,
+    "reasoning_output_tokens": 0
+  }
+}

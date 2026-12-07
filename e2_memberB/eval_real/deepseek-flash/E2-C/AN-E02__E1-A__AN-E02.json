@@ -1,0 +1,137 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-A__AN-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8125,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 91,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 93,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了按车牌号查询并断言分页总数为1条，但未断言结果列表中所有记录的车牌号均等于目标车牌号，缺少核心校验。 | 片段读取列表行并断言仅1条记录，且遍历所有车牌单元格断言均等于目标车牌“鲁P12345”，满足查询结果仅呈现目标车牌记录的要求。 | 片段包含返回列表后查询框值为鲁P12345、分页总数共1条、列表仅1行且该行车牌为鲁P12345的断言，但未展示执行查询动作，且仅验证单条记录，无法完整覆盖“所有记录车牌均等于目标车牌”的查询结果验证。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 96,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言首行车牌号为“鲁P12345”、农户姓名为“张农场”，与目标车牌及种子单据农户姓名一致，但仅覆盖单条记录，未验证所有记录。 | 片段断言返回列表后唯一记录的车牌为鲁P12345、农户姓名为张农场，但未与种子单据中该车牌的农户姓名进行比对，且仅覆盖单条记录。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 64,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段在明细页断言农户姓名为“张农场”、车牌号为“鲁P12345”，但未与列表记录比对，仅局部满足明细页展示要求。 | 片段仅执行点击进入明细页的动作，未包含明细页车牌号与农户姓名的断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 79,
+          "end_line": 83,
+          "role": "state_read"
+        },
+        {
+          "start_line": 84,
+          "end_line": 86,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段读取了毛重和皮重文本，但未计算净重，也未断言净重与列表或种子单据一致。 | 片段读取明细页净重单元格并断言其文本为18560.00，同时校验毛重减皮重约等于18560.00，但未与列表记录净重及种子单据净重进行三方比对，且未显式验证单位kg。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3545.16,
+    "input_tokens": 5798,
+    "cached_input_tokens": 512,
+    "output_tokens": 1976,
+    "reasoning_output_tokens": 0
+  }
+}

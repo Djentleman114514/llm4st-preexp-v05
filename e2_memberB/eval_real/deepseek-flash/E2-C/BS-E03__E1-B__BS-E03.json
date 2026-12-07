@@ -1,0 +1,162 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-B__BS-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.625,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段打开 /user/admin，断言 URL 匹配 /user/admin$、标题为 'Admin | BookStack'，并断言存在可见的 'Admin' 链接；虽未直接断言 'Recent Activity' 标题，但已覆盖核心加载与内容确认。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了 #recent-user-activity 和 Pages 统计元素并断言其可见，但未读取或断言具体的 Pages 统计数字值。 | 片段读取了 pagesStat 的文本并提取数字，断言匹配非空且为整数，但未展示该元素位于「Created Content」区域，也未验证其代表用户创建的页面总数。 | 片段中出现 pagesCount 变量并在断言中使用，但未展示其从「Created Content」区域读取的过程，无法确认该数字来源正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 57,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段通过搜索结果列表 .entity-list .entity-list-item 统计条目数，可视为获取页面条目总数的一种方式，但未展示该列表是否限定为当前用户创建的全部页面，且片段内无最终断言。 | 片段执行了搜索 {created_by:admin} {type:page} 并提交，但未展示搜索结果列表的读取或条目总数 M 的统计。 | 片段读取了页面条目列表并计数（pageItemCount），但未展示获取全部页面列表的完整过程，且 itemCount 来源未展示。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含 pagesCount 与 totalResults、itemCount 的严格相等断言（toBe），符合比较统计数字与条目总数严格相等的意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3785.68,
+    "input_tokens": 4742,
+    "cached_input_tokens": 1152,
+    "output_tokens": 2190,
+    "reasoning_output_tokens": 0
+  }
+}
