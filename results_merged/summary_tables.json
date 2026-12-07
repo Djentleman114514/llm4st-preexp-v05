@@ -158,20 +158,30 @@
     }
   },
   "E1_2_downstream_generation": {
-    "scope": "10 eval tasks x 4 E1 groups = 40 scripts (24 AiNong replayed, 16 BookStack replay_clean_pass=null due to missing bookstack_reset on Member A host)",
+    "scope": "40 generated scripts (10 eval tasks x 4 E1 groups): 24 evaluable AiNong scripts (6 passed, 18 failed) + 16 BookStack scripts unreplayable due to environment reset failure (bash shared/bookstack_reset.sh on Member A host, replay_clean_pass=null)",
+    "generated": 40,
     "gsr": "40/40",
-    "rounds_clean_pass": {
+    "evaluable_replay": 24,
+    "unreplayable_env_blocked": 16,
+    "passed": 6,
+    "effective_replay_pass_rate": "6/24 (25.0%)",
+    "effective_replay_pass_by_group": {
+      "E1-A": "2/6",
+      "E1-B": "1/6",
+      "E1-C-noDep": "2/6",
+      "E1-C": "1/6"
+    },
+    "batch_output_pass_ratio_rounds": {
       "round1": "1/40",
       "round2": "2/40",
-      "round3": "6/40"
+      "round3": "6/40 (15.0%)"
     },
-    "round3_by_group": {
+    "batch_output_pass_ratio_round3_by_group": {
       "E1-A": "2/10",
       "E1-B": "1/10",
       "E1-C-noDep": "2/10",
       "E1-C": "1/10"
-    },
-    "round3_ainong_only_pass": "6/24"
+    }
   },
   "E2_controlled_30": {
     "scope": "6 unseen_family eval tasks (BS-E01, BS-E02, AN-E06..E09) x 5 classes = 30 scripts (18 deviation, 12 correct/equiv); 45/45 dev+eval clean replay verified",

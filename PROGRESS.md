@@ -41,9 +41,9 @@
 - **最近更新**：2026-12-07 10:58（完成 E2 真实集 40 份双模型评测、合入 `origin/exp/member-c-e3@88acd6d`、全量自动化快检与 `results_merged/` 总汇总）
 - [x] **Phase 1（速通 30 份）**：构造并活环境回放验收 30 份 `eval` + 15 份 `dev` 受控变异与等价样本（45/45 Playwright 独立回放通过，0 提示命名，0 越界；扩充至 60 份留作可选加厚项）
 - [x] **Phase 1**：开发并封版 `E2-A / E2-B / E2-C / E2-D`（6 个核心评价文件与 `FROZEN_CONFIG.json` SHA-256 逐字节一致，100% 通过 `evaluator_output.schema.json`）
-- [x] **Phase 1**：跑完受控集 30 份双模型对照（`deepseek-flash` `E2-D` Micro/Macro F1 = **1.000**、无冒烟 4 题子集 **1.000**、`±3` 行定位 **18/18**；`qwen3-coder-flash` `E2-D` P=1.000 / R=0.444 / F1=0.615；`metrics_e2.py --strict` 退出码 0）
+- [x] **Phase 1**：跑完受控集 30 份双模型对照（`deepseek-flash` `E2-D` 全量 30 份 Micro/Macro F1 = **1.000**、等价接受 **6/6**、`±3` 行定位 **18/18**；无冒烟 4 题 20 份子集 Micro/Macro F1 = **1.000**、等价接受 **4/4**、`±3` 行定位 **12/12**；`qwen3-coder-flash` `E2-D` 全量 P=1.000 / R=0.444 / F1=0.615；`metrics_e2.py --strict` 退出码 0）
 - [x] **Gate 1 交付**：已推送封版 `e2_memberB/evaluator/`、8 份 `E2-D` E3.1 开工诊断包（`1852aab`）及 80 份 Qwen 候选的 DeepSeek `E2-D` 跨模型评分（`ef98b12`，9/10 题呈现非零组内方差、精准检出 `AN-E09-01`）
-- [x] **Phase 2**：接入 A 的 E1.2 40 份真实脚本集，跑完双模型评测（`e2_memberB/eval_real/`，有效产出 279/280 份 JSON 与 279 行 `run_record.jsonl`，0 Schema 错误；唯一截断失败项 `qwen3-coder-flash / E2-D / E1-A__AN-E04` `finish_reason=length` 如实记录；DeepSeek `E2-D` 在 6 份回放通过脚本中精准检出 `E1-C__AN-E01` 漏断言，0 误报）
+- [x] **Phase 2**：接入 A 的 E1.2 40 份真实脚本集，跑完双模型评测（`e2_memberB/eval_real/`，有效产出 279/280 份 JSON 与 279 行 `run_record.jsonl`，0 Schema 错误；唯一截断失败项 `qwen3-coder-flash / E2-D / E1-A__AN-E04` `finish_reason=length` 如实记录；DeepSeek `E2-D` 判偏 2/40，在 6 份回放通过脚本中标出 1 份且已代码核实为 `E1-C__AN-E01` 漏断言，因真实集无全量人工金标不报误报率与 F1）
 - [ ] **交叉核验**：已完成合并阶段一轮核心数字与代表案例追溯（`results_merged/V0.5_预实验总汇总报告.md`）；独立第二人 20% 盲态人工裁决留作加厚项
 - [x] **收尾**：输出受控集报告（`e2_memberB/reports/e2_controlled_stage2_summary.md`）、真实集报告（`e2_memberB/reports/e2_real_40_summary.md` / `.json`，无金标不报 F1）与三方总汇总（`results_merged/`）
 
