@@ -1,0 +1,237 @@
+{
+  "model": "qwen3-coder-flash",
+  "generation": {
+    "samples_per_task": 8,
+    "temperature": 0.7,
+    "max_tokens": 6000,
+    "thinking": false,
+    "input": "direct_nl_with_page_context"
+  },
+  "generation_tokens": {
+    "prompt_tokens": 532024,
+    "completion_tokens": 46496,
+    "prompt_cache_hit_tokens": 0
+  },
+  "generation_cached_input_tokens": 321792,
+  "evaluations_tokens": {
+    "input_tokens": 549697,
+    "cached_input_tokens": 194816,
+    "output_tokens": 148278
+  },
+  "heldout_replays": 0,
+  "reward_ainong_control": {
+    "AN-E06-control": [
+      {
+        "status": "failed",
+        "duration_ms": 9427,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 33
+      },
+      {
+        "status": "failed",
+        "duration_ms": 9332,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 33
+      }
+    ]
+  },
+  "tasks": {
+    "AN-E04": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 6,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.8219,
+      "e2d_score_pvariance": 2.9e-05,
+      "normal_duration_ms": 100901,
+      "normal_seed_sha256": "42f66a1ea40c659cbb93ebf771f85cbc0077a392b815c97501fb37d83f84f3b8"
+    },
+    "AN-E05": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 1.0,
+      "e2d_score_pvariance": 0.0,
+      "normal_duration_ms": 69371,
+      "normal_seed_sha256": "42f66a1ea40c659cbb93ebf771f85cbc0077a392b815c97501fb37d83f84f3b8"
+    },
+    "AN-E06": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 7,
+      "normal_attempted": 8,
+      "normal_passed": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "reward_attempted": 6,
+      "e2d_scored": 8,
+      "semantic_top_sample": 2,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.9531,
+      "e2d_score_pvariance": 0.015381,
+      "normal_duration_ms": 31415,
+      "normal_seed_sha256": "b86149f8d655c873df9efedf0c0aa0bf3960fc1e26dfc6df1d8402b0a948a879"
+    },
+    "AN-E07": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.7727,
+      "e2d_score_pvariance": 0.018885,
+      "normal_duration_ms": 73597,
+      "normal_seed_sha256": "8f481c404d165cac0cccefdd09e6704db6de5d4f59501c9f00430629719d5862"
+    },
+    "AN-E08": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.93,
+      "e2d_score_pvariance": 0.0049,
+      "normal_duration_ms": 71860,
+      "normal_seed_sha256": "13ce4fc951fb6e111a98dfb563691f9237169d31f05f8474bab3dccf5cca9d18"
+    },
+    "AN-E09": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [
+        1
+      ],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 3,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.9328,
+      "e2d_score_pvariance": 0.007537,
+      "normal_duration_ms": 40609,
+      "normal_seed_sha256": "6d8995e656225913dd5befbf6e7f0791aba8725853d885b65ba0a435b2ecdaa0"
+    },
+    "AN-E11": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.9781,
+      "e2d_score_pvariance": 0.00335,
+      "normal_duration_ms": 68756,
+      "normal_seed_sha256": "20e10efa527bd539a3c0760d2ec5a288f3757e19f12e78079f3228bb9b209431"
+    },
+    "AN-E12": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [
+        3
+      ],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 1,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 1.0,
+      "e2d_score_pvariance": 0.0,
+      "normal_duration_ms": 50394,
+      "normal_seed_sha256": "20e10efa527bd539a3c0760d2ec5a288f3757e19f12e78079f3228bb9b209431"
+    },
+    "AN-E13": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 5,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 6,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.7521,
+      "e2d_score_pvariance": 0.011749,
+      "normal_duration_ms": 61823,
+      "normal_seed_sha256": "20e10efa527bd539a3c0760d2ec5a288f3757e19f12e78079f3228bb9b209431"
+    },
+    "BS-E01": {
+      "references": [
+        "passed",
+        "passed"
+      ],
+      "generated": 8,
+      "unique": 8,
+      "normal_attempted": 8,
+      "normal_passed": [],
+      "reward_attempted": 0,
+      "e2d_scored": 8,
+      "semantic_top_sample": 2,
+      "semantic_top_normal_passed": false,
+      "e2d_score_mean": 0.7417,
+      "e2d_score_pvariance": 0.08604,
+      "normal_duration_ms": 27278,
+      "normal_seed_sha256": null
+    }
+  }
+}

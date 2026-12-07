@@ -1,0 +1,2936 @@
+[
+  {
+    "task_id": "AN-E04",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 1058,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 10958
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "60aedb9df24a721d9743b6bce4c517b1ba97d732b21c7de24cc1b2b79e80805f",
+    "wall_ms": 18016,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 13145,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('option', { name: '2026-12-11' })",
+        "line": 30
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 1130,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 9728
+      },
+      "total_tokens": 11030
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "ae4e097e40daba9593688760ee335606ba5023f21581127c6c92c3ccac3ba441",
+    "wall_ms": 18383,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 13159,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('option', { name: '2026-12-11' })",
+        "line": 33
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.8125,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 895,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 10795
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "56ad5a005754e807706f59eb83fd61e7acb5ba577810c8de52f5f6fe5930e596",
+    "wall_ms": 11087,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12006,
+        "failure": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('text=2026-12-10').locator('..').locator('text=0 /')",
+        "line": 22
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 895,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 10795
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "56ad5a005754e807706f59eb83fd61e7acb5ba577810c8de52f5f6fe5930e596",
+    "wall_ms": 11086,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 11960,
+        "failure": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('text=2026-12-10').locator('..').locator('text=0 /')",
+        "line": 22
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 1081,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 9728
+      },
+      "total_tokens": 10981
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "1fe0ecba8cb874c1a2ab951bc0d8d4c4296ea2b8ee06d19a3922b1415a292dd1",
+    "wall_ms": 17893,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 13182,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('option', { name: '2026-12-11' })",
+        "line": 30
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 1130,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 11030
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "ae4e097e40daba9593688760ee335606ba5023f21581127c6c92c3ccac3ba441",
+    "wall_ms": 18382,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 13244,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('option', { name: '2026-12-11' })",
+        "line": 33
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 1088,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 9728
+      },
+      "total_tokens": 10988
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "84a67d308f938aac321e72d022ff68b9487ef9c181d27ecb85060166efdf4661",
+    "wall_ms": 14603,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12034,
+        "failure": "TimeoutError: locator.innerText: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('text=2026-12-10').locator('..').locator('text=线上号 已用/配额')",
+        "line": 18
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.8125,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E04",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 960,
+      "prompt_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 9728
+      },
+      "total_tokens": 10860
+    },
+    "finish_reason": "stop",
+    "request_sha256": "c772e352ca7ef8058b6238eda0af24955a4276b984329577d93013f93bc6ac35",
+    "script_sha256": "db57945f59b54c6f1708692b9a067d96c15aae929dd5ca3b5c06f7812ba4dd8a",
+    "wall_ms": 10762,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12171,
+        "failure": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('text=2026-12-10').locator('..').locator('text=0 / 5')",
+        "line": 22
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 669,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 11768
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "5f2daccb7c8e53f856c16bc829b4f6ef882041a93193cefa19fcda4f9a96c642",
+    "wall_ms": 8739,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8001,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByRole('row').filter({ hasText: '2026-12-08' })",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 682,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 11781
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "734571abe04e3aff289af4ecc23504a59cdb1accd3b37f75656d0310faa0882e",
+    "wall_ms": 9719,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8963,
+        "failure": "Error: expect(locator).toHaveText(expected) failed",
+        "locator": "Locator:  getByText('线上配额（已用/总量）')",
+        "line": 15
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 575,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 11008
+      },
+      "total_tokens": 11674
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "3d9dae534d22dc14be724d90d15f366cafaf977850de951b3e79cfbf08b83d7c",
+    "wall_ms": 7397,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8028,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByRole('row').filter({ hasText: '2026-12-08' })",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 670,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 11008
+      },
+      "total_tokens": 11769
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "27b76f4545b9746ea23d5e508635a28397329caeb3b7cdf94bc0e924dbeb9c84",
+    "wall_ms": 9212,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8047,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('2026-12-08').first()",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 630,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 11008
+      },
+      "total_tokens": 11729
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "dfd610a103da0a17c71c230afcfcd4c00d265e0eb350d7c6e589a89b84550e7e",
+    "wall_ms": 8201,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8158,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByRole('row').filter({ hasText: '2026-12-08' })",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 643,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 11742
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "f1fa1170a803c24b58afbde4557dcd5eb0ae342fe9fde27ccc23cf547eda8f9d",
+    "wall_ms": 8177,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8036,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByRole('row').filter({ hasText: '2026-12-08' })",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 666,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 11008
+      },
+      "total_tokens": 11765
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "0948985ae11b35462dd924b6d12878ba4e822b225898b2cdb5e0e1762bee5167",
+    "wall_ms": 8530,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8076,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByRole('row', { name: '2026-12-08' })",
+        "line": 8
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E05",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 636,
+      "prompt_tokens": 11099,
+      "prompt_tokens_details": {
+        "cached_tokens": 11008
+      },
+      "total_tokens": 11735
+    },
+    "finish_reason": "stop",
+    "request_sha256": "65d7413ff2fa0134682ccca721a5f99711b49d45664e54a25534dabf77d2f626",
+    "script_sha256": "b68463ca8c5ab9b6b246e460bcee28e34f158ec58453f9d2535355d60be42145",
+    "wall_ms": 7892,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12062,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('tr:has-text(\"2026-12-09\")').locator('button:text(\\'编辑\\')')",
+        "line": 12
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5201
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+    "wall_ms": 7057,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 4131,
+        "failure": "Error: expect(received).not.toContain(expected) // indexOf",
+        "line": 42
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.625,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 4608
+      },
+      "total_tokens": 5201
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+    "wall_ms": 6882,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3968,
+        "failure": "Error: expect(received).not.toContain(expected) // indexOf",
+        "line": 42
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 251,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 4608
+      },
+      "total_tokens": 4995
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "cbf10a6ef467fade4c565e52200bf5a215945c69f2e75939278d61d1b040c419",
+    "wall_ms": 4444,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3690
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 9227,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body-wrapper tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 19
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 536,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5280
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "0ce14b0422e24db7d99715818ec68c0421ccc1cd87397f8478b1730b51399f60",
+    "wall_ms": 6117,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 4599
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 3620,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 25
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 4608
+      },
+      "total_tokens": 4992
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "b1e3e857449c7e6a91389331cbbf629d46f6353f1f3ef1d044342353fa10b9bc",
+    "wall_ms": 3457,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3917
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 9155,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body-wrapper tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 19
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4993
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "c1521663595cfcd908e02797e3db070b49848faedef1e993f18f081c47451483",
+    "wall_ms": 3274,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3798
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 9058,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body-wrapper tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 19
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 471,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 4608
+      },
+      "total_tokens": 5215
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "caa6fcf3e5ddfbe4555ad38bf156017dffc6b92982984ef4a33abaf98878f154",
+    "wall_ms": 5253,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3907
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 3590,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 25
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E06",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 4744,
+      "prompt_tokens_details": {
+        "cached_tokens": 4608
+      },
+      "total_tokens": 5004
+    },
+    "finish_reason": "stop",
+    "request_sha256": "166e38c3bf72dae7f3bbd1f0de5c6b623dfc27001331d76d76c7c673297da52b",
+    "script_sha256": "30adbdd1ecc0fd6a69d49b3ef496c7582ea9afafeb7c126aac52eadb54ba1fa1",
+    "wall_ms": 3965,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3405
+      }
+    ],
+    "reward": [
+      {
+        "status": "failed",
+        "duration_ms": 9023,
+        "failure": "Error: expect(locator).toHaveCount(expected) failed",
+        "locator": "Locator:  locator('.el-table__body-wrapper tbody tr')",
+        "expected_number": 1,
+        "received_number": 2,
+        "line": 19
+      }
+    ],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 750,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 8975
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "3c91dfd6b1148aeab98950cf75b1d1aaf8bec8a3c5ab59b3ae7c27b71189028b",
+    "wall_ms": 9663,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9237,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 11
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 760,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 8192
+      },
+      "total_tokens": 8985
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "51c483b79df6c56fb9d1ae59f014f318dde57092425f594d9a7ea535dee940ae",
+    "wall_ms": 10765,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9098,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 11
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 827,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 9052
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "70eb54dbcef1d2cdf21520f40652c250c6522869172b562de46671edb102850f",
+    "wall_ms": 13393,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9120,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 13
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.625,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 794,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 8192
+      },
+      "total_tokens": 9019
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "e436ff4671e6da802ac1edeed05624b2035d28b837178cf1636e14a08474527b",
+    "wall_ms": 12611,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9091,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 13
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.7,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 891,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 8192
+      },
+      "total_tokens": 9116
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "4bb343b731be112b011a749df71fbb0b0b70ae2735db797133cd38595b48c955",
+    "wall_ms": 13535,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9168,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 13
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.7667,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 763,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 8192
+      },
+      "total_tokens": 8988
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "c621d8267eea42063ae4531adc91b62359ec2e2082d9b8ab9d23ebebc063bf0e",
+    "wall_ms": 10589,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9427,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 11
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.72,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 824,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 9049
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "0740c13838354218215398f7541b9540ee16acfd8e78f6dc8d9675c4f94cad56",
+    "wall_ms": 9291,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9293,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 13
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.72,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E07",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 821,
+      "prompt_tokens": 8225,
+      "prompt_tokens_details": {
+        "cached_tokens": 8192
+      },
+      "total_tokens": 9046
+    },
+    "finish_reason": "stop",
+    "request_sha256": "025a06127f60bf4e880b7998e35e3586209e7a7d5d5830b20821e522af50e9a3",
+    "script_sha256": "7a246c73f9f2b053ae86e10044a528742e2fb3eeef05f288686da10325ee7a27",
+    "wall_ms": 10136,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9163,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('统一社会信用代码必须为18位')",
+        "line": 17
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.65,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 676,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 8863
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "c1b1b69afe426870c595f1875601e52684ccb37d7ef3544778597d92a0ebefc4",
+    "wall_ms": 10343,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 7962,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator: getByText('V05收储点冬季库容维护通知').locator('..').locator('..').getByText('草稿')",
+        "line": 9
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 5
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 715,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 8902
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "7690b153df45c53944e1b05549b708f2a43f48f1d76810f1eb3e06ae9f6e1b97",
+    "wall_ms": 13897,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9408,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: locator('tr').filter({ hasText: 'V05收储点冬季库容维护通知' })",
+        "line": 20
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.86,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 822,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 7936
+      },
+      "total_tokens": 9009
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "387201dee913c0e2dd190eea565fee0216cf6232234ec8af6fbf5663e633544b",
+    "wall_ms": 11069,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9086,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: locator('tr').filter({ hasText: 'V05收储点冬季库容维护通知' })",
+        "line": 20
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.86,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 859,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 9046
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "e6d306c419b65b1f7bf447f18cd402a273a72af2aa97e90d128fdae33396d1e9",
+    "wall_ms": 9454,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9046,
+        "failure": "Error: expect(locator).toHaveText(expected) failed",
+        "locator": "Locator:  locator('.el-table__body tbody tr').first().locator('td:nth-child(5) .el-tag__content')",
+        "line": 23
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 5
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 776,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 8963
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "b3b90492573a7210be04e311084aaabd3f63f18363d8e6029ba73f1d828785f5",
+    "wall_ms": 8317,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9187,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: locator('table tbody tr').filter({ hasText: 'V05收储点冬季库容维护通知' }).locator('td').nth(4)",
+        "line": 23
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 5
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 635,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 7936
+      },
+      "total_tokens": 8822
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "88eb44c3ebae900daa5a2b0f441612184af77879ee3972ac9bd51747b9da1de2",
+    "wall_ms": 7383,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8907,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: getByText('V05收储点冬季库容维护通知').locator('..').locator('..')",
+        "line": 12
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.86,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 682,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 7936
+      },
+      "total_tokens": 8869
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "dd18a3fc6be8fcc62dd3f3bfaee5a8fad15dad1fe2f749589e2c461887192ac3",
+    "wall_ms": 10241,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9135,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: locator('tr').filter({ hasText: 'V05收储点冬季库容维护通知' })",
+        "line": 20
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.86,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E08",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 759,
+      "prompt_tokens": 8187,
+      "prompt_tokens_details": {
+        "cached_tokens": 7936
+      },
+      "total_tokens": 8946
+    },
+    "finish_reason": "stop",
+    "request_sha256": "3b1604439a1b8a0b71dc449db1628bdf135c9d1df22070e576fa1a7268b23e85",
+    "script_sha256": "408a2f378f0fcba17ed6295400e3f921dac0e9b0d645450a33c37b617dea2b63",
+    "wall_ms": 8546,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 9129,
+        "failure": "Error: expect(locator).toContainText(expected) failed",
+        "locator": "Locator: locator('table tbody tr').filter({ hasText: 'V05收储点冬季库容维护通知' }).locator('td').nth(4)",
+        "line": 23
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 5
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 463,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 4758
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+    "wall_ms": 5011,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 3404
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.8125,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 418,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 4713
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "34afd59a68134c3e8dcfb25560204a6d6556ac2cd860137701562d74c3d52048",
+    "wall_ms": 5524,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 1954,
+        "failure": "TypeError: page.getByText(...).closest is not a function",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 421,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "total_tokens": 4716
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "be19b0dd0278b17876d49f594a206dc7703553234733d9c340e2edb682d41064",
+    "wall_ms": 6101,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12486,
+        "failure": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByText('鲁PB0901').locator('..').getByText('排队中')",
+        "line": 10
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 480,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 4775
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "9aed3829fa54edd9c2669215d07c0dcdb2ad76e9df72d2445425d5eab340cabf",
+    "wall_ms": 5091,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12858,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('table.el-table__body tbody tr').first().locator('button:text(\\'叫号\\')')",
+        "line": 21
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 417,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "total_tokens": 4712
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "d31ecf81037af1035f34bc15956ed3febf8a3dee47ef2c476a6526e30d96a266",
+    "wall_ms": 6154,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 2032,
+        "failure": "TypeError: page.getByText(...).closest is not a function",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 483,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "total_tokens": 4778
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "be9d0e04aa5b58e9946be27c079fe78221b21f5f4888a8172ec8560645daf823",
+    "wall_ms": 7086,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 2052,
+        "failure": "TypeError: page.getByText(...).closest is not a function",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 646,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "total_tokens": 4941
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "00138fc7c40686c8d2c5e395e145ee4337afe989df78e0212db4ff1fa5e3f2c1",
+    "wall_ms": 6830,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3803,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 45
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E09",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 481,
+      "prompt_tokens": 4295,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "total_tokens": 4776
+    },
+    "finish_reason": "stop",
+    "request_sha256": "f85044d199540ea2a8bda0f71b8ee77b71dea2ab8a209d9825b029454dd98707",
+    "script_sha256": "7932d35e33a1b8f0c73a5f87a17e88f3c6fad2b77286386dff73e5678210e968",
+    "wall_ms": 6723,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 2020,
+        "failure": "TypeError: page.getByText(...).closest is not a function",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 335,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 3929
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "ffc09ba809569766085b072df7724c508522263cd33dd46fbf252fda9812a98a",
+    "wall_ms": 5013,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8082,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('陆明远')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 3935
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "934ba5b2ae57048f4fb12aed4b820790d56edecb37ea6c702ddfbc6cea982008",
+    "wall_ms": 4826,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8463,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('蒋文博')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 335,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "total_tokens": 3929
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "b876da598bf1620970abf1ef6a48d7afe22ee426a822f52be053ae4551a813bb",
+    "wall_ms": 5337,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8224,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('陆明远')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "total_tokens": 3935
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "66136c70b3ffea6b53c8bd53acfb841ee3086bb8d23066829a4e114e374f5272",
+    "wall_ms": 4376,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8069,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('蒋文博')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 334,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "total_tokens": 3928
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "4f6bdfa709cdeeb0a99108ef99321c30eddad377e207944920790302bd908948",
+    "wall_ms": 4258,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 8014,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('陆明远')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 346,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3940
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "c50fe054abbd84b64022946e24c70444aa35b0404cd820641b0305a28c9c9ca9",
+    "wall_ms": 4818,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 7922,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('蒋文博')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 374,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "total_tokens": 3968
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "1a64d6608c77fe57c416b32d652a68f0ed6cfa898f70b10278d6c9d7f78200ab",
+    "wall_ms": 4921,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12012,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('tab', { name: '预约限制' })",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E11",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 357,
+      "prompt_tokens": 3594,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "total_tokens": 3951
+    },
+    "finish_reason": "stop",
+    "request_sha256": "34bbc92c582bbac32a95a40b491fbd1e76c77501bb57d3ac36f8f972172aae6d",
+    "script_sha256": "797132c5770240198bf632bc789044aa831173fc372ee88a9ef562e8e8aca67b",
+    "wall_ms": 4692,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 7970,
+        "failure": "Error: expect(locator).toBeVisible() failed",
+        "locator": "Locator:  getByText('陆明远')",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 550,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 6083
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "6a2193f16fbeac7a98ecca22ce449f4df1ae3a8eed736b8ee24e4490eba20a50",
+    "wall_ms": 10426,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 11971,
+        "failure": "TimeoutError: locator.textContent: Timeout 10000ms exceeded.",
+        "locator": "- waiting for locator('text=本周三上午复核南仓小麦留样，复核记录提交质检室。')",
+        "line": 10
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 480,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6013
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "d27b528e1ec9ab66ccd320bdde38507a741a710a6b013a516ef01950eeb5a21c",
+    "wall_ms": 9015,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 4387,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 45
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 574,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 6107
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "9cd30aa3a730f63cfa7afdf102102dd77c03534efcdcddef4274183f774e6ca2",
+    "wall_ms": 6149,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "passed",
+        "duration_ms": 6159
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 454,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5987
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "06f8497c28857036f72caecc687ad94125aee72254e99c4aa2b5f1ab17ca7e1c",
+    "wall_ms": 8633,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3447,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 34
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 434,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5967
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "876e86db11b2da0d0b63129c8b752bde409608cf6f319063f42a483eefbe6f7c",
+    "wall_ms": 8065,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3580,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 31
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 5
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 513,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6046
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "6a54fe830265a9ac3cccf55187cf2692de900d873d025bdcee0eaf0b3d9c43b0",
+    "wall_ms": 8792,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 4446,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 40
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 631,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 6164
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "5591e3ab769b5c1b4b2e7d261776db4a028c7e7db796631144c0ffd0f7b9ed9b",
+    "wall_ms": 7852,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 13045,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('button', { name: '编辑' }).and(locator('tr').filter({ hasText: '南仓小麦样品复核安排' }))",
+        "line": 18
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E12",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 647,
+      "prompt_tokens": 5533,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6180
+    },
+    "finish_reason": "stop",
+    "request_sha256": "e3691cc14d364f0497bb83cd640f163be4fd4a4c2d2bf54fcdf76fff2efe721c",
+    "script_sha256": "96119f428c38f6dd3d7e888412a75e6b4079baa3ef1d224546212996ffe19573",
+    "wall_ms": 6766,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3359,
+        "failure": "Error: expect(received).toBe(expected) // Object.is equality",
+        "line": 30
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 423,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 5807
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+    "wall_ms": 6416,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12216,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByText('周景川').locator('..').getByRole('button', { name: '冻结' })",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.75,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 1,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 455,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5839
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "35160627fd43f5ae1ddbb5e01ca41d1a6a04ba2b551f28a4be16b6191319c7fc",
+    "wall_ms": 6519,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3417,
+        "failure": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '确认' }) resolved to 2 elements:",
+        "locator": "- waiting for getByRole('button', { name: '确认' })",
+        "line": 14
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.75,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 1,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5841
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "54c7a3b0f81bd93959b2121c8659af6359a53dbfa1ea9e0aa86eff2959269e98",
+    "wall_ms": 6579,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 11943,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByRole('tab', { name: '风险事件' })",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.7667,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 1,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 423,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 5807
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+    "wall_ms": 5331,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 11967,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByText('周景川').locator('..').getByRole('button', { name: '冻结' })",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.75,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 1,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 396,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5780
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "785d24656b7d5d9cd6e34eab1773992b0093d3ebebe8b455ba948fc840bedfd9",
+    "wall_ms": 5914,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3472,
+        "failure": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '确认' }) resolved to 2 elements:",
+        "locator": "- waiting for getByRole('button', { name: '确认' })",
+        "line": 14
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.625,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 2,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 387,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5771
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "9661eb38d242d1fa0b2027cdba91c507b41addf0d77d2e0357ad69ba1139488f",
+    "wall_ms": 4449,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3415,
+        "failure": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '确认' }) resolved to 2 elements:",
+        "locator": "- waiting for getByRole('button', { name: '确认' })",
+        "line": 14
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 4
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 387,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 512
+      },
+      "total_tokens": 5771
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "9661eb38d242d1fa0b2027cdba91c507b41addf0d77d2e0357ad69ba1139488f",
+    "wall_ms": 5378,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3391,
+        "failure": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: '确认' }) resolved to 2 elements:",
+        "locator": "- waiting for getByRole('button', { name: '确认' })",
+        "line": 14
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.625,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 2,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "AN-E13",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 423,
+      "prompt_tokens": 5384,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5807
+    },
+    "finish_reason": "stop",
+    "request_sha256": "2a57b7c457c93fbffe10282cd375896ff8c2101808b59e7aabbc8cf92d4f329b",
+    "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+    "wall_ms": 4763,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 12002,
+        "failure": "TimeoutError: locator.click: Timeout 10000ms exceeded.",
+        "locator": "- waiting for getByText('周景川').locator('..').getByRole('button', { name: '冻结' })",
+        "line": 7
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.75,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 1,
+        "satisfied": 2
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 1,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 499,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 6041
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "8d1002aca639e11b1c6a7d6be3d1bc10567dfe96df2f296a6409228b859003f3",
+    "wall_ms": 6106,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3316,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 15
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.3,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 3
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 2,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5956
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "8f01a238d5290fa7c464602dbc44e90cf39891627262c63570eaed8c65d660f2",
+    "wall_ms": 5069,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3759,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 15
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 3,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 476,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 6018
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "94432ca2599bd041b49ab8448645978c34d01f458a097fd2a491d0fed091931d",
+    "wall_ms": 7692,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3299,
+        "failure": "Error: locator.innerText: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 16
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 4,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 459,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6001
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "62ed5527fb12c4243f0b5b060f33c64cb1e3d2491e9f551c713ab0ec3da39842",
+    "wall_ms": 7130,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3996,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 14
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.7667,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 2,
+        "violated": 1
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 5,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 472,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6014
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "b4304c1931d13a4558d9e79c8bb968ea585c2dcbbebef7f01aebce7fe7eb66aa",
+    "wall_ms": 7135,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3028,
+        "failure": "Error: locator.innerText: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 16
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.5667,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 1,
+        "violated": 2
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 6,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 478,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 6020
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "2c57f612b873d7c5649845eaaf35a4356f6464776eea4f735cc1119f0bede5e1",
+    "wall_ms": 5090,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3057,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 15
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 0.3,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "violated": 3
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 7,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 396,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5938
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "2d4bb1c60f6b5df68d4addad698be565eb2212a3a26a264d15f1d213d424d20f",
+    "wall_ms": 6117,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3765,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 12
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  },
+  {
+    "task_id": "BS-E01",
+    "sample": 8,
+    "model": "qwen3-coder-flash",
+    "usage": {
+      "completion_tokens": 405,
+      "prompt_tokens": 5542,
+      "prompt_tokens_details": {
+        "cached_tokens": 5376
+      },
+      "total_tokens": 5947
+    },
+    "finish_reason": "stop",
+    "request_sha256": "4aafc68e21a65eec84f3b377f235448dcf35b6d487f48a5a376ecde0fba6aa35",
+    "script_sha256": "3150cda204664b1d3c3cbc27abd4c435df73b6682a6815ea7e7179da2a5b4324",
+    "wall_ms": 6079,
+    "syntax_valid": true,
+    "normal": [
+      {
+        "status": "failed",
+        "duration_ms": 3058,
+        "failure": "Error: locator.textContent: Error: strict mode violation: locator('.comment-box').nth(1).locator('.content p') resolved to 2 elements:",
+        "locator": "- waiting for locator('.comment-box').nth(1).locator('.content p')",
+        "line": 12
+      }
+    ],
+    "reward": [],
+    "e2d": {
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "status_counts": {
+        "satisfied": 3
+      }
+    }
+  }
+]
