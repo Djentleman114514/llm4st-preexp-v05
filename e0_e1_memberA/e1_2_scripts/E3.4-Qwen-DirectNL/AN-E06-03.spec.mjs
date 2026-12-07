@@ -1,0 +1,25 @@
+import { test, expect } from "../../../shared/fixture.mjs";
+
+test("公告管理页按条件筛选并验证结果", async ({ openSession }) => {
+  const page = await openSession("depot_admin", "/#/config/announcement");
+
+  // 选择状态「已发布」
+  await page.getByText("全部状态").click();
+  await page.getByRole("option", { name: "已发布" }).click();
+
+  // 选择类型「收购公告」
+  await page.getByText("全部类型").click();
+  await page.getByRole("option", { name: "收购公告" }).click();
+
+  // 输入关键字「夏粮」
+  await page.getByPlaceholder("搜索标题、来源").fill("夏粮");
+
+  // 验证列表精准展示目标公告
+  const rows = page.locator(".el-table__body-wrapper tbody tr");
+  await expect(rows).toHaveCount(1);
+
+  const firstRow = rows.first();
+  await expect(firstRow).toContainText("V05夏粮小麦集中收购公告");
+  await expect(firstRow).toContainText("收购公告");
+  await expect(firstRow).toContainText("已发布");
+});
