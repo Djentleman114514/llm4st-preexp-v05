@@ -1,0 +1,566 @@
+{
+  "dataset": "e3_4_qwen_80",
+  "count": 80,
+  "items": [
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-03.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-04.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-05.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-06.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-07.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-08.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-03.spec.mjs",
+      "replay_clean_pass": true
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-08.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-01",
+      "sample": 1,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-01.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-02",
+      "sample": 2,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-02.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-03",
+      "sample": 3,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-03.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-04",
+      "sample": 4,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-04.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-05",
+      "sample": 5,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-05.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-06",
+      "sample": 6,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-06.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-07",
+      "sample": 7,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-07.spec.mjs",
+      "replay_clean_pass": false
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-08",
+      "sample": 8,
+      "script_path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-08.spec.mjs",
+      "replay_clean_pass": false
+    }
+  ]
+}

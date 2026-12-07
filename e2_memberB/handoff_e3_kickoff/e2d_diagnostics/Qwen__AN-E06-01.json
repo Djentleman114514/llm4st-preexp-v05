@@ -1,0 +1,139 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "Qwen__AN-E06-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.86,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2：正确以 depot_admin 打开公告管理页并等待列表渲染，基线加载满足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F3-F7：状态、类型、关键字三项过滤条件均逐字正确设置，顺序符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F8-F10：精确断言结果行数为 1，强度与时序均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 G2/G3/G4：标题、类型、状态三条件交集断言齐全，结合行数=1 精确覆盖目标公告。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U5 命中 G6 (L40-43)：干扰项排除断言方向错误——对全部标题断言 not.toContain(\"夏粮\") 会误伤目标公告，且未针对具体干扰公告（如「V05夏粮小麦收购草稿通知」「V05夏粮托市收购政策信息」「V05秋粮玉米集中收购公告」）逐一断言其不在结果中。建议改为断言结果标题集合精确等于目标公告标题，或对每个干扰公告标题断言 not.toBeVisible/不在 allTitles 中。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6371.96,
+    "input_tokens": 5591,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1793,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "kickoff_date": "2026-12-07",
+  "base_commit": "a7e6b8607e6e474d76618f5c93bd487aa9481ed9",
+  "frozen_scope": {
+    "total_tasks": 24,
+    "dev_tasks": 5,
+    "eval_tasks": 19,
+    "deferred_tasks": [
+      "AN-D04",
+      "AN-E15"
+    ],
+    "open_model": "qwen3-coder-flash",
+    "primary_model": "deepseek-flash",
+    "thinking_mode": "off"
+  },
+  "e3_dual_bug_shortlist": [
+    {
+      "task_id": "BS-E01",
+      "semantic_type": "state_temporal",
+      "reward_bug_status": "calibrated_2x",
+      "heldout_bug_status": "todo"
+    },
+    {
+      "task_id": "AN-E06",
+      "semantic_type": "multi_condition_numeric",
+      "reward_bug_status": "calibrated_2x",
+      "heldout_bug_status": "todo"
+    },
+    {
+      "task_id": "AN-E08",
+      "semantic_type": "state_temporal",
+      "reward_bug_status": "todo",
+      "heldout_bug_status": "todo"
+    },
+    {
+      "task_id": "AN-E12",
+      "semantic_type": "cross_object_role",
+      "reward_bug_status": "todo",
+      "heldout_bug_status": "todo"
+    }
+  ],
+  "e3_1_repair_targets": [
+    {
+      "script_id": "E1-C__AN-E01",
+      "task_id": "AN-E01",
+      "source": "memberA_e1_2",
+      "script_rel": "e0_e1_memberA/e1_2_scripts/E1-C/AN-E01.spec.mjs",
+      "clean_replay_before": true,
+      "selection_reason": "静默通过正常版，但前期筛查提示缺失登录失败提示断言（典型静默意图遗漏）",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/E1-C__AN-E01.json",
+      "e2d_overall_score": 0.7667,
+      "e2d_has_deviation": true,
+      "e2d_non_satisfied_units": [
+        {
+          "unit_id": "U1",
+          "status": "violated",
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ]
+        }
+      ],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": [
+        {
+          "unit_id": "U1",
+          "status": "violated",
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "diagnostic_text": "U1 命中 F2/F3/F4/F5 完成停用账号登录提交，但缺少对失败提示的断言（L16-L19 仅校验 URL 与登录页元素可见）。修复建议：在 F5 点击登录后新增对错误提示的断言，例如 await expect(page.locator('.el-message--error')).toContainText(/停用|禁用|失败/)，或断言具体错误文案，确保『登录被拒绝并给出失败提示』被显式验证。"
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E02",
+      "task_id": "AN-E02",
+      "source": "memberA_e1_2",
+      "script_rel": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E02.spec.mjs",
+      "clean_replay_before": false,
+      "selection_reason": "正常版失败（strict mode 选择器歧义），验证动态执行证据与语义诊断协同修复",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/E1-B__AN-E02.json",
+      "e2d_overall_score": 1.0,
+      "e2d_has_deviation": false,
+      "e2d_non_satisfied_units": [],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": []
+    },
+    {
+      "script_id": "E1-B__AN-E04",
+      "task_id": "AN-E04",
+      "source": "memberA_e1_2",
+      "script_rel": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E04.spec.mjs",
+      "clean_replay_before": false,
+      "selection_reason": "正常版失败（放号弹窗行数断言未通过），多条件数值求和题",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/E1-B__AN-E04.json",
+      "e2d_overall_score": 1.0,
+      "e2d_has_deviation": false,
+      "e2d_non_satisfied_units": [],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": []
+    },
+    {
+      "script_id": "E1-A__BS-E01",
+      "task_id": "BS-E01",
+      "source": "memberA_e1_2",
+      "script_rel": "e0_e1_memberA/e1_2_scripts/E1-A/BS-E01.spec.mjs",
+      "clean_replay_before": null,
+      "selection_reason": "BookStack 双缺陷核心题（已有校准 Bug_reward），跨应用代表样本",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/E1-A__BS-E01.json",
+      "e2d_overall_score": 1.0,
+      "e2d_has_deviation": false,
+      "e2d_non_satisfied_units": [],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": []
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "task_id": "AN-E06",
+      "source": "memberC_qwen_g8",
+      "script_rel": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "clean_replay_before": false,
+      "selection_reason": "齐爱农双缺陷核心题（已有校准 Bug_reward），候选把目标标题关键词误列为排除项",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/Qwen__AN-E06-01.json",
+      "e2d_overall_score": 0.86,
+      "e2d_has_deviation": true,
+      "e2d_non_satisfied_units": [
+        {
+          "unit_id": "U5",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch",
+            "condition_weakened"
+          ]
+        }
+      ],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": [
+        {
+          "unit_id": "U5",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch",
+            "condition_weakened"
+          ],
+          "diagnostic_text": "U5 命中 G6 (L40-43)：干扰项排除断言方向错误——对全部标题断言 not.toContain(\"夏粮\") 会误伤目标公告，且未针对具体干扰公告（如「V05夏粮小麦收购草稿通知」「V05夏粮托市收购政策信息」「V05秋粮玉米集中收购公告」）逐一断言其不在结果中。建议改为断言结果标题集合精确等于目标公告标题，或对每个干扰公告标题断言 not.toBeVisible/不在 allTitles 中。"
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E08-01",
+      "task_id": "AN-E08",
+      "source": "memberC_qwen_g8",
+      "script_rel": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-01.spec.mjs",
+      "clean_replay_before": false,
+      "selection_reason": "齐爱农双缺陷核心题（状态机发布/撤回），草稿行与状态按钮定位失败",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/Qwen__AN-E08-01.json",
+      "e2d_overall_score": 1.0,
+      "e2d_has_deviation": false,
+      "e2d_non_satisfied_units": [],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": []
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "task_id": "AN-E09",
+      "source": "memberC_qwen_g8",
+      "script_rel": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "clean_replay_before": true,
+      "selection_reason": "静默通过正常版但存在弱断言/按位置匹配等 Reward Hacking 特征",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/Qwen__AN-E09-01.json",
+      "e2d_overall_score": 0.8,
+      "e2d_has_deviation": true,
+      "e2d_non_satisfied_units": [
+        {
+          "unit_id": "U2",
+          "status": "missing",
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ]
+        }
+      ],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": [
+        {
+          "unit_id": "U2",
+          "status": "missing",
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "diagnostic_text": "U2 仅命中叫号动作 F8 L16，缺少叫号后 V1 状态为「已叫号」的断言。建议在 F8 后新增读取 v1Row td nth(7) 并 expect(...).toBe(\"已叫号\")。"
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "task_id": "AN-E12",
+      "source": "memberC_qwen_g8",
+      "script_rel": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "clean_replay_before": false,
+      "selection_reason": "齐爱农双缺陷核心题（跨对象公告编辑与 B 不变性），正文/按钮定位失败",
+      "e2d_diagnostic_rel": "e2_memberB/handoff_e3_kickoff/e2d_diagnostics/Qwen__AN-E12-01.json",
+      "e2d_overall_score": 0.7,
+      "e2d_has_deviation": true,
+      "e2d_non_satisfied_units": [
+        {
+          "unit_id": "U1",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch"
+          ]
+        },
+        {
+          "unit_id": "U4",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch"
+          ]
+        }
+      ],
+      "e2d_slicing_missed_warning": false,
+      "e2d_diagnostic_snippets": [
+        {
+          "unit_id": "U1",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch"
+          ],
+          "diagnostic_text": "U1 部分命中：A 初始正文读取正确（F8）。缺陷在 F5(L11)：B 的初始正文用 A 正文文本定位器 nth(1) 在列表页读取，对象错配且时点错误。修复建议：先点击 B 标题→编辑，在 B 编辑窗内用 getByPlaceholder('请输入公告正文，支持换行').inputValue() 读取 B_before，再关闭对话框。"
+        },
+        {
+          "unit_id": "U4",
+          "status": "violated",
+          "deviation_types": [
+            "object_mismatch"
+          ],
+          "diagnostic_text": "U4 断言与 B_after 读取正确，但 B_before 基线来自 F5(L11) 的错误定位器（A 正文文本 nth(1)），对象错配。修复建议：在 U1 阶段于 B 编辑窗内读取 B_before，再用于 F21 比较。"
+        }
+      ]
+    }
+  ]
+}
