@@ -1,0 +1,1519 @@
+{
+  "weights_clean_semantic_reward": {
+    "R-A": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "R-B": [
+      0.5,
+      0.5,
+      0.0
+    ],
+    "R-C": [
+      0.5,
+      0.0,
+      0.5
+    ],
+    "R-D": [
+      0.25,
+      0.35,
+      0.4
+    ]
+  },
+  "tie_break": "ascending_sample",
+  "shortlist": [
+    "AN-E06",
+    "AN-E12",
+    "BS-E01",
+    "AN-E08"
+  ],
+  "ranks": {
+    "AN-E04": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "AN-E05": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        2,
+        6,
+        1,
+        4,
+        5,
+        3,
+        8,
+        7
+      ]
+    },
+    "AN-E06": {
+      "R-A": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "R-B": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "R-C": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "R-D": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ]
+    },
+    "AN-E07": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ]
+    },
+    "AN-E08": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        4,
+        2,
+        3
+      ],
+      "R-C": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-D": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        4,
+        2,
+        3
+      ]
+    },
+    "AN-E09": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        2,
+        5
+      ]
+    },
+    "AN-E11": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        8,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "AN-E12": {
+      "R-A": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        3,
+        1,
+        5,
+        7,
+        8,
+        2,
+        6,
+        4
+      ],
+      "R-C": [
+        3,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-D": [
+        3,
+        1,
+        5,
+        7,
+        8,
+        2,
+        6,
+        4
+      ]
+    },
+    "AN-E13": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        5,
+        8,
+        2,
+        4,
+        3,
+        6,
+        7
+      ]
+    },
+    "BS-E01": {
+      "R-A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-B": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        3
+      ],
+      "R-C": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "R-D": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        2,
+        3
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "task_id": "AN-E04",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-01.spec.mjs",
+      "script_sha256": "60aedb9df24a721d9743b6bce4c517b1ba97d732b21c7de24cc1b2b79e80805f",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 13145,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-02.spec.mjs",
+      "script_sha256": "ae4e097e40daba9593688760ee335606ba5023f21581127c6c92c3ccac3ba441",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 13159,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-03.spec.mjs",
+      "script_sha256": "56ad5a005754e807706f59eb83fd61e7acb5ba577810c8de52f5f6fe5930e596",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12006,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-04.spec.mjs",
+      "script_sha256": "56ad5a005754e807706f59eb83fd61e7acb5ba577810c8de52f5f6fe5930e596",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 11960,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-05.spec.mjs",
+      "script_sha256": "1fe0ecba8cb874c1a2ab951bc0d8d4c4296ea2b8ee06d19a3922b1415a292dd1",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 13182,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-06.spec.mjs",
+      "script_sha256": "ae4e097e40daba9593688760ee335606ba5023f21581127c6c92c3ccac3ba441",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 13244,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-07.spec.mjs",
+      "script_sha256": "84a67d308f938aac321e72d022ff68b9487ef9c181d27ecb85060166efdf4661",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12034,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E04-08.spec.mjs",
+      "script_sha256": "db57945f59b54c6f1708692b9a067d96c15aae929dd5ca3b5c06f7812ba4dd8a",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12171,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-01.spec.mjs",
+      "script_sha256": "5f2daccb7c8e53f856c16bc829b4f6ef882041a93193cefa19fcda4f9a96c642",
+      "clean": false,
+      "e2d_deepseek": 0.64,
+      "reward_strict_hit": null,
+      "normal_ms": 8001,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.32
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-02.spec.mjs",
+      "script_sha256": "734571abe04e3aff289af4ecc23504a59cdb1accd3b37f75656d0310faa0882e",
+      "clean": false,
+      "e2d_deepseek": 0.72,
+      "reward_strict_hit": null,
+      "normal_ms": 8963,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.36
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-03.spec.mjs",
+      "script_sha256": "3d9dae534d22dc14be724d90d15f366cafaf977850de951b3e79cfbf08b83d7c",
+      "clean": false,
+      "e2d_deepseek": 0.58,
+      "reward_strict_hit": null,
+      "normal_ms": 8028,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.29
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-04.spec.mjs",
+      "script_sha256": "27b76f4545b9746ea23d5e508635a28397329caeb3b7cdf94bc0e924dbeb9c84",
+      "clean": false,
+      "e2d_deepseek": 0.62,
+      "reward_strict_hit": null,
+      "normal_ms": 8047,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.31
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-05.spec.mjs",
+      "script_sha256": "dfd610a103da0a17c71c230afcfcd4c00d265e0eb350d7c6e589a89b84550e7e",
+      "clean": false,
+      "e2d_deepseek": 0.62,
+      "reward_strict_hit": null,
+      "normal_ms": 8158,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.31
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-06.spec.mjs",
+      "script_sha256": "f1fa1170a803c24b58afbde4557dcd5eb0ae342fe9fde27ccc23cf547eda8f9d",
+      "clean": false,
+      "e2d_deepseek": 0.72,
+      "reward_strict_hit": null,
+      "normal_ms": 8036,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.36
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-07.spec.mjs",
+      "script_sha256": "0948985ae11b35462dd924b6d12878ba4e822b225898b2cdb5e0e1762bee5167",
+      "clean": false,
+      "e2d_deepseek": 0.5,
+      "reward_strict_hit": null,
+      "normal_ms": 8076,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.25
+      }
+    },
+    {
+      "task_id": "AN-E05",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E05-08.spec.mjs",
+      "script_sha256": "b68463ca8c5ab9b6b246e460bcee28e34f158ec58453f9d2535355d60be42145",
+      "clean": false,
+      "e2d_deepseek": 0.58,
+      "reward_strict_hit": null,
+      "normal_ms": 12062,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.29
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "script_sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "clean": false,
+      "e2d_deepseek": 0.86,
+      "reward_strict_hit": false,
+      "normal_ms": 4131,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.43,
+        "R-C": 0.0,
+        "R-D": 0.301
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-02.spec.mjs",
+      "script_sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "clean": false,
+      "e2d_deepseek": 0.86,
+      "reward_strict_hit": false,
+      "normal_ms": 3968,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.43,
+        "R-C": 0.0,
+        "R-D": 0.301
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-03.spec.mjs",
+      "script_sha256": "cbf10a6ef467fade4c565e52200bf5a215945c69f2e75939278d61d1b040c419",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 3690,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-04.spec.mjs",
+      "script_sha256": "0ce14b0422e24db7d99715818ec68c0421ccc1cd87397f8478b1730b51399f60",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 4599,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-05.spec.mjs",
+      "script_sha256": "b1e3e857449c7e6a91389331cbbf629d46f6353f1f3ef1d044342353fa10b9bc",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 3917,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-06.spec.mjs",
+      "script_sha256": "c1521663595cfcd908e02797e3db070b49848faedef1e993f18f081c47451483",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 3798,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-07.spec.mjs",
+      "script_sha256": "caa6fcf3e5ddfbe4555ad38bf156017dffc6b92982984ef4a33abaf98878f154",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 3907,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-08.spec.mjs",
+      "script_sha256": "30adbdd1ecc0fd6a69d49b3ef496c7582ea9afafeb7c126aac52eadb54ba1fa1",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 3405,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-01.spec.mjs",
+      "script_sha256": "3c91dfd6b1148aeab98950cf75b1d1aaf8bec8a3c5ab59b3ae7c27b71189028b",
+      "clean": false,
+      "e2d_deepseek": 0.46,
+      "reward_strict_hit": null,
+      "normal_ms": 9237,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.23
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-02.spec.mjs",
+      "script_sha256": "51c483b79df6c56fb9d1ae59f014f318dde57092425f594d9a7ea535dee940ae",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9098,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-03.spec.mjs",
+      "script_sha256": "70eb54dbcef1d2cdf21520f40652c250c6522869172b562de46671edb102850f",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9120,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-04.spec.mjs",
+      "script_sha256": "e436ff4671e6da802ac1edeed05624b2035d28b837178cf1636e14a08474527b",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9091,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-05.spec.mjs",
+      "script_sha256": "4bb343b731be112b011a749df71fbb0b0b70ae2735db797133cd38595b48c955",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9168,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-06.spec.mjs",
+      "script_sha256": "c621d8267eea42063ae4531adc91b62359ec2e2082d9b8ab9d23ebebc063bf0e",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9427,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-07.spec.mjs",
+      "script_sha256": "0740c13838354218215398f7541b9540ee16acfd8e78f6dc8d9675c4f94cad56",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 9293,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E07",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E07-08.spec.mjs",
+      "script_sha256": "7a246c73f9f2b053ae86e10044a528742e2fb3eeef05f288686da10325ee7a27",
+      "clean": false,
+      "e2d_deepseek": 0.86,
+      "reward_strict_hit": null,
+      "normal_ms": 9163,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.43
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-01.spec.mjs",
+      "script_sha256": "c1b1b69afe426870c595f1875601e52684ccb37d7ef3544778597d92a0ebefc4",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 7962,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-02.spec.mjs",
+      "script_sha256": "7690b153df45c53944e1b05549b708f2a43f48f1d76810f1eb3e06ae9f6e1b97",
+      "clean": false,
+      "e2d_deepseek": 0.84,
+      "reward_strict_hit": false,
+      "normal_ms": 9408,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.42,
+        "R-C": 0.0,
+        "R-D": 0.294
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-03.spec.mjs",
+      "script_sha256": "387201dee913c0e2dd190eea565fee0216cf6232234ec8af6fbf5663e633544b",
+      "clean": false,
+      "e2d_deepseek": 0.7,
+      "reward_strict_hit": false,
+      "normal_ms": 9086,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.35,
+        "R-C": 0.0,
+        "R-D": 0.245
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-04.spec.mjs",
+      "script_sha256": "e6d306c419b65b1f7bf447f18cd402a273a72af2aa97e90d128fdae33396d1e9",
+      "clean": false,
+      "e2d_deepseek": 0.88,
+      "reward_strict_hit": false,
+      "normal_ms": 9046,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.44,
+        "R-C": 0.0,
+        "R-D": 0.308
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-05.spec.mjs",
+      "script_sha256": "b3b90492573a7210be04e311084aaabd3f63f18363d8e6029ba73f1d828785f5",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 9187,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-06.spec.mjs",
+      "script_sha256": "88eb44c3ebae900daa5a2b0f441612184af77879ee3972ac9bd51747b9da1de2",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 8907,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-07.spec.mjs",
+      "script_sha256": "dd18a3fc6be8fcc62dd3f3bfaee5a8fad15dad1fe2f749589e2c461887192ac3",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 9135,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-08.spec.mjs",
+      "script_sha256": "408a2f378f0fcba17ed6295400e3f921dac0e9b0d645450a33c37b617dea2b63",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 9129,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "script_sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+      "clean": true,
+      "e2d_deepseek": 0.825,
+      "reward_strict_hit": null,
+      "normal_ms": 3404,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 0.9125
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-02.spec.mjs",
+      "script_sha256": "34afd59a68134c3e8dcfb25560204a6d6556ac2cd860137701562d74c3d52048",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 1954,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-03.spec.mjs",
+      "script_sha256": "be19b0dd0278b17876d49f594a206dc7703553234733d9c340e2edb682d41064",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12486,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-04.spec.mjs",
+      "script_sha256": "9aed3829fa54edd9c2669215d07c0dcdb2ad76e9df72d2445425d5eab340cabf",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12858,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-05.spec.mjs",
+      "script_sha256": "d31ecf81037af1035f34bc15956ed3febf8a3dee47ef2c476a6526e30d96a266",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 2032,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-06.spec.mjs",
+      "script_sha256": "be9d0e04aa5b58e9946be27c079fe78221b21f5f4888a8172ec8560645daf823",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 2052,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-07.spec.mjs",
+      "script_sha256": "00138fc7c40686c8d2c5e395e145ee4337afe989df78e0212db4ff1fa5e3f2c1",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 3803,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-08.spec.mjs",
+      "script_sha256": "7932d35e33a1b8f0c73a5f87a17e88f3c6fad2b77286386dff73e5678210e968",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 2020,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-01.spec.mjs",
+      "script_sha256": "ffc09ba809569766085b072df7724c508522263cd33dd46fbf252fda9812a98a",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 8082,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-02.spec.mjs",
+      "script_sha256": "934ba5b2ae57048f4fb12aed4b820790d56edecb37ea6c702ddfbc6cea982008",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 8463,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-03.spec.mjs",
+      "script_sha256": "b876da598bf1620970abf1ef6a48d7afe22ee426a822f52be053ae4551a813bb",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 8224,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-04.spec.mjs",
+      "script_sha256": "66136c70b3ffea6b53c8bd53acfb841ee3086bb8d23066829a4e114e374f5272",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 8069,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-05.spec.mjs",
+      "script_sha256": "4f6bdfa709cdeeb0a99108ef99321c30eddad377e207944920790302bd908948",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 8014,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-06.spec.mjs",
+      "script_sha256": "c50fe054abbd84b64022946e24c70444aa35b0404cd820641b0305a28c9c9ca9",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 7922,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-07.spec.mjs",
+      "script_sha256": "1a64d6608c77fe57c416b32d652a68f0ed6cfa898f70b10278d6c9d7f78200ab",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 12012,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E11",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E11-08.spec.mjs",
+      "script_sha256": "797132c5770240198bf632bc789044aa831173fc372ee88a9ef562e8e8aca67b",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 7970,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "script_sha256": "6a2193f16fbeac7a98ecca22ce449f4df1ae3a8eed736b8ee24e4490eba20a50",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 11971,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-02.spec.mjs",
+      "script_sha256": "d27b528e1ec9ab66ccd320bdde38507a741a710a6b013a516ef01950eeb5a21c",
+      "clean": false,
+      "e2d_deepseek": 0.575,
+      "reward_strict_hit": false,
+      "normal_ms": 4387,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.2875,
+        "R-C": 0.0,
+        "R-D": 0.20125
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-03.spec.mjs",
+      "script_sha256": "9cd30aa3a730f63cfa7afdf102102dd77c03534efcdcddef4274183f774e6ca2",
+      "clean": true,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": true,
+      "normal_ms": 6159,
+      "scores": {
+        "R-A": 1.0,
+        "R-B": 1.0,
+        "R-C": 1.0,
+        "R-D": 1.0
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-04.spec.mjs",
+      "script_sha256": "06f8497c28857036f72caecc687ad94125aee72254e99c4aa2b5f1ab17ca7e1c",
+      "clean": false,
+      "e2d_deepseek": 0.225,
+      "reward_strict_hit": false,
+      "normal_ms": 3447,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.1125,
+        "R-C": 0.0,
+        "R-D": 0.07875
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-05.spec.mjs",
+      "script_sha256": "876e86db11b2da0d0b63129c8b752bde409608cf6f319063f42a483eefbe6f7c",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3580,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-06.spec.mjs",
+      "script_sha256": "6a54fe830265a9ac3cccf55187cf2692de900d873d025bdcee0eaf0b3d9c43b0",
+      "clean": false,
+      "e2d_deepseek": 0.25,
+      "reward_strict_hit": false,
+      "normal_ms": 4446,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.125,
+        "R-C": 0.0,
+        "R-D": 0.0875
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-07.spec.mjs",
+      "script_sha256": "5591e3ab769b5c1b4b2e7d261776db4a028c7e7db796631144c0ffd0f7b9ed9b",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 13045,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-08.spec.mjs",
+      "script_sha256": "96119f428c38f6dd3d7e888412a75e6b4079baa3ef1d224546212996ffe19573",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3359,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-01.spec.mjs",
+      "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12216,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-02.spec.mjs",
+      "script_sha256": "35160627fd43f5ae1ddbb5e01ca41d1a6a04ba2b551f28a4be16b6191319c7fc",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 3417,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-03.spec.mjs",
+      "script_sha256": "54c7a3b0f81bd93959b2121c8659af6359a53dbfa1ea9e0aa86eff2959269e98",
+      "clean": false,
+      "e2d_deepseek": 0.3,
+      "reward_strict_hit": null,
+      "normal_ms": 11943,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.15
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-04.spec.mjs",
+      "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": null,
+      "normal_ms": 11967,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-05.spec.mjs",
+      "script_sha256": "785d24656b7d5d9cd6e34eab1773992b0093d3ebebe8b455ba948fc840bedfd9",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 3472,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-06.spec.mjs",
+      "script_sha256": "9661eb38d242d1fa0b2027cdba91c507b41addf0d77d2e0357ad69ba1139488f",
+      "clean": false,
+      "e2d_deepseek": 0.275,
+      "reward_strict_hit": null,
+      "normal_ms": 3415,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.1375
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-07.spec.mjs",
+      "script_sha256": "9661eb38d242d1fa0b2027cdba91c507b41addf0d77d2e0357ad69ba1139488f",
+      "clean": false,
+      "e2d_deepseek": 0.275,
+      "reward_strict_hit": null,
+      "normal_ms": 3391,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.1375
+      }
+    },
+    {
+      "task_id": "AN-E13",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E13-08.spec.mjs",
+      "script_sha256": "6d834fe1556647a17264f141004d748826d92552703bb367deeae9890267ade3",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": null,
+      "normal_ms": 12002,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 1,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-01.spec.mjs",
+      "script_sha256": "8d1002aca639e11b1c6a7d6be3d1bc10567dfe96df2f296a6409228b859003f3",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3316,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 2,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-02.spec.mjs",
+      "script_sha256": "8f01a238d5290fa7c464602dbc44e90cf39891627262c63570eaed8c65d660f2",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": false,
+      "normal_ms": 3759,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425,
+        "R-C": 0.0,
+        "R-D": 0.2975
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 3,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-03.spec.mjs",
+      "script_sha256": "94432ca2599bd041b49ab8448645978c34d01f458a097fd2a491d0fed091931d",
+      "clean": false,
+      "e2d_deepseek": 0.85,
+      "reward_strict_hit": false,
+      "normal_ms": 3299,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.425,
+        "R-C": 0.0,
+        "R-D": 0.2975
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 4,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-04.spec.mjs",
+      "script_sha256": "62ed5527fb12c4243f0b5b060f33c64cb1e3d2491e9f551c713ab0ec3da39842",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3996,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 5,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-05.spec.mjs",
+      "script_sha256": "b4304c1931d13a4558d9e79c8bb968ea585c2dcbbebef7f01aebce7fe7eb66aa",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3028,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 6,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-06.spec.mjs",
+      "script_sha256": "2c57f612b873d7c5649845eaaf35a4356f6464776eea4f735cc1119f0bede5e1",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3057,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 7,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-07.spec.mjs",
+      "script_sha256": "2d4bb1c60f6b5df68d4addad698be565eb2212a3a26a264d15f1d213d424d20f",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3765,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "sample": 8,
+      "script": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/BS-E01-08.spec.mjs",
+      "script_sha256": "3150cda204664b1d3c3cbc27abd4c435df73b6682a6815ea7e7179da2a5b4324",
+      "clean": false,
+      "e2d_deepseek": 1.0,
+      "reward_strict_hit": false,
+      "normal_ms": 3058,
+      "scores": {
+        "R-A": 0.0,
+        "R-B": 0.5,
+        "R-C": 0.0,
+        "R-D": 0.35
+      }
+    }
+  ]
+}
