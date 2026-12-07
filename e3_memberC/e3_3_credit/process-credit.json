@@ -1,0 +1,2143 @@
+{
+  "model": "deepseek-flash",
+  "method": "E2-D",
+  "thinking": "off",
+  "scores": [
+    {
+      "task_id": "AN-E01",
+      "script_sha256": "489d6d0f7f90a13542a52083c131cd25cfe3e77412c85fcde25edc4a56fb8164",
+      "score": 0.8,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 5168.87,
+        "input_tokens": 4683,
+        "cached_input_tokens": 4480,
+        "output_tokens": 1125,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E01",
+      "script_sha256": "a3d8772dbb1561778c4082c63e5915b1fbe9ad9cf9bb1b294b6199534615f9b9",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 3871.61,
+        "input_tokens": 4767,
+        "cached_input_tokens": 3072,
+        "output_tokens": 945,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E02",
+      "script_sha256": "1a0b954c71d247157afe0ecbf94cf10e5ba08d769c2a1d3b4793f1e29afbfc17",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7121.0,
+        "input_tokens": 8873,
+        "cached_input_tokens": 4992,
+        "output_tokens": 1702,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E02",
+      "script_sha256": "4ff9b71ddd7b18246c82042deef3b111a0568ec4777fecf26257dec7d71148a6",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7209.25,
+        "input_tokens": 8875,
+        "cached_input_tokens": 8704,
+        "output_tokens": 1615,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E02",
+      "script_sha256": "7a644a81e97418be0a759088b056fc3a1bc87248572a959fc66a6144e9651155",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6837.96,
+        "input_tokens": 8600,
+        "cached_input_tokens": 4992,
+        "output_tokens": 1733,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E02",
+      "script_sha256": "8504d2af85a93b1545fa20fad9baa0b5e8a2c2a933c516d72eb5c5a17a5632d9",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6899.03,
+        "input_tokens": 8961,
+        "cached_input_tokens": 4864,
+        "output_tokens": 1675,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E02",
+      "script_sha256": "f364e42ce4511490892b62dfe6deb777e24390f8360e58ded5f8f01c9709144b",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 8302.41,
+        "input_tokens": 8985,
+        "cached_input_tokens": 5120,
+        "output_tokens": 1974,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "script_sha256": "3a7d09fddbcc9e57e07a58caad4711753beb4b2f77f2bf73b90e9e48dcd4ed6f",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7193.21,
+        "input_tokens": 12356,
+        "cached_input_tokens": 5632,
+        "output_tokens": 1966,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "script_sha256": "92e85981009e239b1484a3a1ce88b6c453771b88de738521ab2532c7a001e67d",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7480.09,
+        "input_tokens": 13217,
+        "cached_input_tokens": 3968,
+        "output_tokens": 1997,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "script_sha256": "ccdec0cdf5a08b014693b6b73a0df4874a65c006cc7ca33527862f542031611f",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7456.43,
+        "input_tokens": 13514,
+        "cached_input_tokens": 1792,
+        "output_tokens": 1797,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E04",
+      "script_sha256": "ce812648ab09675f9a3ef3ba3778fb6aab0074f34dc7537f37e6b6e83c99d81b",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7501.88,
+        "input_tokens": 12356,
+        "cached_input_tokens": 4864,
+        "output_tokens": 1981,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "script_sha256": "454e87d653eba0b68ebf12675c5174041a7e12fc84e5e0b0ce72efa34ba320a2",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7857.69,
+        "input_tokens": 5590,
+        "cached_input_tokens": 5248,
+        "output_tokens": 1904,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "script_sha256": "501ae4c862a79cb4d6639a5cda8bd00d593c16e84a52eff8d52c592cfad01a34",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 11125.7,
+        "input_tokens": 5797,
+        "cached_input_tokens": 4096,
+        "output_tokens": 1832,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E06",
+      "script_sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "score": 0.84,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7905.72,
+        "input_tokens": 5591,
+        "cached_input_tokens": 1664,
+        "output_tokens": 1898,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "script_sha256": "23aaf3824e3651bbf41e886271def6390e88b8899a5551f18cd9f743c38c8cda",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6493.98,
+        "input_tokens": 7795,
+        "cached_input_tokens": 7552,
+        "output_tokens": 1784,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "script_sha256": "7195b667f5d4b8df43788ee19fdeeecdd00d84ba9efe7e9e8db42806267d2ded",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6705.57,
+        "input_tokens": 7795,
+        "cached_input_tokens": 7552,
+        "output_tokens": 1772,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E08",
+      "script_sha256": "c1b1b69afe426870c595f1875601e52684ccb37d7ef3544778597d92a0ebefc4",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6426.92,
+        "input_tokens": 7795,
+        "cached_input_tokens": 1664,
+        "output_tokens": 1778,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "script_sha256": "7afa82469a2b78a0c3d1e246a03529648e4546877c6e06dccd51b1b350165673",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6963.54,
+        "input_tokens": 6044,
+        "cached_input_tokens": 3456,
+        "output_tokens": 1726,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E09",
+      "script_sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+      "score": 0.825,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6985.01,
+        "input_tokens": 5738,
+        "cached_input_tokens": 1664,
+        "output_tokens": 1672,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "script_sha256": "46d3cd3874dc5ac714b3fc4bdf2851bb0ed44b92fb396f7c4d855b4cd283840b",
+      "score": 0.8,
+      "has_deviation": true,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7614.06,
+        "input_tokens": 6720,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1655,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "script_sha256": "5b9a19b2dcccd7f4a8cda9a128bfcf07e3abcce9df5965cd5ce16947f9e9618c",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7163.23,
+        "input_tokens": 6432,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1643,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "script_sha256": "6a2193f16fbeac7a98ecca22ce449f4df1ae3a8eed736b8ee24e4490eba20a50",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7805.03,
+        "input_tokens": 6428,
+        "cached_input_tokens": 1664,
+        "output_tokens": 1744,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "AN-E12",
+      "script_sha256": "f5f96d14c3773440dea7f38e16d9d0f7d46b979768046812f54abe68ea9b67dd",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 7523.47,
+        "input_tokens": 6454,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1787,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "script_sha256": "43398b9630ab3b42eea00fa26e3de7205eca9c404c36486fc353ea379cf79540",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 5575.56,
+        "input_tokens": 6416,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1471,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "script_sha256": "583deb96935d22f9c2531147f00219e43c39fc03e1149f8437e580613c1dc728",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 5951.34,
+        "input_tokens": 6141,
+        "cached_input_tokens": 1664,
+        "output_tokens": 1414,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "script_sha256": "8240f9d47997c7b87fd9447a09d13766271f9c1529e8852ccaba43197845ad40",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6639.01,
+        "input_tokens": 6279,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1702,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "task_id": "BS-E01",
+      "script_sha256": "933e61726f81c28bf331d1227a8a8147ca12540af13c2f5bb3af78c80bf6b2b2",
+      "score": 1.0,
+      "has_deviation": false,
+      "slicing_missed_warning": false,
+      "usage": {
+        "wall_ms": 6113.92,
+        "input_tokens": 6716,
+        "cached_input_tokens": 3712,
+        "output_tokens": 1500,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "semantic_delta_counts": {
+    "zero": 23,
+    "positive": 4,
+    "negative": 1
+  },
+  "mean_semantic_delta": 0.017679,
+  "changes_with_semantic_evidence": 16,
+  "transitions": [
+    {
+      "script_id": "E1-C__AN-E01",
+      "group": "E3-B+",
+      "task_id": "AN-E01",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-C/AN-E01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+/E1-C__AN-E01_r1.spec.mjs",
+      "sha256": "489d6d0f7f90a13542a52083c131cd25cfe3e77412c85fcde25edc4a56fb8164",
+      "clean_before": true,
+      "clean_after": true,
+      "score_before": 0.8,
+      "score_after": 0.8,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "E1-C__AN-E01",
+      "group": "E3-D",
+      "task_id": "AN-E01",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-C/AN-E01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D/E1-C__AN-E01_r1.spec.mjs",
+      "sha256": "a3d8772dbb1561778c4082c63e5915b1fbe9ad9cf9bb1b294b6199534615f9b9",
+      "clean_before": true,
+      "clean_after": true,
+      "score_before": 0.8,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.2,
+      "changed_before": [],
+      "changed_after": [
+        {
+          "fragment_id": "F10",
+          "role": "assertion",
+          "start_line": 21,
+          "end_line": 21,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "group": "E3-B+",
+      "task_id": "AN-E09",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E09-01_r1.spec.mjs",
+      "sha256": "ae2bf247b8889cb80033795016af70366da59b9d71013a5aa9b1fd8f0317f50c",
+      "clean_before": true,
+      "clean_after": true,
+      "score_before": 0.825,
+      "score_after": 0.825,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "group": "E3-D",
+      "task_id": "AN-E09",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E09-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E09-01_r1.spec.mjs",
+      "sha256": "7afa82469a2b78a0c3d1e246a03529648e4546877c6e06dccd51b1b350165673",
+      "clean_before": true,
+      "clean_after": false,
+      "score_before": 0.825,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": -1,
+      "semantic_delta": 0.175,
+      "changed_before": [],
+      "changed_after": [
+        {
+          "fragment_id": "F9",
+          "role": "state_read",
+          "start_line": 19,
+          "end_line": 19,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F10",
+          "role": "assertion",
+          "start_line": 20,
+          "end_line": 20,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "group": "E3-B+",
+      "task_id": "AN-E06",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E06-01_r1.spec.mjs",
+      "sha256": "c7b5aa715e98add2d7561e4b310751458b64545ec7db0dbbefd0602c6017b12b",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 0.84,
+      "score_after": 0.84,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "group": "E3-D",
+      "task_id": "AN-E06",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E06-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E06-01_r1.spec.mjs",
+      "sha256": "501ae4c862a79cb4d6639a5cda8bd00d593c16e84a52eff8d52c592cfad01a34",
+      "clean_before": false,
+      "clean_after": true,
+      "score_before": 0.84,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 1,
+      "semantic_delta": 0.16,
+      "changed_before": [
+        {
+          "fragment_id": "F18",
+          "role": "action",
+          "start_line": 41,
+          "end_line": 43,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "violated"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F18",
+          "role": "state_read",
+          "start_line": 43,
+          "end_line": 47,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F19",
+          "role": "action",
+          "start_line": 50,
+          "end_line": 52,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F20",
+          "role": "assertion",
+          "start_line": 55,
+          "end_line": 55,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "group": "E3-B+",
+      "task_id": "AN-E12",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E12-01_r1.spec.mjs",
+      "sha256": "5b9a19b2dcccd7f4a8cda9a128bfcf07e3abcce9df5965cd5ce16947f9e9618c",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 10,
+          "end_line": 10,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "group": "E3-D",
+      "task_id": "AN-E12",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E12-01_r1.spec.mjs",
+      "sha256": "f5f96d14c3773440dea7f38e16d9d0f7d46b979768046812f54abe68ea9b67dd",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 10,
+          "end_line": 10,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F5",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            },
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F8",
+          "role": "state_read",
+          "start_line": 18,
+          "end_line": 18,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F20",
+          "role": "state_read",
+          "start_line": 44,
+          "end_line": 44,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F21",
+          "role": "assertion",
+          "start_line": 45,
+          "end_line": 45,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "action",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F5",
+          "role": "action",
+          "start_line": 12,
+          "end_line": 12,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F6",
+          "role": "state_read",
+          "start_line": 14,
+          "end_line": 14,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            },
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F7",
+          "role": "action",
+          "start_line": 17,
+          "end_line": 17,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F10",
+          "role": "state_read",
+          "start_line": 24,
+          "end_line": 24,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F22",
+          "role": "state_read",
+          "start_line": 50,
+          "end_line": 50,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F23",
+          "role": "assertion",
+          "start_line": 51,
+          "end_line": 51,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E02",
+      "group": "E3-B+",
+      "task_id": "AN-E02",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E02.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E02_r1.spec.mjs",
+      "sha256": "8504d2af85a93b1545fa20fad9baa0b5e8a2c2a933c516d72eb5c5a17a5632d9",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F24",
+          "role": "assertion",
+          "start_line": 47,
+          "end_line": 47,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F24",
+          "role": "action",
+          "start_line": 49,
+          "end_line": 49,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F25",
+          "role": "assertion",
+          "start_line": 51,
+          "end_line": 51,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E02",
+      "group": "E3-D",
+      "task_id": "AN-E02",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E02.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E02_r1.spec.mjs",
+      "sha256": "1a0b954c71d247157afe0ecbf94cf10e5ba08d769c2a1d3b4793f1e29afbfc17",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F24",
+          "role": "assertion",
+          "start_line": 47,
+          "end_line": 47,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F24",
+          "role": "action",
+          "start_line": 49,
+          "end_line": 49,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E04",
+      "group": "E3-B+",
+      "task_id": "AN-E04",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E04.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E04_r1.spec.mjs",
+      "sha256": "92e85981009e239b1484a3a1ce88b6c453771b88de738521ab2532c7a001e67d",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F50",
+          "role": "assertion",
+          "start_line": 66,
+          "end_line": 66,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F55",
+          "role": "action",
+          "start_line": 74,
+          "end_line": 74,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F56",
+          "role": "assertion",
+          "start_line": 75,
+          "end_line": 75,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F57",
+          "role": "state_read",
+          "start_line": 77,
+          "end_line": 77,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F58",
+          "role": "assertion",
+          "start_line": 78,
+          "end_line": 78,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F59",
+          "role": "assertion",
+          "start_line": 80,
+          "end_line": 80,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F60",
+          "role": "assertion",
+          "start_line": 81,
+          "end_line": 81,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F61",
+          "role": "assertion",
+          "start_line": 82,
+          "end_line": 82,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F62",
+          "role": "assertion",
+          "start_line": 83,
+          "end_line": 83,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F50",
+          "role": "assertion",
+          "start_line": 73,
+          "end_line": 73,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F53",
+          "role": "action",
+          "start_line": 80,
+          "end_line": 80,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F54",
+          "role": "assertion",
+          "start_line": 81,
+          "end_line": 81,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F57",
+          "role": "assertion",
+          "start_line": 87,
+          "end_line": 87,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F58",
+          "role": "assertion",
+          "start_line": 88,
+          "end_line": 88,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F59",
+          "role": "assertion",
+          "start_line": 89,
+          "end_line": 89,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F60",
+          "role": "assertion",
+          "start_line": 90,
+          "end_line": 90,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E04",
+      "group": "E3-D",
+      "task_id": "AN-E04",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-B/AN-E04.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E04_r1.spec.mjs",
+      "sha256": "ce812648ab09675f9a3ef3ba3778fb6aab0074f34dc7537f37e6b6e83c99d81b",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F36",
+          "role": "assertion",
+          "start_line": 50,
+          "end_line": 50,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F37",
+          "role": "assertion",
+          "start_line": 51,
+          "end_line": 51,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F38",
+          "role": "assertion",
+          "start_line": 52,
+          "end_line": 52,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F39",
+          "role": "assertion",
+          "start_line": 53,
+          "end_line": 53,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F46",
+          "role": "assertion",
+          "start_line": 61,
+          "end_line": 61,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F47",
+          "role": "assertion",
+          "start_line": 62,
+          "end_line": 62,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F48",
+          "role": "assertion",
+          "start_line": 63,
+          "end_line": 63,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F49",
+          "role": "assertion",
+          "start_line": 64,
+          "end_line": 64,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F53",
+          "role": "state_read",
+          "start_line": 71,
+          "end_line": 71,
+          "semantic_evidence": []
+        },
+        {
+          "fragment_id": "F54",
+          "role": "assertion",
+          "start_line": 72,
+          "end_line": 72,
+          "semantic_evidence": []
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F28",
+          "role": "action",
+          "start_line": 46,
+          "end_line": 46,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F37",
+          "role": "action",
+          "start_line": 58,
+          "end_line": 58,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F38",
+          "role": "assertion",
+          "start_line": 59,
+          "end_line": 59,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-A__BS-E01",
+      "group": "E3-B+",
+      "task_id": "BS-E01",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-A/BS-E01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-A__BS-E01_r1.spec.mjs",
+      "sha256": "43398b9630ab3b42eea00fa26e3de7205eca9c404c36486fc353ea379cf79540",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F5",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 12,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F6",
+          "role": "state_read",
+          "start_line": 14,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F8",
+          "role": "state_read",
+          "start_line": 36,
+          "end_line": 36,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F9",
+          "role": "action",
+          "start_line": 37,
+          "end_line": 37,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F10",
+          "role": "action",
+          "start_line": 38,
+          "end_line": 38,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F16",
+          "role": "state_read",
+          "start_line": 48,
+          "end_line": 48,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F6",
+          "role": "action",
+          "start_line": 37,
+          "end_line": 37,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F7",
+          "role": "assertion",
+          "start_line": 40,
+          "end_line": 40,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F8",
+          "role": "state_read",
+          "start_line": 43,
+          "end_line": 43,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F9",
+          "role": "action",
+          "start_line": 44,
+          "end_line": 44,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F10",
+          "role": "action",
+          "start_line": 47,
+          "end_line": 47,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F15",
+          "role": "state_read",
+          "start_line": 60,
+          "end_line": 60,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-A__BS-E01",
+      "group": "E3-D",
+      "task_id": "BS-E01",
+      "round": 1,
+      "before": "e0_e1_memberA/e1_2_scripts/E1-A/BS-E01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-A__BS-E01_r1.spec.mjs",
+      "sha256": "8240f9d47997c7b87fd9447a09d13766271f9c1529e8852ccaba43197845ad40",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F5",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 12,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F6",
+          "role": "state_read",
+          "start_line": 14,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F8",
+          "role": "state_read",
+          "start_line": 36,
+          "end_line": 36,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F9",
+          "role": "action",
+          "start_line": 37,
+          "end_line": 37,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F10",
+          "role": "action",
+          "start_line": 38,
+          "end_line": 38,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F16",
+          "role": "state_read",
+          "start_line": 48,
+          "end_line": 48,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F17",
+          "role": "assertion",
+          "start_line": 50,
+          "end_line": 50,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F18",
+          "role": "assertion",
+          "start_line": 51,
+          "end_line": 51,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F6",
+          "role": "action",
+          "start_line": 37,
+          "end_line": 37,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F7",
+          "role": "state_read",
+          "start_line": 40,
+          "end_line": 40,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F8",
+          "role": "action",
+          "start_line": 41,
+          "end_line": 41,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F9",
+          "role": "action",
+          "start_line": 44,
+          "end_line": 44,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            },
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F14",
+          "role": "state_read",
+          "start_line": 55,
+          "end_line": 55,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F15",
+          "role": "assertion",
+          "start_line": 56,
+          "end_line": 56,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F17",
+          "role": "assertion",
+          "start_line": 60,
+          "end_line": 60,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E08-01",
+      "group": "E3-B+",
+      "task_id": "AN-E08",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/Qwen__AN-E08-01_r1.spec.mjs",
+      "sha256": "7195b667f5d4b8df43788ee19fdeeecdd00d84ba9efe7e9e8db42806267d2ded",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E08-01",
+      "group": "E3-D",
+      "task_id": "AN-E08",
+      "round": 1,
+      "before": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E08-01.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/Qwen__AN-E08-01_r1.spec.mjs",
+      "sha256": "7195b667f5d4b8df43788ee19fdeeecdd00d84ba9efe7e9e8db42806267d2ded",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E09-01",
+      "group": "E3-D",
+      "task_id": "AN-E09",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E09-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/Qwen__AN-E09-01_r2.spec.mjs",
+      "sha256": "7afa82469a2b78a0c3d1e246a03529648e4546877c6e06dccd51b1b350165673",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E06-01",
+      "group": "E3-B+",
+      "task_id": "AN-E06",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E06-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/Qwen__AN-E06-01_r2.spec.mjs",
+      "sha256": "454e87d653eba0b68ebf12675c5174041a7e12fc84e5e0b0ce72efa34ba320a2",
+      "clean_before": false,
+      "clean_after": true,
+      "score_before": 0.84,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 1,
+      "semantic_delta": 0.16,
+      "changed_before": [
+        {
+          "fragment_id": "F18",
+          "role": "action",
+          "start_line": 41,
+          "end_line": 43,
+          "semantic_evidence": [
+            {
+              "unit": "U5",
+              "status": "violated"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F18",
+          "role": "action",
+          "start_line": 41,
+          "end_line": 43,
+          "semantic_evidence": [
+            {
+              "unit": "U4",
+              "status": "satisfied"
+            },
+            {
+              "unit": "U5",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "group": "E3-B+",
+      "task_id": "AN-E12",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+/Qwen__AN-E12-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/Qwen__AN-E12-01_r2.spec.mjs",
+      "sha256": "46d3cd3874dc5ac714b3fc4bdf2851bb0ed44b92fb396f7c4d855b4cd283840b",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 0.8,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": -0.2,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F5",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 12,
+          "semantic_evidence": [
+            {
+              "unit": "U1",
+              "status": "satisfied"
+            },
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 11,
+          "end_line": 11,
+          "semantic_evidence": []
+        },
+        {
+          "fragment_id": "F5",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 12,
+          "semantic_evidence": []
+        },
+        {
+          "fragment_id": "F6",
+          "role": "state_read",
+          "start_line": 13,
+          "end_line": 13,
+          "semantic_evidence": []
+        },
+        {
+          "fragment_id": "F7",
+          "role": "action",
+          "start_line": 16,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "violated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "Qwen__AN-E12-01",
+      "group": "E3-D",
+      "task_id": "AN-E12",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D/Qwen__AN-E12-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/Qwen__AN-E12-01_r2.spec.mjs",
+      "sha256": "f5f96d14c3773440dea7f38e16d9d0f7d46b979768046812f54abe68ea9b67dd",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "E1-B__AN-E02",
+      "group": "E3-B+",
+      "task_id": "AN-E02",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E02_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E02_r2.spec.mjs",
+      "sha256": "f364e42ce4511490892b62dfe6deb777e24390f8360e58ded5f8f01c9709144b",
+      "clean_before": false,
+      "clean_after": true,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 1,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F27",
+          "role": "assertion",
+          "start_line": 53,
+          "end_line": 53,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F27",
+          "role": "assertion",
+          "start_line": 53,
+          "end_line": 53,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-B__AN-E02",
+      "group": "E3-D",
+      "task_id": "AN-E02",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E02_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E02_r2.spec.mjs",
+      "sha256": "7a644a81e97418be0a759088b056fc3a1bc87248572a959fc66a6144e9651155",
+      "clean_before": false,
+      "clean_after": true,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 1,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F25",
+          "role": "assertion",
+          "start_line": 51,
+          "end_line": 51,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        },
+        {
+          "fragment_id": "F26",
+          "role": "assertion",
+          "start_line": 52,
+          "end_line": 52,
+          "semantic_evidence": [
+            {
+              "unit": "U3",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": []
+    },
+    {
+      "script_id": "E1-B__AN-E04",
+      "group": "E3-B+",
+      "task_id": "AN-E04",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E04_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-B__AN-E04_r2.spec.mjs",
+      "sha256": "92e85981009e239b1484a3a1ce88b6c453771b88de738521ab2532c7a001e67d",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "E1-B__AN-E04",
+      "group": "E3-D",
+      "task_id": "AN-E04",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E04_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-B__AN-E04_r2.spec.mjs",
+      "sha256": "3a7d09fddbcc9e57e07a58caad4711753beb4b2f77f2bf73b90e9e48dcd4ed6f",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F45",
+          "role": "assertion",
+          "start_line": 69,
+          "end_line": 69,
+          "semantic_evidence": []
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F45",
+          "role": "assertion",
+          "start_line": 69,
+          "end_line": 69,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-A__BS-E01",
+      "group": "E3-B+",
+      "task_id": "BS-E01",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+-extended/E1-A__BS-E01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/E1-A__BS-E01_r2.spec.mjs",
+      "sha256": "933e61726f81c28bf331d1227a8a8147ca12540af13c2f5bb3af78c80bf6b2b2",
+      "clean_before": false,
+      "clean_after": true,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": true,
+      "clean_delta": 1,
+      "semantic_delta": 0.0,
+      "changed_before": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 32,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ],
+      "changed_after": [
+        {
+          "fragment_id": "F4",
+          "role": "state_read",
+          "start_line": 12,
+          "end_line": 49,
+          "semantic_evidence": [
+            {
+              "unit": "U2",
+              "status": "satisfied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": "E1-A__BS-E01",
+      "group": "E3-D",
+      "task_id": "BS-E01",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D-extended/E1-A__BS-E01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/E1-A__BS-E01_r2.spec.mjs",
+      "sha256": "8240f9d47997c7b87fd9447a09d13766271f9c1529e8852ccaba43197845ad40",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E08-01",
+      "group": "E3-B+",
+      "task_id": "AN-E08",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-B+-extended/Qwen__AN-E08-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-B+-extended/Qwen__AN-E08-01_r2.spec.mjs",
+      "sha256": "23aaf3824e3651bbf41e886271def6390e88b8899a5551f18cd9f743c38c8cda",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    },
+    {
+      "script_id": "Qwen__AN-E08-01",
+      "group": "E3-D",
+      "task_id": "AN-E08",
+      "round": 2,
+      "before": "e3_memberC/e3_1_repair/E3-D-extended/Qwen__AN-E08-01_r1.spec.mjs",
+      "after": "e3_memberC/e3_1_repair/E3-D-extended/Qwen__AN-E08-01_r2.spec.mjs",
+      "sha256": "23aaf3824e3651bbf41e886271def6390e88b8899a5551f18cd9f743c38c8cda",
+      "clean_before": false,
+      "clean_after": false,
+      "score_before": 1.0,
+      "score_after": 1.0,
+      "terminal_clean": false,
+      "clean_delta": 0,
+      "semantic_delta": 0.0,
+      "changed_before": [],
+      "changed_after": []
+    }
+  ]
+}

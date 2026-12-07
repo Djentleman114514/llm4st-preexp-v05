@@ -1,0 +1,275 @@
+{
+  "snapshot_sha256": "20e10efa527bd539a3c0760d2ec5a288f3757e19f12e78079f3228bb9b209431",
+  "scripts": {
+    "AN-E12-02": "d27b528e1ec9ab66ccd320bdde38507a741a710a6b013a516ef01950eeb5a21c",
+    "AN-E12-03": "9cd30aa3a730f63cfa7afdf102102dd77c03534efcdcddef4274183f774e6ca2"
+  },
+  "cases_per_setting": 10,
+  "isolation": "separate MySQL schema, restricted user, Django process and browser context per worker",
+  "runs": [
+    {
+      "workers": 1,
+      "elapsed_seconds": 72.919,
+      "replays_per_hour": 493.7,
+      "mixed_status_scripts": [],
+      "results": [
+        {
+          "script": "AN-E12-02",
+          "copy": 1,
+          "status": "failed",
+          "duration_ms": 4520,
+          "worker": 0,
+          "reset_ms": 984
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 2,
+          "status": "failed",
+          "duration_ms": 4516,
+          "worker": 0,
+          "reset_ms": 998
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 3,
+          "status": "failed",
+          "duration_ms": 4480,
+          "worker": 0,
+          "reset_ms": 1004
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 4,
+          "status": "failed",
+          "duration_ms": 4483,
+          "worker": 0,
+          "reset_ms": 976
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 5,
+          "status": "failed",
+          "duration_ms": 4448,
+          "worker": 0,
+          "reset_ms": 991
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 1,
+          "status": "passed",
+          "duration_ms": 5703,
+          "worker": 0,
+          "reset_ms": 957
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 2,
+          "status": "passed",
+          "duration_ms": 6273,
+          "worker": 0,
+          "reset_ms": 1014
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 3,
+          "status": "passed",
+          "duration_ms": 6207,
+          "worker": 0,
+          "reset_ms": 995
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 4,
+          "status": "passed",
+          "duration_ms": 5615,
+          "worker": 0,
+          "reset_ms": 1002
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 5,
+          "status": "passed",
+          "duration_ms": 6231,
+          "worker": 0,
+          "reset_ms": 1014
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "elapsed_seconds": 59.227,
+      "replays_per_hour": 607.8,
+      "mixed_status_scripts": [],
+      "results": [
+        {
+          "script": "AN-E12-02",
+          "copy": 1,
+          "status": "failed",
+          "duration_ms": 5390,
+          "worker": 0,
+          "reset_ms": 1024
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 2,
+          "status": "failed",
+          "duration_ms": 5454,
+          "worker": 1,
+          "reset_ms": 1093
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 3,
+          "status": "failed",
+          "duration_ms": 5282,
+          "worker": 0,
+          "reset_ms": 1046
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 4,
+          "status": "failed",
+          "duration_ms": 5336,
+          "worker": 1,
+          "reset_ms": 1098
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 5,
+          "status": "failed",
+          "duration_ms": 5000,
+          "worker": 1,
+          "reset_ms": 1137
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 1,
+          "status": "passed",
+          "duration_ms": 6789,
+          "worker": 0,
+          "reset_ms": 1209
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 2,
+          "status": "passed",
+          "duration_ms": 5920,
+          "worker": 1,
+          "reset_ms": 1081
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 3,
+          "status": "passed",
+          "duration_ms": 5889,
+          "worker": 0,
+          "reset_ms": 1169
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 4,
+          "status": "passed",
+          "duration_ms": 6471,
+          "worker": 1,
+          "reset_ms": 1145
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 5,
+          "status": "passed",
+          "duration_ms": 6508,
+          "worker": 0,
+          "reset_ms": 1229
+        }
+      ]
+    },
+    {
+      "workers": 4,
+      "elapsed_seconds": 26.914,
+      "replays_per_hour": 1337.6,
+      "mixed_status_scripts": [],
+      "results": [
+        {
+          "script": "AN-E12-02",
+          "copy": 1,
+          "status": "failed",
+          "duration_ms": 7645,
+          "worker": 0,
+          "reset_ms": 1355
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 2,
+          "status": "failed",
+          "duration_ms": 7556,
+          "worker": 1,
+          "reset_ms": 1248
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 3,
+          "status": "failed",
+          "duration_ms": 7488,
+          "worker": 2,
+          "reset_ms": 1351
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 4,
+          "status": "failed",
+          "duration_ms": 7687,
+          "worker": 3,
+          "reset_ms": 1388
+        },
+        {
+          "script": "AN-E12-02",
+          "copy": 5,
+          "status": "failed",
+          "duration_ms": 6790,
+          "worker": 2,
+          "reset_ms": 1474
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 1,
+          "status": "passed",
+          "duration_ms": 8489,
+          "worker": 1,
+          "reset_ms": 1468
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 2,
+          "status": "passed",
+          "duration_ms": 8259,
+          "worker": 0,
+          "reset_ms": 1370
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 3,
+          "status": "passed",
+          "duration_ms": 8859,
+          "worker": 3,
+          "reset_ms": 1372
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 4,
+          "status": "passed",
+          "duration_ms": 7359,
+          "worker": 2,
+          "reset_ms": 1301
+        },
+        {
+          "script": "AN-E12-03",
+          "copy": 5,
+          "status": "passed",
+          "duration_ms": 6237,
+          "worker": 0,
+          "reset_ms": 1333
+        }
+      ]
+    }
+  ]
+}

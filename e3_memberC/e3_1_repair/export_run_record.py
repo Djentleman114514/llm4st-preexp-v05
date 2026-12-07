@@ -14,16 +14,20 @@ from schema_validator import validate_run_record  # noqa: E402
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    trace = json.loads((HERE/'trajectories.json').read_text())
+    parser.add_argument('--extended',action='store_true')
+    args=parser.parse_args()
+    trace_name='extended-trajectories.json' if args.extended else 'trajectories.json'
+    trace=json.loads((HERE/trace_name).read_text())
     records = []
     for row in trace['rounds']:
+        if row.get('reused_from_sprint'):
+            continue
         gen = row['generation']
         usage = normalize_usage(gen.get('usage'), gen.get('wall_ms',0))
         model = gen.get('model','qwen3-coder-flash')
         record = {
             'exp_id':'E3.1', 'task_id':row['task_id'], 'group':row['group'],
-            'run_id':f"E3.1-sprint-{row['script_id']}-{row['group']}-r{row['round']}",
+            'run_id':f"E3.1-{'extended' if args.extended else 'sprint'}-{row['script_id']}-{row['group']}-r{row['round']}",
             'model':model, 'thinking_mode':'off', **usage,
             'syntax_valid':row['syntax_valid'],
             'replay_clean_pass':row['outcome']=='passed' if row['results'] else None,
@@ -37,9 +41,10 @@ def main():
         if errors:
             raise ValueError(errors)
         records.append(record)
-    if len(records)!=8 or len({r['run_id'] for r in records})!=8:
-        raise ValueError('Expected eight unique paired repair records')
-    (HERE/'run_record.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
+    if len({r['run_id'] for r in records})!=len(records) or (not args.extended and len(records)!=8):
+        raise ValueError('Unexpected repair records')
+    output='extended-run_record.jsonl' if args.extended else 'run_record.jsonl'
+    (HERE/output).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
 
 
 if __name__=='__main__':
