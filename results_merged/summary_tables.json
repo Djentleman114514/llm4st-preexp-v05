@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at_beijing": "2026-12-07T10:55:53+08:00",
+    "generated_at_beijing": "2026-12-07T11:21:28+08:00",
     "sprint_scope": {
       "total_tasks": 24,
       "dev_tasks": 5,
@@ -15,7 +15,8 @@
     },
     "gate0_note": "Sprint executed on the 24-task kickoff_manifest.json scope (5 dev + 19 eval; AN-D04 and AN-E15 deferred). Formal frozen/tasks_frozen.json remains 26 tasks; Gate 0 freeze checkbox intentionally kept unchecked pending full formal alignment.",
     "frozen_evaluator_sha256_verified": true,
-    "sensitive_scan_clean": true
+    "sensitive_scan_clean": true,
+    "merged_member_c_commit": "f8935f017c0b72b4b0e21be0f0990b49bdcdfc6f"
   },
   "E0_historical_motivation": {
     "source": "report_recompute",
@@ -1423,18 +1424,129 @@
         "cached_input_tokens": 194816,
         "output_tokens": 148278,
         "cost_cny": 0.986956
+      },
+      "memberC_e3_1_extended_20": {
+        "records": 20,
+        "models": [
+          "qwen3-coder-flash"
+        ],
+        "input_tokens": 196900,
+        "cached_input_tokens": 37376,
+        "output_tokens": 16800,
+        "cost_cny": 0.2342
+      },
+      "memberC_e3_3_deepseek_e2d_27": {
+        "records": 27,
+        "models": [
+          "deepseek-flash"
+        ],
+        "input_tokens": 208918,
+        "cached_input_tokens": 110976,
+        "output_tokens": 45792,
+        "cost_cny": 0.119879
       }
     },
-    "total_all_logged_runs_cny": 5.451331,
-    "total_final_effective_runs_cny": 3.917047,
-    "unlogged_note": "Excludes unlogged failed API attempts on qwen3-coder-flash / E2-D / E1-A__AN-E04 (finish_reason=length) and early dev calibration runs stored under local runtime/."
+    "total_all_logged_runs_cny": 5.80541,
+    "total_final_effective_runs_cny": 4.271126,
+    "unlogged_note": "Excludes unlogged failed API attempts on qwen3-coder-flash / E2-D / E1-A__AN-E04 (finish_reason=length), member C's 20 exploratory Qwen E3.3 re-evals (~¥0.286362, unused in attribution/ranking and not stored as run_record), and early dev calibration runs stored under local runtime/.",
+    "sprint_final_effective_runs_cny": 3.917047,
+    "sprint_all_logged_runs_cny": 5.451331
   },
   "uncovered_and_pending_items": [
     "Gate 0 formal 26-task freeze (AN-D04, AN-E15 deferred in 24-task sprint; unified V0.5 seed alignment pending)",
     "E2 controlled set expansion from 30 scripts (6 tasks) to 60 scripts (12 tasks) — optional thickening item",
-    "E3.3 offline process reward & AST-fragment credit assignment — deferred to thickening / post-funding phase",
-    "Multi-worker (2/4 worker) parallel replay stress test & Flaky variance audit — deferred to thickening / post-funding phase",
     "Independent 20% cross-member blind human adjudication for E1.1 same-model scores, E2 real-set flagged cases, and E3.2 held-out fixtures",
+    "Held-out replay on the 16 extended repaired scripts (intentionally excluded from original frozen ranking & held-out verification)",
+    "Broader multi-task worker stress test (current 1/2/4 worker benchmark covers 2 scripts on AN-E12)",
     "Actual GRPO / RFT / DPO policy parameter update and RL training convergence verification — post-funding research milestone"
-  ]
+  ],
+  "E3_extended_thickening": {
+    "source_commit": "f8935f0",
+    "E3_1_extended_8x2x2": {
+      "tasks": 8,
+      "groups": [
+        "E3-B+",
+        "E3-D"
+      ],
+      "max_rounds": 2,
+      "total_repair_rounds": 28,
+      "reused_sprint_calls": 8,
+      "new_qwen_calls": 20,
+      "syntax_valid": "28/28",
+      "baseline_clean_pass": "2/8",
+      "E3_B_plus": {
+        "r1_pass": "2/8",
+        "r2_attempted": 6,
+        "r2_turned_pass": "3/6",
+        "final_pass": "5/8"
+      },
+      "E3_D": {
+        "r1_pass": "2/8",
+        "r2_attempted": 6,
+        "r2_turned_pass": "1/6",
+        "final_pass": "3/8"
+      },
+      "new_api_cost_cny": 0.2342,
+      "note": "R2 triggered only on R1 clean-replay failures; AN-E09 E3-D added '已叫号' assertion which exposed async refresh timing failure even after R2 wait adjustments."
+    },
+    "E3_3_offline_process_credit": {
+      "evaluator": "deepseek-flash / E2-D (frozen, thinking=off)",
+      "dedup_versions_scored": 27,
+      "schema_valid": "27/27",
+      "transitions": 28,
+      "delta_counts": {
+        "zero": 23,
+        "positive": 4,
+        "negative": 1
+      },
+      "mean_semantic_delta_all": 0.01768,
+      "mean_semantic_delta_E3_B_plus": -0.00286,
+      "mean_semantic_delta_E3_D": 0.03821,
+      "rounds_with_ast_span_overlap": 16,
+      "cost_cny": 0.119879,
+      "boundary_note": "AST span overlap records co-location between edited lines and E2-D cited spans rather than single-line causal attribution; 3 failure->pass transitions had 0 semantic delta, reflecting distinct observation dimensions."
+    },
+    "E3_2_E3_4_expanded_pool": {
+      "original_candidates": 80,
+      "final_repaired_scripts": 16,
+      "original_ranking_freeze_sha256": "6352a0cb3dd62261fd7c774acb3eb71a954486604dfdeb87c13f1ed8f03d878e",
+      "heldout_replayed_on_repairs": false,
+      "shortlist_changes": "Only BS-E01 switched Top-1 (all 4 rules R-A/B/C/D switched from failing BS-E01-01 to clean-passing & reward-hitting E1-A__BS-E01__E3-B+__r2); all 4 rules still selected identical scripts across the 4-task shortlist."
+    },
+    "E3_4_worker_benchmark": {
+      "workload": "AN-E12-02 (failing) + AN-E12-03 (passing) x 5 copies = 10 replays per setting",
+      "isolation": "separate MySQL schema, restricted user, Django process and browser context per worker",
+      "runs": [
+        {
+          "workers": 1,
+          "cases": 10,
+          "elapsed_seconds": 72.919,
+          "replays_per_hour": 493.7,
+          "speedup_vs_1w": 1.0,
+          "median_reset_ms": 996.5,
+          "mixed_status_scripts": []
+        },
+        {
+          "workers": 2,
+          "cases": 10,
+          "elapsed_seconds": 59.227,
+          "replays_per_hour": 607.8,
+          "speedup_vs_1w": 1.23,
+          "median_reset_ms": 1117.5,
+          "mixed_status_scripts": []
+        },
+        {
+          "workers": 4,
+          "cases": 10,
+          "elapsed_seconds": 26.914,
+          "replays_per_hour": 1337.6,
+          "speedup_vs_1w": 2.71,
+          "median_reset_ms": 1362.5,
+          "mixed_status_scripts": []
+        }
+      ],
+      "flaky_count_across_30_replays": 0,
+      "scope_note": "Excludes environment service startup; throughput and zero-flaky stability apply strictly to this fixed 2-script same-task workload."
+    }
+  }
 }
