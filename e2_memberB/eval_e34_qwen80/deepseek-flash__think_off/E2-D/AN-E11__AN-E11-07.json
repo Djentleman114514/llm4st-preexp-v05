@@ -1,0 +1,112 @@
+{
+  "task_id": "AN-E11",
+  "script_id": "AN-E11-07",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 基线核查通过：F1 打开会话、F2 进入预约限制页签、F3/F4 分别断言陆明远与蒋文博可见，默认生效中筛选下两者均存在。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 操作核查通过：F5 精确定位陆明远行，F6 仅对 U1 点击解除，F7 填写解除原因，F8 确认解除，未误操作 U2。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 持久化核查通过：F9 刷新后，F10 断言陆明远不可见、F11 断言蒋文博仍可见，符合生效中筛选下 U1 消失 U2 保留的要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 存在偏差：F12 筛选切换正确，F13 陆明远可见正确，但 F14 仅全局断言「已解除」文本可见，未绑定到陆明远行，无法确证 U1 状态为已解除。修复建议：定位陆明远所在行（如 getByText(\"陆明远\").locator(\"..\") 或行级 locator），在该行内断言状态单元格文本为「已解除」。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6605.77,
+    "input_tokens": 5297,
+    "cached_input_tokens": 3200,
+    "output_tokens": 1820,
+    "reasoning_output_tokens": 0
+  }
+}

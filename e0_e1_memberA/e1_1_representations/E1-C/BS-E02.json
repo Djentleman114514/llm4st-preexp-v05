@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E02",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"BookStack 管理后台仪表盘首页\", \"role\": \"Admin\", \"precondition\": \"数据库与会话已复位，处于未登录状态\", \"action\": \"以 Admin 角色登录并进入仪表盘首页（/#/ 或根路径）\", \"expected_result\": \"页面加载完成，存在标题为「Recent Activity」的区块（#recent-activity 卡片，h3 文本为 Recent Activity）\"}, {\"unit_id\": \"U2\", \"object\": \"Recent Activity 活动条目列表\", \"role\": \"Admin\", \"precondition\": \"U1 已完成，Recent Activity 区块可见\", \"action\": \"读取 Recent Activity 区块内全部活动条目，逐条记录其活动描述文本（动作 + 对象名）与相对时间文本\", \"expected_result\": \"成功采集到条目序列，每条均包含可读的活动描述与相对时间文本（如 20 hours ago / 1 day ago / 1 year ago），条目数量与页面渲染的 .activity-list-item 数量一致\"}, {\"unit_id\": \"U3\", \"object\": \"Recent Activity 活动条目的相对时间集合\", \"role\": \"Admin\", \"precondition\": \"U2 已采集到全部条目的相对时间文本\", \"action\": \"对采集到的相对时间文本去重，统计可区分的时间取值个数\", \"expected_result\": \"去重后的相对时间取值至少有 2 个不同值（即至少存在两条可区分时间的活动）\"}, {\"unit_id\": \"U4\", \"object\": \"Recent Activity 活动条目的时间排序\", \"role\": \"Admin\", \"precondition\": \"U2 已按页面显示顺序采集到全部条目的相对时间文本\", \"action\": \"按页面显示精度将相对时间文本解析为时间量级，逐对比较相邻条目的时间先后\", \"expected_result\": \"相邻条目满足从新到旧排列：前一条目的时间不早于后一条目；时间显示相同的相邻条目视为合法（允许相等），一旦出现前一条目早于后一条目即判定失败\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"U2 的条目采集必须在 U1 登录并加载出 Recent Activity 区块之后进行，否则无条目可读\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 的去重统计必须基于 U2 采集到的同一批相对时间文本，不得另行读取或臆造时间值\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U2\", \"to_unit\": \"U4\", \"type\": \"object_consistency\", \"constraint\": \"U4 排序校验使用的条目序列必须与 U2 采集的条目序列完全一致（同一对象、同一页面显示顺序），不得重排或抽样\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"temporal_order\", \"constraint\": \"先完成 U3 确认至少存在 2 个可区分时间值，再执行 U4 的相邻时间先后比较，保证排序校验在存在可区分时间的前提下有意义\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4380,
+    "completion_tokens": 742,
+    "total_tokens": 5122,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224
+    },
+    "prompt_cache_hit_tokens": 4224,
+    "prompt_cache_miss_tokens": 156
+  }
+}

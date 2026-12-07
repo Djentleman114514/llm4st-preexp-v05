@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07-05",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F2-F6：非法 17 位信用代码保存后断言警告文案可见，拦截建档意图已覆盖，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F12-F17：在修改企业 A 之前读取企业 B 两项限额基线，时序与对象均正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F18-F22：企业 A 两项限额精确改为 500/8 并保存，操作正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F23-F26：reload 后重新打开企业 A 并精确断言 500/8，持久化验证正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 57,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F27-F30：reload 后重新打开企业 B 并精确比对基线值，对照不变性验证正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6440.9,
+    "input_tokens": 7666,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1875,
+    "reasoning_output_tokens": 0
+  }
+}

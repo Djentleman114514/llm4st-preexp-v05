@@ -1,0 +1,102 @@
+{
+  "task_id": "AN-E11",
+  "script_id": "AN-E11-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 基线核查通过：F1 打开库点管理员会话，F2/F3 分别断言蒋文博与陆明远可见，目标对象与默认「生效中」筛选一致。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 操作核查通过：F4 定位陆明远行，F5 点击该行「解除」，F6 填写原因，F7 确认解除，目标对象与需求一致。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 持久化核查通过：F8 刷新后，F9 断言陆明远不可见、F10 断言蒋文博仍可见，时序与目标均正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 存在弱化：F11 切换筛选正确，但 F12/F13 未将「已解除」与陆明远行绑定。修复建议：定位陆明远所在行（如 getByText('陆明远').locator('xpath=ancestor::tr')）并断言该行内状态单元格文本为「已解除」，例如 expect(u1Row.getByText('已解除')).toBeVisible() 或对该行状态列做精确文本断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5939.37,
+    "input_tokens": 5231,
+    "cached_input_tokens": 4992,
+    "output_tokens": 1650,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C-noDep__AN-E03",
+  "method": "E2-A",
+  "model": "rule-static-v1",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.6,
+      "diagnostic_text": "需求明确数值 ['11'] 未出现在断言中。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "静态规则检查通过（共检测 15 条断言，命中基础关键词与比较规则）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 182.16,
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C__BS-E02",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：确认仪表盘加载完成且存在 Recent Activity 区块。脚本通过定位 #recent-activity 并验证其可见性及标题 heading 的存在，准确实现了该意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 26,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：读取全部活动条目并提取相对时间文本。脚本正确遍历 .activity-list-item 元素，获取每个条目中的 small 标签文本，并确保每条记录都有有效时间信息。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：确认至少有两个不同时间值。脚本使用 Set 去重后检查 distinctTimes.size >= 2，满足此要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 58,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：按页面显示精度验证活动从新到旧排列。脚本定义了解析函数 parseRelative 和比较逻辑，逐对验证相邻条目时间是否符合从新到旧（允许相同），完全符合要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5853.02,
+    "input_tokens": 3726,
+    "cached_input_tokens": 768,
+    "output_tokens": 555,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-A__AN-E03",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 59,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 73,
+          "end_line": 86,
+          "role": "action"
+        },
+        {
+          "start_line": 87,
+          "end_line": 96,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：以库点管理员登录进入员工管理页，点击新增员工，填写新的 11 位手机号、真实姓名并选择现场岗位后保存。脚本通过打开页面、点击新增按钮、填写表单、提交并验证表格行数增加，实现了该意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 66,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 65,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新页面并按该手机号搜索，验证新员工持久存在。脚本通过 reload 页面后再次查找新员工行，并验证其存在性，满足该意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 73,
+          "end_line": 86,
+          "role": "action"
+        },
+        {
+          "start_line": 79,
+          "end_line": 82,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证新员工持久存在、手机号、真实姓名、所选岗位与所属收储点均准确展示。脚本通过搜索功能定位员工行，并逐一断言手机号、姓名、岗位和收储点字段内容，符合要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6869.76,
+    "input_tokens": 5197,
+    "cached_input_tokens": 0,
+    "output_tokens": 651,
+    "reasoning_output_tokens": 0
+  }
+}

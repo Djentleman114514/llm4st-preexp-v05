@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E14",
+  "group": "E1-B",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"steps\": [{\"step\": 1, \"precondition\": \"会话 1 以创建人账号（同时具管理与审核权限）登录，进入公告管理页 /#/config/announcement，列表中存在该账号创建的草稿公告「V05-E14 测试公告」，状态为「草稿」，操作列含「提交审核」按钮\", \"action\": \"在会话 1 中定位「V05-E14 测试公告」所在行，点击该行操作列的「提交审核」按钮\", \"expected\": \"该公告行状态由「草稿」变为「待审核」\"}, {\"step\": 2, \"precondition\": \"会话 1 中「V05-E14 测试公告」已提交审核\", \"action\": \"在会话 1 中刷新公告管理页\", \"expected\": \"「V05-E14 测试公告」行状态显示为「待审核」；操作列显示「详情」与「删除」按钮，并显示文本「待他人审核」；操作列中不存在「通过」按钮，也不存在「驳回」按钮\"}, {\"step\": 3, \"precondition\": \"会话 2 以另一审核员账号登录，进入公告管理页 /#/config/announcement，列表中可见「V05-E14 测试公告」且状态为「待审核」\", \"action\": \"在会话 2 中定位「V05-E14 测试公告」所在行，点击该行操作列的「通过」按钮，并在弹出的确认框中确认\", \"expected\": \"操作完成后该公告行状态由「待审核」变为「已发布」\"}, {\"step\": 4, \"precondition\": \"会话 2 已对「V05-E14 测试公告」执行通过操作\", \"action\": \"在会话 2 中刷新公告管理页\", \"expected\": \"「V05-E14 测试公告」行状态显示为「已发布」\"}, {\"step\": 5, \"precondition\": \"会话 1 仍保持登录状态\", \"action\": \"在会话 1 中刷新公告管理页\", \"expected\": \"「V05-E14 测试公告」行状态显示为「已发布」，且操作列不再显示「待他人审核」文本\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10686,
+    "completion_tokens": 484,
+    "total_tokens": 11170,
+    "prompt_tokens_details": {
+      "cached_tokens": 7936
+    },
+    "prompt_cache_hit_tokens": 7936,
+    "prompt_cache_miss_tokens": 2750
+  }
+}

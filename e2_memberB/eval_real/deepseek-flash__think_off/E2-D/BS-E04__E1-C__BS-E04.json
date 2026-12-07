@@ -1,0 +1,127 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-C__BS-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F10：精确定位 Recent Activity 中 'created page' + 'Page Template' 唯一活动项，读取并断言用户为 Admin、时间戳非空。无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F11-F13：导航至 Page Template 页面并断言 URL 与标题，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F14-F16：展开并断言 Details 面板可见，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 命中 F17-F20：Details 文本断言包含 activityUser 与 activityTimestamp，但 activityTimestamp 在 F10 仅断言非空，F20 的 toContain 因此只验证了非空子串包含，未验证时间戳与仪表盘记录精确一致。修复建议：在 F10 断言时间戳精确值（如 toBe('20 hours ago') 或匹配具体格式），并在 F20 对 Details 中对应时间戳字段做精确相等断言，而非 toContain 非空子串。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6962.15,
+    "input_tokens": 6682,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1779,
+    "reasoning_output_tokens": 0
+  }
+}

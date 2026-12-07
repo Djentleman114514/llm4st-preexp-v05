@@ -1,0 +1,111 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F3/F4/F5，正确打开 Page Template 并在操作前采集初始评论树（id+text），基线时序合法。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F6/F7/F8/F9，正确填写并保存目标评论文本。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F10/F12/F13/F14/F15/F16/F17/F18，刷新后精确校验总数 +1、原有节点完整保留、新评论存在，时序与强度均达标。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4617.03,
+    "input_tokens": 5745,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1198,
+    "reasoning_output_tokens": 0
+  }
+}

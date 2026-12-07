@@ -1,0 +1,97 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.6,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击新增企业，填写企业名与非法长度信用代码(12345)后保存，断言前端警告提示可见并断言非法企业未出现在列表中，正确实现警告与拦截建档意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 40,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 21,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在修改企业A之前先读取并记录企业B的年度售粮上限与每日预约车次上限初始值，时序正确，符合先记录B初始值的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 49,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求对企业A（东昌府宏丰粮贸有限公司）点击查看及配置并修改限额，但脚本第42-43行定位的是 ENTERPRISE_B（聊城润田农业发展有限公司）并修改其限额，操作对象错配为企业B而非企业A。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "刷新后断言的是企业B的限额为500/8，而需求要求核对企业A两项限额精确持久化为500和8，且企业B保持初始值不变；脚本将断言对象错配为企业B，且未验证企业A的持久化值，也未验证企业B保持初始值。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2046.13,
+    "input_tokens": 3403,
+    "cached_input_tokens": 2560,
+    "output_tokens": 481,
+    "reasoning_output_tokens": 0
+  }
+}

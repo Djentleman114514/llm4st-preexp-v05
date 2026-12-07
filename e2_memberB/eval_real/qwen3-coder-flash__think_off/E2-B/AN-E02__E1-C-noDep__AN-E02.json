@@ -1,0 +1,86 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C-noDep__AN-E02",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U1要求按目标车牌号查询并验证列表中精准呈现对应车牌与农户姓名且不混入其他车牌。脚本通过fill关键词、点击查询按钮后，使用toHaveCount(1)确保只有一条记录，并通过toContainText验证车牌和农户名，同时通过定位第4列单元格确保仅出现目标车牌，符合语义要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U2要求点击进入承运单明细页。脚本通过点击表格中的“V05-E02-0001”按钮跳转至详情页，并通过toHaveURL断言URL路径正确，满足语义要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U3要求确认明细页展示的车牌号、农户姓名与净重（kg）与列表及种子单据一致。脚本通过定位当事人卡片和作业记录卡片分别验证了车牌号、农户姓名和净重（kg）字段内容，与预期一致，满足语义要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9554.57,
+    "input_tokens": 4253,
+    "cached_input_tokens": 3328,
+    "output_tokens": 610,
+    "reasoning_output_tokens": 0
+  }
+}

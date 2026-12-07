@@ -1,0 +1,153 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-A__AN-E05",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 65,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 D1 行定位与基线断言（L12-21、L40-46、L62-65），线上 6/现场 2/最大 11 均精确校验，时序在编辑前，满足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 71,
+          "end_line": 77,
+          "role": "action"
+        },
+        {
+          "start_line": 80,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中编辑、填 10/4、汇总 14 断言、确定后弹窗仍可见与超限提示断言（L30-32、L71-77、L80-83），满足。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 86,
+          "end_line": 91,
+          "role": "action"
+        },
+        {
+          "start_line": 94,
+          "end_line": 96,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中改回 6/2、汇总 8/11 断言、确定后弹窗隐藏断言（L86-91、L94-96），满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 103,
+          "end_line": 103,
+          "role": "action"
+        },
+        {
+          "start_line": 106,
+          "end_line": 109,
+          "role": "state_read"
+        },
+        {
+          "start_line": 112,
+          "end_line": 114,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 reload 后 D1 行线上 0/8、现场 0/2 精确断言（L103、L106-109、L112-114），满足。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 103,
+          "end_line": 103,
+          "role": "action"
+        },
+        {
+          "start_line": 110,
+          "end_line": 110,
+          "role": "state_read"
+        },
+        {
+          "start_line": 117,
+          "end_line": 120,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 D2 基线（L24-27）与 reload 后（L117-120）精确一致断言，满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7486.53,
+    "input_tokens": 15101,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2146,
+    "reasoning_output_tokens": 0
+  }
+}

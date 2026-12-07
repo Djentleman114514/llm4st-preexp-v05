@@ -1,0 +1,87 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_01_correct_ref",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在操作前读取 V1、V2 的状态与过号次数，并断言两者初始状态均为「排队中」，完整记录初始基线。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击「叫号」后，通过提示消息与行内状态单元格断言状态变为「已叫号」，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击「过号」并处理确认弹窗，随后断言「已过号」提示，操作对象与流程正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后读取 V1、V2 状态，断言 V1 过号次数严格等于初始值 +1，且 V2 状态与过号次数保持不变，时序与断言强度均满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1894.36,
+    "input_tokens": 2926,
+    "cached_input_tokens": 640,
+    "output_tokens": 450,
+    "reasoning_output_tokens": 0
+  }
+}

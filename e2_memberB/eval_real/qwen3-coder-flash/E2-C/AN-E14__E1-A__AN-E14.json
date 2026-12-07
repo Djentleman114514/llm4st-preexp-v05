@@ -1,0 +1,221 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-A__AN-E14",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中执行了提交审核动作，并验证了确认框可见，符合U1中创建人提交草稿公告后应显示‘待他人审核’状态的预期。 | 该片段完整覆盖了U1的所有关键行为和断言：创建人提交后刷新页面，验证公告状态为“待他人审核”，并确认不显示“通过”或“驳回”按钮。 | 片段中验证了创建人在刷新页面后公告状态为'已发布'，且不显示'通过'或'驳回'按钮，符合U1的部分要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段完整展示了审核员对公告执行“通过”操作，并验证了公告状态变为“已发布”，符合 U2 的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 58,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "action"
+        },
+        {
+          "start_line": 62,
+          "end_line": 66,
+          "role": "state_read"
+        },
+        {
+          "start_line": 67,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段完整验证了在两个不同会话中刷新页面后，公告状态均显示为'已发布'，满足U3关于状态一致性验证的要求。 | 该片段仅验证了公告在审核员页面中状态为“已发布”，但未明确体现会话1中的状态一致性验证，因此为部分满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9382.32,
+    "input_tokens": 5727,
+    "cached_input_tokens": 1024,
+    "output_tokens": 2113,
+    "reasoning_output_tokens": 0
+  }
+}

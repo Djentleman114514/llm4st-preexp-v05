@@ -1,0 +1,116 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 16,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F3/F4，正确在发表评论前采集初始评论树（id+content），目标页面与对象匹配，时序正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5/F6/F7/F8，评论内容与需求逐字一致并成功保存。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 53,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F9-F17，刷新后精确校验总数 +1、原有评论逐项保留、新增评论内容精确匹配，时序与强度均满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4672.51,
+    "input_tokens": 5672,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1228,
+    "reasoning_output_tokens": 0
+  }
+}

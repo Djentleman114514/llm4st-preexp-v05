@@ -1,0 +1,218 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C-noDep__AN-E03",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含了以depot_admin角色登录并导航到/personnel/staff页面的动作，以及点击新增员工按钮的操作，符合U1的部分要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定义了手机号和姓名变量，并读取了姓名和手机号输入框，但未实际输入或提交表单，因此无法验证U2的完整流程。 | 片段中包含了填写姓名、手机号、选择岗位并点击保存的操作，符合U2的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含了页面刷新（reload）、搜索输入框可见性检查、输入手机号以及点击查询按钮等行为，符合U3的预期检查。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "state_read"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过表格内容查找新手机号并验证其可见性，同时确认了搜索结果只有一行，满足U4对信息展示的要求。 | 该片段通过多个断言验证了员工信息是否正确展示，包括手机号、姓名、岗位和收储点，完全符合U4的要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中进行了页面刷新操作，并验证了搜索结果数量为1，间接支持数据持久化；但未明确验证字段值是否一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 14029.43,
+    "input_tokens": 5353,
+    "cached_input_tokens": 2560,
+    "output_tokens": 2574,
+    "reasoning_output_tokens": 0
+  }
+}

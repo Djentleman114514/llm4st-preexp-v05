@@ -1,0 +1,103 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-A__AN-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 22,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在打开设置放号前读取 D2（2026-12-08）行的线上/现场配额并保存为基线，符合“先记录相邻日期 D2 初始值”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 83,
+          "role": "action"
+        },
+        {
+          "start_line": 85,
+          "end_line": 86,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本打开设置放号弹窗，选择 D3（2026-12-09），将当日最大车辆配额设为 11，并配置上午 08:00-10:00（线上 5、现场 2）与下午 14:00-16:00（线上 3、现场 1）两个启用时段，且校验合计 8/11，完整实现新建计划意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 88,
+          "end_line": 99,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击确定保存、等待弹窗关闭，随后执行 page.reload() 刷新页面并重新定位表格，时序正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 101,
+          "end_line": 113,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后脚本严格断言 D3 线上配额等于 8、现场配额等于 3、时间段显示“2 / 2 段启用”、当日最大配额为 11，断言强度与需求一致。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 115,
+          "end_line": 121,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后脚本重新读取 D2 行线上/现场配额，并与刷新前记录的初始值严格相等比较，验证 D2 不受影响，符合对照对象不变性要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2423.73,
+    "input_tokens": 5011,
+    "cached_input_tokens": 640,
+    "output_tokens": 619,
+    "reasoning_output_tokens": 0
+  }
+}

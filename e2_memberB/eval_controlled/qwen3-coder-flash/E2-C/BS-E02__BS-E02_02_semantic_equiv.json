@@ -1,0 +1,111 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_02_semantic_equiv",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了页面和活动条目时间节点的定位器，但未验证页面是否成功加载或是否存在「Recent Activity」区域，也未检查活动条目及时间戳信息。 | 片段读取了时间节点的文本内容，并断言其数量大于等于2，这支持了U1中关于存在多个活动条目的预期，但未直接验证页面加载或「Recent Activity」区域的存在。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过 `expect(new Set(durations).size >= 2).toBe(true)` 明确验证了至少有两个不同的时间值，符合 U2 的预期检查。 | 片段获取了活动条目时间节点的定位器，但没有实际读取或比较时间值以确认至少有两个不同时间的条目。 | 片段明确断言活动条目数量不少于2，完全符合U2中关于至少两条可区分时间的活动记录的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中使用循环对时间数组进行断言，确保每个元素大于等于前一个元素，满足从新到旧的排序要求。 | 片段仅获取了时间节点的定位器，尚未实现对活动条目按时间排序的验证逻辑。 | 片段仅验证了活动条目数量，但没有检查它们是否按从新到旧的顺序排列，因此无法判断U3的排序要求是否满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7307.16,
+    "input_tokens": 3632,
+    "cached_input_tokens": 2304,
+    "output_tokens": 1653,
+    "reasoning_output_tokens": 0
+  }
+}

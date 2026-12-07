@@ -1,0 +1,158 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 15,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F9：登录会话、表格可见、D2 行日期与线上/现场初始值均在设置放号前读取，基线时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 56,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 72,
+          "end_line": 73,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F10-F47：D3 日期、最大配额 11、两时间段各字段均精确填写并断言，保存后弹窗关闭，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 76,
+          "end_line": 77,
+          "role": "action"
+        },
+        {
+          "start_line": 80,
+          "end_line": 81,
+          "role": "state_read"
+        },
+        {
+          "start_line": 84,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 88,
+          "end_line": 89,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F48-F55：刷新后定位 D3 行，线上配额严格为 8、现场配额严格为 3，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 92,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F56-F57：D3 时间段显示 2 / 2 段启用、当日最大配额精确为 11，刷新后验证，无偏差。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 98,
+          "end_line": 99,
+          "role": "state_read"
+        },
+        {
+          "start_line": 100,
+          "end_line": 101,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F58-F61：刷新后 D2 行线上/现场配额与初始基线严格相等，对照对象不变性验证完整，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8205.09,
+    "input_tokens": 13232,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2169,
+    "reasoning_output_tokens": 0
+  }
+}

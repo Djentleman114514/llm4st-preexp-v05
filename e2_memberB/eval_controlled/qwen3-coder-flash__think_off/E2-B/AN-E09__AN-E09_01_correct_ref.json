@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_01_correct_ref",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 46,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录V1/V2初始状态与过号次数；对V1叫号后状态变已叫号；对V1过号并刷新页面后验证其过号次数+1且V2状态/过号次数不变。脚本完整实现了上述所有意图，包括正确的状态读取、操作执行、断言验证及刷新逻辑，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3367.77,
+    "input_tokens": 3083,
+    "cached_input_tokens": 768,
+    "output_tokens": 282,
+    "reasoning_output_tokens": 0
+  }
+}

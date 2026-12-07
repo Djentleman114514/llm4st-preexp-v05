@@ -1,0 +1,132 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-B__AN-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：登录进入放号页并在设置放号前读取 D2 线上/现场初始值（0/6、0/2），断言具体值，时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 64,
+          "role": "action"
+        },
+        {
+          "start_line": 68,
+          "end_line": 69,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：D3 日期、最大配额 11、上午/下午两段配额均精确填写并断言，保存后弹窗关闭，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 75,
+          "role": "action"
+        },
+        {
+          "start_line": 77,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：reload 后对 D3 行断言线上 0/8、现场 0/3、2/2 段启用、最大配额 11，时序与强度均满足，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 86,
+          "role": "state_read"
+        },
+        {
+          "start_line": 87,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：reload 后 D2 线上/现场配额与初始值精确相等，基线时序正确，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6462.95,
+    "input_tokens": 13514,
+    "cached_input_tokens": 13312,
+    "output_tokens": 1878,
+    "reasoning_output_tokens": 0
+  }
+}

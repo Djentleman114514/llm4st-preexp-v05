@@ -1,0 +1,123 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "Qwen__AN-E09-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5/F6/F7，基线状态与过号次数均在动作前读取，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U2 仅命中叫号动作 F8 L16，缺少叫号后 V1 状态为「已叫号」的断言。建议在 F8 后新增读取 v1Row td nth(7) 并 expect(...).toBe(\"已叫号\")。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F5/F9/F10/F11/F12/F13，基线在动作前、断言在 reload 后，严格等于初始+1，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F6/F7/F10/F14/F15/F16/F17，V2 状态与过号次数刷新后严格不变，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5672.14,
+    "input_tokens": 5738,
+    "cached_input_tokens": 3072,
+    "output_tokens": 1666,
+    "reasoning_output_tokens": 0
+  }
+}

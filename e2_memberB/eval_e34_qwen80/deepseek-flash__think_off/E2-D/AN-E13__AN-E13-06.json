@@ -1,0 +1,129 @@
+{
+  "task_id": "AN-E13",
+  "script_id": "AN-E13-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.275,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "F2 使用 getByRole('button',{name:'冻结'}).nth(0) 命中首行沈立新，而需求要求冻结 E1/周景川。应改为按行定位当事人为「周景川」的行内「冻结」按钮，例如 page.getByRole('row',{name:/周景川/}).getByRole('button',{name:'冻结'}).click()。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "F5 使用 nth(1) 命中第二行周景川的「确认」，需求要求确认 E2/沈立新。应按行定位当事人为「沈立新」的行内「确认」按钮。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "F10/F11 仅断言文本「已冻结」「已确认」全局可见，未绑定行当事人。应改为按行断言，如 expect(page.getByRole('row',{name:/周景川/})).toContainText('已冻结')、expect(page.getByRole('row',{name:/沈立新/})).toContainText('已确认')。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "F13/F14 正负断言颠倒：应断言周景川在预约限制列表可见（且状态为生效中），沈立新不可见。请交换断言对象并补充「生效中」状态校验。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6073.3,
+    "input_tokens": 5238,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1779,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -8,16 +8,16 @@
   "family_relation": "unseen_family",
   "tags": [
     "quota",
-    "boundary",
-    "validation"
+    "upper_bound",
+    "rejection_rollback"
   ],
-  "nl_requirement": "以库点管理员进入每日放号页，找到已预约线上数 online_used=6、线上配额 online_quota=8 的目标日期记录：先打开「加号」弹窗，填 online_delta=-1 但留空调整原因点击确认调整，验证前端拦截提交并提示「请填写调整原因」；再填写调整原因并把 online_delta 设为 -4（使结果 4 < 已预约数 6）点击确认调整，验证请求被拒绝/提示不可减到已预约数以下，刷新页面确认 online_quota 严格保持为 8。",
+  "nl_requirement": "以库点管理员登录进入每日放号页，定位日期 D1 的既有放号计划（两个时间段，线上合计 6、现场合计 2，当日最大车辆配额 11）；点击「编辑」，把两个时间段的线上配额改成合计 14，保存时验证被拒绝并给出提示；随后把线上配额改回合计 8 并保存成功，刷新页面验证 D1 的线上配额为 8、现场配额仍为 2，且相邻日期 D2 的配额保持初始值不变。",
   "start_url": "${AINONG_FRONTEND_URL}/#/booking/quota",
   "roles_and_sessions": [
     "depot_admin"
   ],
   "seed_requirements": [
-    "目标日期记录预设 online_used=6, online_quota=8"
+    "同一库点 D1（今天+2）两段放号：线上 4+2、现场 1+1，当日最大 11；D2（今天+3）线上 5、现场 1"
   ],
   "reset_cmd": "bash shared/ainong_reset.sh",
   "page_context_path": "frozen/tasks/AN-E05/page_context.md",
@@ -27,29 +27,29 @@
   "required_actions": [
     {
       "id": "A1",
-      "description": "确认目标日期初始 online_used=6、online_quota=8"
+      "description": "读取 D1 与 D2 的初始线上/现场配额"
     },
     {
       "id": "A2",
-      "description": "打开加号弹窗，设 online_delta=-1 且留空调整原因点击确认调整"
+      "description": "编辑 D1，把两段线上配额改成合计 14 后保存（应被拒绝）"
     },
     {
       "id": "A3",
-      "description": "填写原因并设 online_delta=-4 点击确认调整，随后刷新页面核对配额"
+      "description": "把 D1 两段线上配额改成合计 8 并保存，刷新后核对 D1 与 D2"
     }
   ],
   "required_assertions": [
     {
       "id": "R1",
-      "description": "留空原因时提示请填写调整原因且弹窗不提交成功"
+      "description": "初始 D1 为线上 0/6、现场 0/2，D2 为线上 0/5、现场 0/1"
     },
     {
       "id": "R2",
-      "description": "online_delta=-4 提交时提示超下界错误且请求被拒绝"
+      "description": "合计 14 超过当日最大 11 时保存被拒绝并出现错误提示，D1 数据未被改动"
     },
     {
       "id": "R3",
-      "description": "刷新页面后目标日期 online_quota 严格保持为 8"
+      "description": "改成合计 8 后保存成功，刷新后 D1 为线上 0/8、现场 0/2，D2 仍为线上 0/5"
     }
   ]
 }

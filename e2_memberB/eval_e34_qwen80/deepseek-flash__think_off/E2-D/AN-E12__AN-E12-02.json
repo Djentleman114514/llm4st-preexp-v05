@@ -1,0 +1,138 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "AN-E12-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.575,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch",
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "U1 仅采集了公告A的初始正文（L22 initialContentA），公告B的初始正文基线缺失。L13-14 读取的是 td.nth(1) 类型列而非正文；L44 的 contentB 被错误地与 initialContentA 比较。修复：在修改A之前，打开B编辑窗读取其正文并保存为 initialContentB（B_before），再关闭B编辑窗，之后才编辑A。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：L25-26 将A正文填充为新文本，L29 点击保存，未修改B。符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：L32 reload 后 L35-36 重开A读取正文，L37 精确断言等于 newContentA，持久化验证成立。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.1,
+      "diagnostic_text": "U4 缺陷：L45 将B的正文与 initialContentA（A的初始正文）比较，而非与 B_before 比较；B_before 从未采集。修复：在U1阶段读取并保存 initialContentB，刷新后打开B编辑窗读取 contentB，断言 expect(contentB).toBe(initialContentB)。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8203.18,
+    "input_tokens": 6157,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1895,
+    "reasoning_output_tokens": 0
+  }
+}

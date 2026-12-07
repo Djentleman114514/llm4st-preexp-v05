@@ -1,0 +1,152 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "AN-E04-08",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2-F6/F8/F10-F12，D2 基线在点击设置放号前读取，定位与取值正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F13-F27，D3 日期、最大配额 11、两段时间与线上/现场配额均与需求逐字匹配，保存动作存在，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F28-F33，刷新后对 D3 的线上 8、现场 3、2/2 段启用、最大配额 11 均有精确断言，时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 69,
+          "end_line": 70,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F10-F12 与 F34-F35，D2 初始值在操作前捕获、刷新后精确比对不变，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6212.03,
+    "input_tokens": 7594,
+    "cached_input_tokens": 4224,
+    "output_tokens": 1846,
+    "reasoning_output_tokens": 0
+  }
+}

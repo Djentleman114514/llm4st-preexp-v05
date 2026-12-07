@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E01",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"Page Template 页面的评论树\", \"role\": \"Admin\", \"precondition\": \"已登录 BookStack，处于初始数据库状态\", \"action\": \"打开 Page Template 页面（/books/book/page/page-template），读取并记录当前完整评论树结构（每条已有评论的文本与层级关系）\", \"expected_result\": \"成功获取并保存初始评论树快照，快照包含页面上当前存在的全部评论节点及其层级，作为后续比对的基线\"}, {\"unit_id\": \"U2\", \"object\": \"Page Template 页面的评论\", \"role\": \"Admin\", \"precondition\": \"U1 已完成，初始评论树快照已记录\", \"action\": \"在 Page Template 页面发表一条内容为「I like this template」的新评论并保存\", \"expected_result\": \"评论保存成功，页面出现内容为「I like this template」的评论节点\"}, {\"unit_id\": \"U3\", \"object\": \"Page Template 页面的评论树\", \"role\": \"Admin\", \"precondition\": \"U2 已完成，评论已保存\", \"action\": \"刷新页面后重新读取完整评论树结构\", \"expected_result\": \"刷新后评论树中恰好新增一条内容为「I like this template」的评论节点，且该节点只出现一次\"}, {\"unit_id\": \"U4\", \"object\": \"Page Template 页面的评论树\", \"role\": \"Admin\", \"precondition\": \"U3 已完成，已获取刷新后的评论树\", \"action\": \"将刷新后的评论树与 U1 记录的初始评论树快照进行比对\", \"expected_result\": \"刷新后的评论树严格等于初始评论树加上恰好一条「I like this template」节点：原有评论节点全部保留、文本与层级不变、无重复、无丢失\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U4\", \"type\": \"state_dependency\", \"constraint\": \"U4 的比对基线必须是 U1 记录的初始评论树快照，且 U1 必须在发表评论之前完成\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"temporal_order\", \"constraint\": \"必须先完成 U2 的评论保存，才能执行 U3 的刷新与重新读取\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"object_consistency\", \"constraint\": \"U1 记录评论树与 U2 发表评论必须针对同一业务对象 Page Template 页面\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U2\", \"to_unit\": \"U4\", \"type\": \"object_consistency\", \"constraint\": \"U4 中判定新增的节点必须与 U2 发表的评论为同一对象，即内容为「I like this template」的那一条\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4595,
+    "completion_tokens": 659,
+    "total_tokens": 5254,
+    "prompt_tokens_details": {
+      "cached_tokens": 4352
+    },
+    "prompt_cache_hit_tokens": 4352,
+    "prompt_cache_miss_tokens": 243
+  }
+}

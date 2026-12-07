@@ -1,0 +1,228 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-B__AN-E04",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段以库点管理员打开每日放号页，定位 D2 行并读取线上/现场配额初始值，且断言其格式符合预期，满足 U1 的加载与记录要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 53,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 59,
+          "role": "action"
+        },
+        {
+          "start_line": 60,
+          "end_line": 64,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段展示了填写日期、最大配额 11、上午时段 08:00-10:00 线上 5 现场 2 的部分动作，但未包含下午时段配置及保存动作，也未验证保存成功，证据不完整。 | 片段包含上午/下午两个时间段的填写与校验，以及点击确定保存，但未展示当日最大配额 11 的填写动作，也未展示保存成功/无报错的断言。 | 片段仅点击「设置放号」并验证对话框及关键输入控件可见，未展示填写配额、配置时间段及保存的完整动作与断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 77,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 81,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含刷新页面后读取 D3 行，并断言线上配额匹配 /0\\s*\\/\\s*8/、现场配额匹配 /0\\s*\\/\\s*3/，与期望的 8 和 3 一致。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 77,
+          "end_line": 78,
+          "role": "state_read"
+        },
+        {
+          "start_line": 82,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言 D3 时间段显示匹配 /2\\s*\\/\\s*2\\s*段启用/，且当日最大配额单元格文本为 \"11\"。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 85,
+          "end_line": 86,
+          "role": "state_read"
+        },
+        {
+          "start_line": 87,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段在刷新后读取 D2 行，并断言其线上/现场配额单元格文本分别等于 d2OnlineInitial 和 d2OfflineInitial，验证不变性。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5775.54,
+    "input_tokens": 7035,
+    "cached_input_tokens": 2432,
+    "output_tokens": 2829,
+    "reasoning_output_tokens": 0
+  }
+}

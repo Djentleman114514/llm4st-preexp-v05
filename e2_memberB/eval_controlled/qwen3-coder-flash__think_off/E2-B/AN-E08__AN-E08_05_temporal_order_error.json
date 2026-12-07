@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_05_temporal_order_error",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 42,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证公告从草稿到提交审核再到已发布最后撤回至草稿的完整状态流转。脚本准确实现了各阶段的状态检查与按钮可见性验证，包括初始草稿状态、提交审核后变为待审核且编辑/撤回按钮隐藏、审核通过后状态更新为已发布并显示撤回按钮、撤回后恢复为草稿并重新显示编辑和提交审核按钮。所有操作和断言均符合需求描述，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3385.28,
+    "input_tokens": 3666,
+    "cached_input_tokens": 0,
+    "output_tokens": 302,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-A__AN-E04",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段读取并验证了D2日期的线上和现场配额信息，符合U1意图单元要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 57,
+          "end_line": 58,
+          "role": "action"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "action"
+        },
+        {
+          "start_line": 72,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 73,
+          "end_line": 73,
+          "role": "action"
+        },
+        {
+          "start_line": 77,
+          "end_line": 77,
+          "role": "action"
+        },
+        {
+          "start_line": 78,
+          "end_line": 78,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段完整地实现了为日期D3创建放号计划并填写配额信息的操作，包括设置最大车辆配额和两个时间段的线上/现场配额。 | 片段中对第二个时间段（row2）进行了开始时间、结束时间及线上/现场配额的设置，符合U2中为D3新建放号计划并填写配额信息的要求。 | 片段开始操作打开设置放号对话框，但尚未完成对D3日期及配额信息的设置，因此无法完全满足U2意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 79,
+          "end_line": 79,
+          "role": "assertion"
+        },
+        {
+          "start_line": 81,
+          "end_line": 81,
+          "role": "assertion"
+        },
+        {
+          "start_line": 83,
+          "end_line": 83,
+          "role": "assertion"
+        },
+        {
+          "start_line": 98,
+          "end_line": 98,
+          "role": "state_read"
+        },
+        {
+          "start_line": 103,
+          "end_line": 103,
+          "role": "assertion"
+        },
+        {
+          "start_line": 107,
+          "end_line": 107,
+          "role": "assertion"
+        },
+        {
+          "start_line": 110,
+          "end_line": 110,
+          "role": "assertion"
+        },
+        {
+          "start_line": 113,
+          "end_line": 113,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中仅验证了row2的时间段和配额值，但未明确说明这些值是否对应D3或是否满足总配额为11等条件，因此无法完全支持U3。 | 片段中通过读取D3行数据并断言其线上配额为8、现场配额为3、时间段为2/2段启用、最大配额为11，完全满足U3要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 116,
+          "end_line": 116,
+          "role": "state_read"
+        },
+        {
+          "start_line": 120,
+          "end_line": 120,
+          "role": "assertion"
+        },
+        {
+          "start_line": 121,
+          "end_line": 121,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过读取D2行数据并断言其线上和现场配额分别等于变量d2OnlineQuota和d2OfflineQuota，表明D2配额未被修改，满足U4要求。 | 片段记录了D2的配额值，但未提供后续验证其是否被修改的信息，因此仅部分满足U4意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 13529.48,
+    "input_tokens": 7246,
+    "cached_input_tokens": 1536,
+    "output_tokens": 2821,
+    "reasoning_output_tokens": 0
+  }
+}

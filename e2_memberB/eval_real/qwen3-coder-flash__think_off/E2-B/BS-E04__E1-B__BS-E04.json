@@ -1,0 +1,49 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-B__BS-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证仪表盘Recent Activity中的Page Template操作记录与Details元数据一致。脚本首先在Recent Activity中定位并提取创建者和时间戳信息，然后点击链接进入页面，再从Details中读取相同信息，并最终比对两者是否一致。整个流程覆盖了所有关键步骤且断言准确，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4983.55,
+    "input_tokens": 3637,
+    "cached_input_tokens": 2816,
+    "output_tokens": 274,
+    "reasoning_output_tokens": 0
+  }
+}

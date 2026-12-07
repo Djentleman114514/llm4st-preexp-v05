@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-B__AN-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F12，D2 基线在操作前读取并断言，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 64,
+          "role": "action"
+        },
+        {
+          "start_line": 68,
+          "end_line": 69,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F13-F52，D3 计划填写与保存完整，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 77,
+          "end_line": 77,
+          "role": "state_read"
+        },
+        {
+          "start_line": 80,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F55-F62，刷新后 D3 四项断言精确且时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "state_read"
+        },
+        {
+          "start_line": 87,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F63-F66 与基线 F9/F10，D2 不变性精确断言且时序正确，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5955.08,
+    "input_tokens": 13514,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1761,
+    "reasoning_output_tokens": 0
+  }
+}

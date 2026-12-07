@@ -1,0 +1,145 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C-noDep__AN-E02",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        },
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过toContainText断言验证了目标车牌号'鲁P12345'、农户名'张农场'以及相关单据号'V05-E02-0001'，并用toHaveCount断言确认仅有一个匹配记录，符合U1的预期检查要求。 | 片段中包含了对查询结果中车牌号和记录条数的断言，符合U1的部分要求，但未直接验证农户信息。 | 该片段完整实现了U1中登录、输入查询关键词、点击查询并验证结果数量为1的流程，符合预期检查要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含进入明细页的操作和部分断言，但未验证明细页的关键字段（如车牌号、农户姓名、净重）是否与列表页及种子单据一致。 | 片段中验证了车牌号('鲁P12345')、农户姓名('张农场')以及净重('18560.00')等关键字段，符合U2对明细页信息一致性的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7464.68,
+    "input_tokens": 4387,
+    "cached_input_tokens": 2048,
+    "output_tokens": 1440,
+    "reasoning_output_tokens": 0
+  }
+}

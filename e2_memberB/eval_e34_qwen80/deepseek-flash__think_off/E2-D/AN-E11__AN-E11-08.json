@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E11",
+  "script_id": "AN-E11-08",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 基线核查通过：进入页面后分别断言陆明远、蒋文博可见，默认生效中筛选成立。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 操作核查通过：定位陆明远行点击解除，填写原因并确认解除，目标对象与操作顺序均正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 持久化核查通过：刷新后陆明远消失、蒋文博仍在生效中，断言时序正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 状态核查通过：切换全部筛选后陆明远行显示「已解除」，目标与断言强度均正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5332.07,
+    "input_tokens": 5225,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1491,
+    "reasoning_output_tokens": 0
+  }
+}

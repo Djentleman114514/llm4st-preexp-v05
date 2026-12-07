@@ -1,0 +1,87 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-B__AN-E05",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 49,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本定位 D1(2026-12-08) 与 D2(2026-12-09) 行，校验 D1 最大配额 11、线上 0/6、现场 0/2、2/2 段启用，并打开编辑对话框校验初始线上 4+2、现场 1+1、开关均启用，完整覆盖既有放号计划初始状态。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 57,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将两段线上配额改为 8+6=14 后点击确定，断言对话框仍可见且出现“超过当日最大车辆配额”提示，正确验证超限被拒绝并给出提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 60,
+          "end_line": 68,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上配额改为 5+3=8，校验对话框合计 0/8 与 10/11 后点击确定，断言对话框关闭，正确验证改回合计 8 后保存成功。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 87,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新定位 D1/D2，断言 D1 线上 0/8、现场 0/2、最大配额 11 不变，且 D2 保持初始 0/5、0/1、1/1 段启用，完整验证持久化与相邻日期不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2095.61,
+    "input_tokens": 4655,
+    "cached_input_tokens": 3072,
+    "output_tokens": 548,
+    "reasoning_output_tokens": 0
+  }
+}

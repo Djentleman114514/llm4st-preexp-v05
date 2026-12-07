@@ -1,0 +1,94 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.6,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在操作前读取 V1、V2 的状态与过号次数，并断言两者初始状态均为「排队中」，符合记录初始状态的需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对 V1 点击「叫号」并断言其状态变为「已叫号」，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "需求要求对 V1 点击「过号」并验证 V1 过号次数 = 初始值+1、V2 保持不变；脚本却对 V2 执行叫号与过号，导致 V1 从未过号（v1After 过号次数未校验），且 V2 被错误修改，业务对象错配并破坏对照对象不变性。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "刷新后仅断言 V1 状态为已叫号、V2 过号次数+1，缺少对 V1 过号次数严格等于初始值+1 的断言，也缺少对 V2 状态与过号次数保持不变的断言，验证对象与强度均偏离需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2457.56,
+    "input_tokens": 2940,
+    "cached_input_tokens": 2304,
+    "output_tokens": 550,
+    "reasoning_output_tokens": 0
+  }
+}

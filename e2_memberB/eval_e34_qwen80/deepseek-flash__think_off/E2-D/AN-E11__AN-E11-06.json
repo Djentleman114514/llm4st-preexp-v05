@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E11",
+  "script_id": "AN-E11-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1/U2 初始存在性验证完整：F2/F3 分别断言蒋文博、陆明远可见，时序在解除动作前，命中。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "仅对 U1 执行解除：F4 定位陆明远行，F5 点击该行解除，F6 填写原因，F7 确认解除，目标对象精确，命中。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新持久化验证完整：F8 reload 后 F9 断言陆明远消失、F10 断言蒋文博仍在，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "切换「全部」筛选正确（F11），陆明远可见（F12），但 F13 仅断言全局「已解除」文字可见，未在陆明远行内断言状态为「已解除」，存在对象-状态绑定弱化。修复建议：定位陆明远所在行（如 getByText('陆明远').locator('..') 或行级 locator），在该行内断言状态单元格文本为「已解除」。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5613.63,
+    "input_tokens": 5211,
+    "cached_input_tokens": 3328,
+    "output_tokens": 1615,
+    "reasoning_output_tokens": 0
+  }
+}

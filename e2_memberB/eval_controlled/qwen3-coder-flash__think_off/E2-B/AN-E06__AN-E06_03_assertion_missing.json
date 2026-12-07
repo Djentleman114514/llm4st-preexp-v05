@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_03_assertion_missing",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：组合筛选条件后验证目标公告精准展示。脚本实际行为：仅在筛选前后断言目标公告存在，未验证其满足所有筛选条件（状态=已发布、类型=收购公告、标题或来源含“夏粮”），也未排除干扰公告。偏差根因：1）验证遗漏（assertion_missing）——未对筛选后的表格内容进行完整校验；2）断言条件弱化（condition_weakened）——使用toContainText而非精确匹配或结构化校验，无法确保只显示符合条件的结果。修复方向：应增加对每条结果的多字段精确校验，并确认干扰项未出现在结果中。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3880.55,
+    "input_tokens": 3097,
+    "cached_input_tokens": 768,
+    "output_tokens": 351,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2：正确以 depot_admin 打开公告管理页并等待表格加载，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F3-F8：状态、类型、关键字三条件均精准选择/输入，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F9/F10：精确断言结果行数为 1，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F11-F17：对唯一结果行逐字段断言状态、类型、标题三条件，无偏差。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F18-F22：目标公告存在性断言 + 三条干扰公告逐一排除断言，覆盖完整，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6434.84,
+    "input_tokens": 5952,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1824,
+    "reasoning_output_tokens": 0
+  }
+}

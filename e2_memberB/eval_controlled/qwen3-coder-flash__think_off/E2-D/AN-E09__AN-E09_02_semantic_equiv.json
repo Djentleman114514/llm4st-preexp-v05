@@ -1,0 +1,146 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_02_semantic_equiv",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中并验证了车辆 V1 和 V2 的初始状态均为“排队中”，符合预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功对车辆 V1 执行“叫号”操作，并验证其状态变更为“已叫号”。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功对车辆 V1 执行“过号”操作并刷新页面，验证其过号次数增加 1，且 V2 的状态与过号次数未受影响。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 15908.08,
+    "input_tokens": 6164,
+    "cached_input_tokens": 1792,
+    "output_tokens": 1693,
+    "reasoning_output_tokens": 0
+  }
+}

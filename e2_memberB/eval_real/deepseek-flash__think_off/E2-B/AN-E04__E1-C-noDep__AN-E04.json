@@ -1,0 +1,103 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 15,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在操作前读取列表第二行（D2）的日期及线上/现场配额初始值，并校验格式，符合“先记录相邻日期 D2 初始值”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 69,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本打开设置放号弹窗，选择 D3 日期，填写当日最大配额 11，并配置上午 08:00-10:00 线上5/现场2、下午 14:00-16:00 线上3/现场1 两个时间段，操作完整且逐项回读校验。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 77,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击确定保存，等待弹窗关闭后刷新页面并等待表格重新可见，时序正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 79,
+          "end_line": 95,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后定位 D3 行，严格断言线上配额为 8（正则 ^\\d+/8$）、现场配额为 3、时间段显示 2 / 2 段启用、当日最大配额为 11，断言强度与需求一致。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 97,
+          "end_line": 101,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新定位 D2 行，断言其线上/现场配额文本与操作前记录的初始值完全相等，验证了无关对照对象不受影响。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2285.06,
+    "input_tokens": 4814,
+    "cached_input_tokens": 2688,
+    "output_tokens": 597,
+    "reasoning_output_tokens": 0
+  }
+}

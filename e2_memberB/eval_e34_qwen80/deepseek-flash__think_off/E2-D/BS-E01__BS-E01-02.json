@@ -1,0 +1,132 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1(L6)，正确打开目标页面，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 17,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F2-F5，在修改前完整采集初始评论文本序列，时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F6-F9，正确填入并保存目标评论，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 在 reload 后正确采集并断言，但断言强度不足：L44 仅校验总数 +1，L47-49 与 L52 仅用 toContain 校验存在性，无法排除重复节点或顺序/层级偏差。修复建议：将 L44-L52 替换为严格全序列比较，例如 expect(updatedComments).toEqual([...initialComments, \"I like this template\"])（或先断言 updatedComments.length === initialComments.length + 1 再逐项 toBe 精确比对），以满足「严格等于初始评论树且恰好新增该条」的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7170.77,
+    "input_tokens": 5633,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1924,
+    "reasoning_output_tokens": 0
+  }
+}

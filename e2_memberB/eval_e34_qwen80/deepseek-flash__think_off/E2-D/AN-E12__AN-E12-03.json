@@ -1,0 +1,193 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "AN-E12-03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F4/F6/F8/F9/F10，正确打开公告 A 编辑窗并读取初始正文 initialContentA，时序在修改前，满足基线读取要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F3/F5/F7/F12/F13/F14，正确打开公告 B 编辑窗并读取初始正文 initialContentB，时序在修改前，满足基线读取要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F16/F17/F18/F19/F20，仅对公告 A 填入 newContentA 并保存，未修改公告 B，满足操作要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F21/F22/F23/F24，reload 后重新打开公告 A 并以 toBe 精确断言正文等于 newContentA，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "state_read"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F21/F26/F27/F28，reload 后重新打开公告 B 并以 toBe 精确断言正文等于 initialContentB，验证 B 未被修改，时序与强度均满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6567.46,
+    "input_tokens": 6586,
+    "cached_input_tokens": 3712,
+    "output_tokens": 2095,
+    "reasoning_output_tokens": 0
+  }
+}

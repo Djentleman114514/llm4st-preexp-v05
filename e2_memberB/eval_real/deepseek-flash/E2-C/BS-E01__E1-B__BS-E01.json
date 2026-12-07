@@ -1,0 +1,162 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-B__BS-E01",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开目标页面并断言标题与描述可见，但未验证 URL 为 /books/book/page/page-template，也未验证评论区域存在且可交互。 | 片段仅断言了标题为 Page Template 的 h1 可见，未涉及 URL 或评论区域可见性，无法完整覆盖 U1。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 62,
+          "end_line": 63,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 28,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段引用了 initialTree 作为对比基准，但未展示其获取或快照记录过程。 | 片段定位评论节点、统计初始数量并初始化空数组，但未展示获取每条评论文本与层级关系并保存快照的逻辑。 | 片段通过循环读取评论节点文本和深度并存入 initialTree，但未展示 initialCount 来源、commentNodes 定义及完整树结构（如父子关系）的保存，证据不完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含填写评论内容并点击保存，且断言新评论文本可见，但未验证成功提示或评论区域刷新，仅部分覆盖。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "state_read"
+        },
+        {
+          "start_line": 63,
+          "end_line": 63,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言目标评论恰好一条，过滤后剩余评论树严格等于初始树，覆盖新增一条且原有节点保留的校验。 | 片段断言了节点总数 = initialCount + 1，并读取了刷新后的评论树及目标评论计数，但未断言原有评论节点全部保留、无重复丢失，也未断言目标评论恰好一条（targetCount 仅读取未断言），且未与初始树进行严格相等比较。 | 片段仅执行页面刷新，未包含刷新后对评论树严格等于初始树且恰好新增一条目标评论的断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4105.23,
+    "input_tokens": 4653,
+    "cached_input_tokens": 1152,
+    "output_tokens": 2004,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-A__BS-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F3/F6/F7/F8/F10/F12/F13/F15，仪表盘活动记录的用户与时间戳均被严格断言，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F17-F20，成功导航至 Page Template 页面并验证 URL/标题/H1，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F21/F22/F24/F26/F28，创建者严格等于仪表盘操作用户，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "state_read"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F29/F31/F33，Details 时间戳严格等于仪表盘时间戳，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5785.76,
+    "input_tokens": 8283,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1557,
+    "reasoning_output_tokens": 0
+  }
+}

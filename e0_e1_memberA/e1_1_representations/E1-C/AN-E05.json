@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E05",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"D1（2026-12-08）放号计划\", \"role\": \"库点管理员\", \"precondition\": \"已登录并进入每日放号页，列表展示 D1 与 D2 两行\", \"action\": \"定位 D1 行并读取当日最大配额、线上号已用/配额、现场号已用/配额、时间段数\", \"expected_result\": \"D1 行显示当日最大配额 11、线上 0 / 6、现场 0 / 2、2 / 2 段启用；同时记录相邻日期 D2（2026-12-09）的当日最大配额 11、线上 0 / 5、现场 0 / 1 作为初始值\"}, {\"unit_id\": \"U2\", \"object\": \"D1（2026-12-08）放号计划\", \"role\": \"库点管理员\", \"precondition\": \"U1 已完成，D1 行存在\", \"action\": \"点击 D1 行的「编辑」按钮\", \"expected_result\": \"弹出标题为「编辑 2026-12-08 的放号」的对话框，配额汇总显示线上 0 / 6、现场 0 / 2、合计 8 / 11，时间段表含上午段线上 4 现场 1、下午段线上 2 现场 1\"}, {\"unit_id\": \"U3\", \"object\": \"D1 编辑弹窗中的两个时间段线上配额\", \"role\": \"库点管理员\", \"precondition\": \"U2 已完成，弹窗打开且两个时间段均启用\", \"action\": \"把上午段线上配额改为 10、下午段线上配额改为 4（合计 14），点击「确定」\", \"expected_result\": \"保存被拒绝，弹窗不关闭，页面给出提示（提示内容表明线上配额合计 14 超过当日最大车辆配额 11 或各时间段配额合计超限），且 D1 数据未被修改\"}, {\"unit_id\": \"U4\", \"object\": \"D1 编辑弹窗中的两个时间段线上配额\", \"role\": \"库点管理员\", \"precondition\": \"U3 已完成，弹窗仍处于打开状态\", \"action\": \"把上午段线上配额改为 6、下午段线上配额改为 2（合计 8），点击「确定」\", \"expected_result\": \"保存成功，弹窗关闭，列表 D1 行线上号显示 0 / 8\"}, {\"unit_id\": \"U5\", \"object\": \"D1（2026-12-08）放号计划\", \"role\": \"库点管理员\", \"precondition\": \"U4 已完成并保存成功\", \"action\": \"刷新页面后重新定位 D1 行并读取线上号、现场号、当日最大配额\", \"expected_result\": \"D1 行线上号已用/配额为 0 / 8、现场号已用/配额为 0 / 2、当日最大配额仍为 11\"}, {\"unit_id\": \"U6\", \"object\": \"D2（2026-12-09）放号计划\", \"role\": \"库点管理员\", \"precondition\": \"U5 已完成，页面已刷新\", \"action\": \"定位相邻日期 D2 行并读取当日最大配额、线上号、现场号\", \"expected_result\": \"D2 行当日最大配额 11、线上 0 / 5、现场 0 / 1，与 U1 记录的初始值完全一致\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U6\", \"type\": \"state_dependency\", \"constraint\": \"U6 的比对基准必须是 U1 中读取到的 D2 初始值，D2 全程不得被编辑\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"temporal_order\", \"constraint\": \"必须先读取 D1 与 D2 的初始值，再打开 D1 编辑弹窗\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U2\", \"to_unit\": \"U3\", \"type\": \"state_dependency\", \"constraint\": \"U3 的配额修改必须在 D1 编辑弹窗打开后进行\"}, {\"dep_id\": \"D4\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"temporal_order\", \"constraint\": \"必须先验证超限保存被拒绝，再改为合计 8 保存\"}, {\"dep_id\": \"D5\", \"from_unit\": \"U3\", \"to_unit\": \"U4\", \"type\": \"object_consistency\", \"constraint\": \"U3 与 U4 修改的必须是同一业务对象 D1 的同一组两个时间段\"}, {\"dep_id\": \"D6\", \"from_unit\": \"U4\", \"to_unit\": \"U5\", \"type\": \"state_dependency\", \"constraint\": \"U5 的刷新校验依赖 U4 保存成功后的状态\"}, {\"dep_id\": \"D7\", \"from_unit\": \"U5\", \"to_unit\": \"U6\", \"type\": \"object_consistency\", \"constraint\": \"U5 校验 D1、U6 校验 D2，两者必须是不同日期行，不得混淆目标对象与干扰对象\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 10203,
+    "completion_tokens": 1189,
+    "total_tokens": 11392,
+    "prompt_tokens_details": {
+      "cached_tokens": 5504
+    },
+    "prompt_cache_hit_tokens": 5504,
+    "prompt_cache_miss_tokens": 4699
+  }
+}

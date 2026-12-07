@@ -1,0 +1,91 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C-noDep__AN-E01",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅执行了填写停用账号用户名、密码并点击登录的动作，未包含任何登录被拒绝或失败提示的断言。 | 片段仅打开 /#/login 会话并读取停用账号对象，未提交登录表单，也未断言登录被拒绝或出现失败提示。 | 片段仅包含对 .el-message 可见性的断言，可视为失败提示证据，但未展示停用账号登录的提交动作，也未验证会话未建立，故证据不足。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言 URL 匹配 /#/login，与“停留在 /login”相关，但未展示登录提交动作，无法确认是停用账号登录失败后的结果。 | 片段在登录前断言 URL 为 /#/login，但未执行停用账号登录提交，无法验证登录失败后仍停留在 /login。 | 片段断言 URL 匹配 /#/login，与停留在登录页一致，但未展示登录提交动作，无法确认该断言紧随停用账号登录失败之后。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含导航至 /#/booking/order 的动作，但本片段内未见重定向回 /#/login 或受保护内容未渲染的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2492.86,
+    "input_tokens": 3575,
+    "cached_input_tokens": 1536,
+    "output_tokens": 1131,
+    "reasoning_output_tokens": 0
+  }
+}

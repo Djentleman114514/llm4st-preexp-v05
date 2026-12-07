@@ -1,0 +1,117 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_05_temporal_order_error",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.8,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F4：正确打开 Page Template 并在任何修改前读取完整评论树 original，时序与目标对象均正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5-F11：文本常量精确、编辑器输入与保存动作完整、保存后可见性断言存在。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 断言内容正确（F13 恰好新增一条、F14 其余严格等于 original），但 F12-F14 在 F15 reload() 之前执行，刷新后无任何断言，未验证刷新持久化。修复建议：将 page.reload() 移到 F12 之前（保存后先 reload，再读取 updated 并执行 F13/F14 断言），确保刷新后验证评论树。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4992.28,
+    "input_tokens": 5536,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1362,
+    "reasoning_output_tokens": 0
+  }
+}

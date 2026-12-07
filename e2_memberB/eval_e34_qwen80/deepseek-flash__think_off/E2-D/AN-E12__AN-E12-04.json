@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "AN-E12-04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.225,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "L10/L11 使用 td:nth-child(3) 读取正文，但该列为「收购品种」而非正文列，导致 A_before/B_before 取值错误；且 B 的正文未在编辑窗/详情中读取。修复：改用正文所在列或打开编辑窗分别读取 A、B 的正文输入框 inputValue 作为 before 基线。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L14 用 .first() 点击编辑，命中列表首行 B（北仓粮情巡查安排），实际修改的是 B 而非 A。修复：定位到包含「南仓小麦样品复核安排」的行，再点击该行内的编辑按钮。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L30 读取 A 正文仍用 td:nth-child(3) 错误列，且 U2 实际修改的是 B，A 未被更新，L34 断言必然失败。修复：确保编辑的是 A，并在刷新后从正文列或编辑窗读取 A 正文再与 newContentA 精确比较。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L11/L31 读取 B 正文用错误列 td:nth-child(3)，且 U2 实际修改了 B，B 正文已变，断言无法真实反映 B 不变。修复：从正文列/编辑窗读取 B 正文作为 before/after，并确保编辑操作只作用于 A。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7114.71,
+    "input_tokens": 5765,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1844,
+    "reasoning_output_tokens": 0
+  }
+}

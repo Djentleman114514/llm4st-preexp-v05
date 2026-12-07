@@ -1,0 +1,132 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-A__BS-E03",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4，正确打开个人主页并定位 Created Content 区域，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5-F12，正确解析 Pages 统计数字 N，基线在导航前读取，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 49,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 53,
+          "role": "state_read"
+        },
+        {
+          "start_line": 60,
+          "end_line": 63,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F13-F33，正确查询用户创建的全部页面列表并读取实际条目数 K，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "state_read"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F31 严格相等断言 N===K，基线 N 在导航前读取，K 在搜索后读取，时序与强度均满足，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4936.47,
+    "input_tokens": 7705,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1475,
+    "reasoning_output_tokens": 0
+  }
+}

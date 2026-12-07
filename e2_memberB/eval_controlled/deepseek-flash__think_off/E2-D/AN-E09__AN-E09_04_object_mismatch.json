@@ -1,0 +1,130 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_04_object_mismatch",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.5,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F5，基线读取与状态断言完整且时序正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F6-F7，V1 叫号操作与状态断言完整正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "U3 严重偏差：L35 过号操作错误作用于 V2 而非 V1；且缺少对 V1 过号次数 === v1Before.passCount+1 的精确断言（L45 仅断言状态）。修复：将 L35 改为 vehicleRow(page, PLATE_V1) 过号，并在 reload 后新增 expect(v1After.passCount).toBe(v1Before.passCount + 1)。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "U4 偏差：L46 断言 V2 过号次数 +1，与需求「保持不变」相反；且缺少 V2 状态不变断言。修复：改为 expect(v2After.passCount).toBe(v2Before.passCount) 并新增 expect(v2After.status).toBe(v2Before.status)。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6369.03,
+    "input_tokens": 6700,
+    "cached_input_tokens": 3456,
+    "output_tokens": 1816,
+    "reasoning_output_tokens": 0
+  }
+}

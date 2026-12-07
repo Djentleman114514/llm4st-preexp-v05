@@ -1,0 +1,1166 @@
+{
+  "dataset": "e1_2_real_40",
+  "generated_at_beijing": "2026-12-07T10:47:25+08:00",
+  "no_ground_truth_f1_policy": "Real generated scripts (e1_2_real_40) have no human deviation ground truth; F1 is intentionally NOT computed or reported here (reserved strictly for controlled scripts).",
+  "dataset_breakdown": {
+    "total_scripts": 40,
+    "e1_groups": [
+      "E1-A",
+      "E1-B",
+      "E1-C-noDep",
+      "E1-C"
+    ],
+    "tasks_count": 10,
+    "ainong_scripts": 24,
+    "bookstack_scripts": 16,
+    "replay_clean_pass_counts": {
+      "true": 6,
+      "false": 18,
+      "null": 16
+    },
+    "replay_null_note": "16 BookStack scripts have replay_clean_pass=null because bash shared/bookstack_reset.sh was unavailable on Member A's host; all 40 scripts are semantically evaluated without live replay."
+  },
+  "integrity": {
+    "expected_outputs": 280,
+    "valid_outputs": 279,
+    "run_record_rows": 279,
+    "schema_errors": 0,
+    "duplicate_run_ids": 0,
+    "non_evaluable_count": 1,
+    "non_evaluable_items": [
+      {
+        "evaluator_key": "qwen__E2-D",
+        "model": "qwen3-coder-flash",
+        "method": "E2-D",
+        "task_id": "AN-E04",
+        "script_id": "E1-A__AN-E04",
+        "group": "E1-A",
+        "replay_clean_pass": false,
+        "root_cause": "finish_reason=length at frozen max_tokens=4096 (prompt_tokens=17115, completion_tokens=4096; per-line fragment_spans expansion truncated mid-JSON)"
+      }
+    ],
+    "frozen_sha256_all_match": true,
+    "frozen_files_checked": 8
+  },
+  "cost_totals_cny": {
+    "deepseek_flash_120_succeeded": 0.449423,
+    "qwen3_coder_flash_119_succeeded": 1.281485,
+    "combined_279_succeeded": 1.730908,
+    "note": "Excludes unlogged API tokens from failed attempts on qwen3-coder-flash / E2-D / E1-A__AN-E04 (finish_reason=length)."
+  },
+  "evaluators": {
+    "rule__E2-A": {
+      "model": "rule-static-v1",
+      "method": "E2-A",
+      "thinking_mode": "n/a",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 3,
+      "deviation_rate": 0.075,
+      "mean_semantic_score": 0.9883,
+      "min_semantic_score": 0.8,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 190.5,
+      "usage_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_hit_rate": 0.0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.0
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.2,
+          "mean_semantic_score": 0.9667
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1,
+          "mean_semantic_score": 0.9867
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 3,
+          "deviation_rate": 0.1667,
+          "mean_semantic_score": 0.9741,
+          "flagged_scripts": [
+            "E1-C__AN-E05",
+            "E1-C-noDep__AN-E03",
+            "E1-C-noDep__AN-E05"
+          ]
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        }
+      },
+      "flagged_scripts": [
+        {
+          "task_id": "AN-E05",
+          "script_id": "E1-C__AN-E05",
+          "group": "E1-C",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.8667,
+          "deviation_types": [
+            "condition_weakened"
+          ]
+        },
+        {
+          "task_id": "AN-E03",
+          "script_id": "E1-C-noDep__AN-E03",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.8,
+          "deviation_types": [
+            "condition_weakened"
+          ]
+        },
+        {
+          "task_id": "AN-E05",
+          "script_id": "E1-C-noDep__AN-E05",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.8667,
+          "deviation_types": [
+            "condition_weakened"
+          ]
+        }
+      ]
+    },
+    "deepseek__E2-B": {
+      "model": "deepseek-flash",
+      "method": "E2-B",
+      "thinking_mode": "off",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 2,
+      "deviation_rate": 0.05,
+      "mean_semantic_score": 0.9881,
+      "min_semantic_score": 0.7,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 1817.32,
+      "usage_totals": {
+        "input_tokens": 151168,
+        "cached_input_tokens": 88320,
+        "cache_hit_rate": 0.5843,
+        "output_tokens": 18157,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.060426
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.2,
+          "mean_semantic_score": 0.9525
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1667,
+          "mean_semantic_score": 0.95,
+          "flagged_scripts": [
+            "E1-C__AN-E01"
+          ]
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.0625,
+          "mean_semantic_score": 0.9891,
+          "flagged_scripts": [
+            "E1-C__BS-E04"
+          ]
+        }
+      },
+      "flagged_scripts": [
+        {
+          "task_id": "AN-E01",
+          "script_id": "E1-C__AN-E01",
+          "group": "E1-C",
+          "replay_clean_pass": true,
+          "overall_semantic_score": 0.7,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "BS-E04",
+          "script_id": "E1-C__BS-E04",
+          "group": "E1-C",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.825,
+          "deviation_types": [
+            "condition_weakened"
+          ]
+        }
+      ]
+    },
+    "deepseek__E2-C": {
+      "model": "deepseek-flash",
+      "method": "E2-C",
+      "thinking_mode": "off",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 38,
+      "deviation_rate": 0.95,
+      "mean_semantic_score": 0.5899,
+      "min_semantic_score": 0.125,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 3706.77,
+      "usage_totals": {
+        "input_tokens": 202864,
+        "cached_input_tokens": 61952,
+        "cache_hit_rate": 0.3054,
+        "output_tokens": 83902,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.19755
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 9,
+          "deviation_rate": 0.9,
+          "mean_semantic_score": 0.6062
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 10,
+          "deviation_rate": 1.0,
+          "mean_semantic_score": 0.605
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 10,
+          "deviation_rate": 1.0,
+          "mean_semantic_score": 0.476
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 9,
+          "deviation_rate": 0.9,
+          "mean_semantic_score": 0.6725
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 5,
+          "deviation_rate": 0.8333,
+          "mean_semantic_score": 0.6354,
+          "flagged_scripts": [
+            "E1-A__AN-E02",
+            "E1-B__AN-E01",
+            "E1-C__AN-E01",
+            "E1-C-noDep__AN-E01",
+            "E1-C-noDep__AN-E02"
+          ]
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 17,
+          "deviation_rate": 0.9444,
+          "mean_semantic_score": 0.6478,
+          "flagged_scripts": [
+            "E1-A__AN-E01",
+            "E1-A__AN-E03",
+            "E1-A__AN-E04",
+            "E1-A__AN-E05",
+            "E1-B__AN-E02",
+            "E1-B__AN-E03",
+            "E1-B__AN-E04",
+            "E1-B__AN-E05",
+            "E1-B__AN-E14",
+            "E1-C__AN-E02",
+            "E1-C__AN-E03",
+            "E1-C__AN-E04",
+            "E1-C__AN-E14",
+            "E1-C-noDep__AN-E03",
+            "E1-C-noDep__AN-E04",
+            "E1-C-noDep__AN-E05",
+            "E1-C-noDep__AN-E14"
+          ]
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 16,
+          "deviation_rate": 1.0,
+          "mean_semantic_score": 0.5078,
+          "flagged_scripts": [
+            "E1-A__BS-E01",
+            "E1-A__BS-E02",
+            "E1-A__BS-E03",
+            "E1-A__BS-E04",
+            "E1-B__BS-E01",
+            "E1-B__BS-E02",
+            "E1-B__BS-E03",
+            "E1-B__BS-E04",
+            "E1-C__BS-E01",
+            "E1-C__BS-E02",
+            "E1-C__BS-E03",
+            "E1-C__BS-E04",
+            "E1-C-noDep__BS-E01",
+            "E1-C-noDep__BS-E02",
+            "E1-C-noDep__BS-E03",
+            "E1-C-noDep__BS-E04"
+          ]
+        }
+      },
+      "flagged_scripts": {
+        "count": 38,
+        "unflagged_scripts": [
+          "E1-A__AN-E14",
+          "E1-C__AN-E05"
+        ]
+      }
+    },
+    "deepseek__E2-D": {
+      "model": "deepseek-flash",
+      "method": "E2-D",
+      "thinking_mode": "off",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 2,
+      "deviation_rate": 0.05,
+      "mean_semantic_score": 0.9904,
+      "min_semantic_score": 0.7667,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 6055.06,
+      "usage_totals": {
+        "input_tokens": 337246,
+        "cached_input_tokens": 158848,
+        "cache_hit_rate": 0.471,
+        "output_tokens": 66049,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.191447
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.2,
+          "mean_semantic_score": 0.9617
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1667,
+          "mean_semantic_score": 0.9611,
+          "flagged_scripts": [
+            "E1-C__AN-E01"
+          ]
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.0625,
+          "mean_semantic_score": 0.9906,
+          "flagged_scripts": [
+            "E1-C__BS-E04"
+          ]
+        }
+      },
+      "flagged_scripts": [
+        {
+          "task_id": "AN-E01",
+          "script_id": "E1-C__AN-E01",
+          "group": "E1-C",
+          "replay_clean_pass": true,
+          "overall_semantic_score": 0.7667,
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ]
+        },
+        {
+          "task_id": "BS-E04",
+          "script_id": "E1-C__BS-E04",
+          "group": "E1-C",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.85,
+          "deviation_types": [
+            "condition_weakened"
+          ]
+        }
+      ]
+    },
+    "qwen__E2-B": {
+      "model": "qwen3-coder-flash",
+      "method": "E2-B",
+      "thinking_mode": "off",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 0,
+      "deviation_rate": 0.0,
+      "mean_semantic_score": 1.0,
+      "min_semantic_score": 1.0,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 5916.3,
+      "usage_totals": {
+        "input_tokens": 162869,
+        "cached_input_tokens": 55552,
+        "cache_hit_rate": 0.3411,
+        "output_tokens": 18438,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.192185
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        }
+      },
+      "flagged_scripts": []
+    },
+    "qwen__E2-C": {
+      "model": "qwen3-coder-flash",
+      "method": "E2-C",
+      "thinking_mode": "off",
+      "evaluated": 40,
+      "expected": 40,
+      "missing_scripts": [],
+      "has_deviation_count": 7,
+      "deviation_rate": 0.175,
+      "mean_semantic_score": 0.9531,
+      "min_semantic_score": 0.5,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 10691.31,
+      "usage_totals": {
+        "input_tokens": 197658,
+        "cached_input_tokens": 62464,
+        "cache_hit_rate": 0.316,
+        "output_tokens": 83742,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.482655
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1,
+          "mean_semantic_score": 0.985
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1,
+          "mean_semantic_score": 0.985
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 4,
+          "deviation_rate": 0.4,
+          "mean_semantic_score": 0.8875
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1,
+          "mean_semantic_score": 0.955
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.3333,
+          "mean_semantic_score": 0.8417,
+          "flagged_scripts": [
+            "E1-C__AN-E01",
+            "E1-C-noDep__AN-E01"
+          ]
+        },
+        "false": {
+          "evaluated": 18,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.1111,
+          "mean_semantic_score": 0.9813,
+          "flagged_scripts": [
+            "E1-B__AN-E05",
+            "E1-C-noDep__AN-E05"
+          ]
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 3,
+          "deviation_rate": 0.1875,
+          "mean_semantic_score": 0.9633,
+          "flagged_scripts": [
+            "E1-A__BS-E02",
+            "E1-C-noDep__BS-E02",
+            "E1-C-noDep__BS-E03"
+          ]
+        }
+      },
+      "flagged_scripts": [
+        {
+          "task_id": "BS-E02",
+          "script_id": "E1-A__BS-E02",
+          "group": "E1-A",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.85,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "AN-E05",
+          "script_id": "E1-B__AN-E05",
+          "group": "E1-B",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.85,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "AN-E01",
+          "script_id": "E1-C__AN-E01",
+          "group": "E1-C",
+          "replay_clean_pass": true,
+          "overall_semantic_score": 0.55,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "AN-E01",
+          "script_id": "E1-C-noDep__AN-E01",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": true,
+          "overall_semantic_score": 0.5,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "AN-E05",
+          "script_id": "E1-C-noDep__AN-E05",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.8125,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "BS-E02",
+          "script_id": "E1-C-noDep__BS-E02",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.75,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "BS-E03",
+          "script_id": "E1-C-noDep__BS-E03",
+          "group": "E1-C-noDep",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.8125,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        }
+      ]
+    },
+    "qwen__E2-D": {
+      "model": "qwen3-coder-flash",
+      "method": "E2-D",
+      "thinking_mode": "off",
+      "evaluated": 39,
+      "expected": 40,
+      "missing_scripts": [
+        "E1-A__AN-E04"
+      ],
+      "has_deviation_count": 3,
+      "deviation_rate": 0.0769,
+      "mean_semantic_score": 0.984,
+      "min_semantic_score": 0.75,
+      "max_semantic_score": 1.0,
+      "slicing_missed_warning_count": 0,
+      "slicing_missed_warning_rate": 0.0,
+      "mean_wall_ms": 24348.92,
+      "usage_totals": {
+        "input_tokens": 346901,
+        "cached_input_tokens": 73472,
+        "cache_hit_rate": 0.2118,
+        "output_tokens": 79632,
+        "reasoning_output_tokens": 0,
+        "cost_cny": 0.606645
+      },
+      "by_e1_group": {
+        "E1-A": {
+          "evaluated": 9,
+          "expected": 10,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.2222,
+          "mean_semantic_score": 0.9567
+        },
+        "E1-B": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C-noDep": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0
+        },
+        "E1-C": {
+          "evaluated": 10,
+          "expected": 10,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.1,
+          "mean_semantic_score": 0.9767
+        }
+      },
+      "by_replay_clean_pass": {
+        "true": {
+          "evaluated": 6,
+          "has_deviation_count": 0,
+          "deviation_rate": 0.0,
+          "mean_semantic_score": 1.0,
+          "flagged_scripts": []
+        },
+        "false": {
+          "evaluated": 17,
+          "has_deviation_count": 1,
+          "deviation_rate": 0.0588,
+          "mean_semantic_score": 0.9918,
+          "flagged_scripts": [
+            "E1-A__AN-E01"
+          ]
+        },
+        "null": {
+          "evaluated": 16,
+          "has_deviation_count": 2,
+          "deviation_rate": 0.125,
+          "mean_semantic_score": 0.9698,
+          "flagged_scripts": [
+            "E1-A__BS-E01",
+            "E1-C__BS-E01"
+          ]
+        }
+      },
+      "flagged_scripts": [
+        {
+          "task_id": "AN-E01",
+          "script_id": "E1-A__AN-E01",
+          "group": "E1-A",
+          "replay_clean_pass": false,
+          "overall_semantic_score": 0.86,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "BS-E01",
+          "script_id": "E1-A__BS-E01",
+          "group": "E1-A",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.75,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        },
+        {
+          "task_id": "BS-E01",
+          "script_id": "E1-C__BS-E01",
+          "group": "E1-C",
+          "replay_clean_pass": null,
+          "overall_semantic_score": 0.7667,
+          "deviation_types": [
+            "assertion_missing"
+          ]
+        }
+      ]
+    }
+  },
+  "silent_failure_crosstab_pass6": {
+    "E1-A__AN-E02": {
+      "task_id": "AN-E02",
+      "group": "E1-A",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.8125,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    },
+    "E1-A__AN-E14": {
+      "task_id": "AN-E14",
+      "group": "E1-A",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    },
+    "E1-B__AN-E01": {
+      "task_id": "AN-E01",
+      "group": "E1-B",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.75,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    },
+    "E1-C__AN-E01": {
+      "task_id": "AN-E01",
+      "group": "E1-C",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.7,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.75,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.7667,
+          "deviation_types": [
+            "assertion_missing",
+            "condition_weakened"
+          ],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.55,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    },
+    "E1-C-noDep__AN-E01": {
+      "task_id": "AN-E01",
+      "group": "E1-C-noDep",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.25,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.5,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    },
+    "E1-C-noDep__AN-E02": {
+      "task_id": "AN-E02",
+      "group": "E1-C-noDep",
+      "replay_clean_pass": true,
+      "evaluators": {
+        "rule__E2-A": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-C": {
+          "has_deviation": true,
+          "overall_semantic_score": 0.25,
+          "deviation_types": [
+            "assertion_missing"
+          ],
+          "slicing_missed_warning": false
+        },
+        "deepseek__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-B": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-C": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        },
+        "qwen__E2-D": {
+          "has_deviation": false,
+          "overall_semantic_score": 1.0,
+          "deviation_types": [],
+          "slicing_missed_warning": false
+        }
+      }
+    }
+  }
+}

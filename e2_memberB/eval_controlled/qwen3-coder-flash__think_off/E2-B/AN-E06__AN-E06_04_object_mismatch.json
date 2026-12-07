@@ -1,0 +1,55 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_04_object_mismatch",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "测试意图要求筛选出同时满足状态=已发布、类型=收购公告、标题或来源包含‘夏粮’的公告，并排除干扰项。脚本中未正确设置类型为‘收购公告’，而是设置为‘政策信息’，导致对象错配；且仅验证了结果数量为1并逐行校验内容，但未明确验证目标公告为‘V05夏粮小麦集中收购公告’，也未验证其他干扰项已被排除，存在验证遗漏。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3524.22,
+    "input_tokens": 3212,
+    "cached_input_tokens": 768,
+    "output_tokens": 341,
+    "reasoning_output_tokens": 0
+  }
+}

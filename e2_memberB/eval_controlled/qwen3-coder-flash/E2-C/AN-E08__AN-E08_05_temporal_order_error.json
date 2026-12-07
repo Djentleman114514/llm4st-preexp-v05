@@ -1,0 +1,162 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_05_temporal_order_error",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段验证了公告创建后的初始状态为「草稿」，并确认了「编辑」和「提交审核」按钮可见，符合 U1 的预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中验证了公告状态为「待审核」，并且确认了「编辑」和「撤回」按钮不可见，符合 U2 的预期检查。 | 该片段执行了提交审核动作，但未验证提交审核后状态是否变为「待审核」或按钮是否消失，因此无法判断 U2 是否满足。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中验证了公告状态为「已发布」，并且确认「编辑」按钮不可见、「撤回」按钮可见，符合 U3 的预期检查。 | 片段执行了审核员点击「通过」的操作，但未包含对状态更新为「已发布」及「撤回」按钮出现的验证，因此无法完全满足 U3。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中执行了「撤回」按钮点击动作，但未提供关于状态回退至「草稿」及按钮恢复的断言，因此仅部分满足 U4 验证要求。 | 片段中验证了公告状态为「草稿」，并确认「编辑」和「提交审核」按钮可见，符合 U4 中关于撤回后状态恢复至「草稿」及按钮恢复的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 11083.15,
+    "input_tokens": 4935,
+    "cached_input_tokens": 1024,
+    "output_tokens": 2175,
+    "reasoning_output_tokens": 0
+  }
+}

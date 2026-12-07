@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E04",
+  "group": "E1-A",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "测试计划：仪表盘 Recent Activity 与 Page Template 页面 Details 元数据一致性验证\n\n1. 前置条件：测试环境已复位，浏览器会话为空，数据库处于初始状态。\n   操作：以管理员角色登录 BookStack，进入仪表盘首页（URL 为站点根路径）。\n   预期结果：页面加载成功，标题为「BookStack」，页面中可见「Recent Activity」卡片区域。\n\n2. 前置条件：已停留在仪表盘首页。\n   操作：在「Recent Activity」卡片内定位目标活动条目——即操作对象为「Page Template」、动作文本为「created page」的那一条记录（注意与同一卡片中「commented on Page Template」的干扰条目区分，也与「created page Page」「created page Page 1」等其他页面条目区分）。\n   预期结果：该条目存在且唯一可定位；条目内包含操作者链接「Admin」与时间戳文本「20 hours ago」。\n\n3. 前置条件：已定位到目标活动条目。\n   操作：读取并记录该条目的操作者名称与时间戳文本，作为基准值（操作者记为 A，时间戳记为 T）。\n   预期结果：成功取得 A 与 T 两个值，且均非空；A 为「Admin」，T 为「20 hours ago」。\n\n4. 前置条件：已记录基准值 A 与 T。\n   操作：点击该活动条目中的「Page Template」链接，跳转到 Page Template 页面。\n   预期结果：页面跳转成功，URL 为 /books/book/page/page-template，页面标题为「Page Template | BookStack」，主内容区显示一级标题「Page Template」。\n\n5. 前置条件：已进入 Page Template 页面。\n   操作：打开页面右侧的「Details」元数据面板（通过页面上的「Toggle Details」按钮展开）。\n   预期结果：「Details」面板展开并可见，面板内展示该页面的创建者与创建时间等元数据字段。\n\n6. 前置条件：「Details」面板已展开。\n   操作：读取「Details」面板中的创建者字段值，与第 3 步记录的基准值 A 进行比对。\n   预期结果：Details 中的创建者与仪表盘活动记录的操作者一致，均为「Admin」。\n\n7. 前置条件：「Details」面板已展开。\n   操作：读取「Details」面板中的创建时间戳字段值，与第 3 步记录的基准值 T 进行比对。\n   预期结果：Details 中的创建时间戳与仪表盘活动记录的时间戳一致，均为「20 hours ago」（若两处展示粒度不同，则需换算后指向同一时间点，且不得出现相互矛盾的时间值）。",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 4410,
+    "completion_tokens": 565,
+    "total_tokens": 4975,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224
+    },
+    "prompt_cache_hit_tokens": 4224,
+    "prompt_cache_miss_tokens": 186
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C__AN-E01",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开 /#/login 会话并读取停用账号，填入用户名和密码，但未提交登录，也未断言登录被拒绝或出现失败提示。 | 片段仅包含点击登录按钮的动作，未展示登录被拒绝、失败提示或会话未建立的断言，无法验证 U1 的预期检查。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅打开 /#/login 页面，未提交登录，也未断言提交后 URL 仍为 /#/login 或表单仍可见。 | 片段仅断言密码输入框可见，未涉及停用账号登录失败后的 URL 保持或表单可见性验证，证据不足。 | 片段包含 URL 匹配 /#/login 的断言，以及登录表单元素（欢迎回来标题、用户名输入框）可见的断言，满足 U2 的检查要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段执行了导航至 /#/booking/order，并断言最终 URL 匹配 /#/login 且登录页标题可见，符合路由守卫重定向预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3001.4,
+    "input_tokens": 3707,
+    "cached_input_tokens": 2048,
+    "output_tokens": 1367,
+    "reasoning_output_tokens": 0
+  }
+}

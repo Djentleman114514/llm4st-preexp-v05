@@ -1,0 +1,108 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 18,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1以创建人登录进入公告页，定位目标公告行并断言初始为「草稿」且「编辑」「提交审核」按钮可见，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击提交审核并确认，刷新后断言状态变为「待审核」且编辑、撤回按钮均隐藏，时序与断言强度正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 34,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "独立会话2以审核员登录，定位待审核公告并点击「通过」确认发布，符合需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "回到会话1刷新后断言状态为「已发布」、编辑按钮隐藏且「撤回」按钮可见，符合需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 49,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1点击撤回并确认，刷新后断言状态回到「草稿」且「编辑」「提交审核」按钮恢复可见、撤回隐藏，完整闭环。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1679.15,
+    "input_tokens": 3447,
+    "cached_input_tokens": 2432,
+    "output_tokens": 462,
+    "reasoning_output_tokens": 0
+  }
+}

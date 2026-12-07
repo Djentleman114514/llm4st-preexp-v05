@@ -1,0 +1,71 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-C-noDep__AN-E01",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本使用停用账号用户名与原密码填入登录表单并点击登录，正确执行了停用账号登录尝试操作。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "登录后断言 URL 仍为 /#/login 且 .el-message 失败提示可见，完整覆盖登录被拒绝并给出失败提示、页面停留在 /login 的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "直接导航至 /#/booking/order 后断言 URL 被重定向回 /#/login 并验证登录页标题可见，正确验证了路由守卫重定向行为。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1411.22,
+    "input_tokens": 2189,
+    "cached_input_tokens": 1664,
+    "output_tokens": 348,
+    "reasoning_output_tokens": 0
+  }
+}

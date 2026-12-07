@@ -1,0 +1,131 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-C-noDep__BS-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 73,
+          "role": "assertion"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅对 parsed 数组元素做非空断言，未展示读取 Recent Activity 条目文本与相对时间的动作，也未验证条目数量与页面一致。 | 片段定位了 Recent Activity 卡片并获取了活动条目 locator，但未读取条目文本或相对时间，也未断言条目数量与页面一致。 | 片段遍历所有条目，读取每条条目的 timeText、linkTexts 和 fullText，并断言这些字段非空，覆盖了获取全部活动条目文本与相对时间的要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅获取活动条目 locator，未统计条目数量，也未检查至少两条条目时间可区分。 | 片段收集了每条条目的 timeText，但未断言至少存在两条条目且其相对时间不完全相同，缺少可区分时间的验证。 | 通过 Set 统计不同 timeText 并断言其大小 >= 2，直接验证了至少两条活动条目的相对时间可区分。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 76,
+          "end_line": 78,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 58,
+          "role": "state_read"
+        },
+        {
+          "start_line": 60,
+          "end_line": 68,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 70,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段对 parsed 数组做相邻比较，但使用 toBeGreaterThanOrEqual 仅验证非递减，未明确验证从新到旧的时间顺序语义，且 parsed 内容与时间字段的对应关系未在本片段展示。 | 片段仅获取活动条目 locator，未读取相对时间，也未验证从新到旧的排序。 | 片段定义了相对时间解析逻辑并映射 entries，但未对解析后的时间序列进行从新到旧的顺序断言，缺少顺序验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2848.45,
+    "input_tokens": 4173,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1441,
+    "reasoning_output_tokens": 0
+  }
+}

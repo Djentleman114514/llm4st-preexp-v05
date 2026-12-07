@@ -1,0 +1,207 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C-noDep__AN-E05",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.8125,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了D1和D2行并触发编辑按钮，也验证了编辑对话框及部分初始状态（'0 / 6'），但未完整验证所有预期检查项，如现场合计、最大配额等。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过对话框可见性及文本内容断言系统拒绝操作，并填充了线上配额后点击确定按钮，符合U2的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段通过读取线上配额输入框并填充数值'8'和'6'，然后点击确定按钮完成保存操作，符合U3中恢复线上配额为8并成功保存的要求。 | 片段中读取了D1行并验证了线上配额为8（'0 / 8'）和现场配额为2（'0 / 2'），符合U3中关于恢复配额并验证数据正确的预期。 | 片段中完成了恢复线上配额和保存操作，但未验证页面刷新后数据是否正确，因此无法确认是否满足U3要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中定位了D1和D2行，但未对D2的配额进行任何验证，因此无法确认其是否保持初始值。 | 片段中读取了D2行并验证了线上配额为5（'0 / 5'）和现场配额为1（'0 / 1'），表明D2的配额在操作前后保持一致，满足U4要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 11436.58,
+    "input_tokens": 5010,
+    "cached_input_tokens": 1536,
+    "output_tokens": 2425,
+    "reasoning_output_tokens": 0
+  }
+}

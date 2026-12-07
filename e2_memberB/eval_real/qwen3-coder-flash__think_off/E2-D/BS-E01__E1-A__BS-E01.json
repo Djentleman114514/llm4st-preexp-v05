@@ -1,0 +1,141 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-A__BS-E01",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中所有与U1相关的片段，包括页面打开、标题/描述验证、评论节点定位及评论树采集逻辑。断言满足需求，时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "评论发布与刷新动作已执行，但缺乏断言确认评论是否成功提交。应增加一个断言以确保评论内容被正确保存。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功命中所有与U3相关的片段，包括刷新后评论树采集、目标评论过滤、以及三个关键断言（数量、完整性、长度）。断言强度满足需求，时序合理，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 20385.92,
+    "input_tokens": 6543,
+    "cached_input_tokens": 0,
+    "output_tokens": 1733,
+    "reasoning_output_tokens": 0
+  }
+}

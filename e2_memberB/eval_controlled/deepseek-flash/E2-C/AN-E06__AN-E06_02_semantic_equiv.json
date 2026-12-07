@@ -1,0 +1,163 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_02_semantic_equiv",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开了公告管理页并定位表格与筛选下拉框，但未断言搜索框、状态/类型两个combobox及表格列的存在，也未验证列表数据行加载。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了状态下拉选择「已发布」，但片段内未见对可见行状态列的断言。 | 片段断言所有可见行文本包含「已发布」，可间接支持状态筛选结果，但未展示状态筛选动作，且断言混合了类型与关键字条件，无法单独确认状态筛选生效。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了类型下拉选择「收购公告」，但片段内未见对可见行类型列的断言。 | 片段断言所有可见行文本包含「收购公告」，可间接支持类型筛选结果，但未展示类型筛选动作，且断言混合了状态与关键字条件，无法单独确认类型筛选生效。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段在标题搜索框填入「夏粮」，但片段内未见对结果标题/来源包含关键字的断言。 | 片段断言所有可见行文本包含「夏粮」，可间接支持关键字过滤结果，但未展示搜索输入动作，且断言混合了状态与类型条件，无法单独确认关键字过滤生效。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段依次设置了状态、类型、关键字三个条件并读取可见行，但片段内未见对组合结果集精准匹配及干扰项排除的断言。 | 片段仅断言表格包含目标公告V05夏粮小麦集中收购公告，但未设置状态/类型/关键字组合条件，也未断言干扰公告被排除。 | 片段断言可见行数量为1，且所有可见行文本同时包含「已发布」「收购公告」「夏粮」，直接验证了组合条件下仅展示同时满足三个条件的目标公告。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4323.93,
+    "input_tokens": 4646,
+    "cached_input_tokens": 1275,
+    "output_tokens": 2228,
+    "reasoning_output_tokens": 0
+  }
+}

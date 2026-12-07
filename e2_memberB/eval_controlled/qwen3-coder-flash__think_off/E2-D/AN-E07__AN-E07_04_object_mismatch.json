@@ -1,0 +1,137 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_04_object_mismatch",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了非法建档的全流程，包括点击新增、填写非法数据、点击保存、验证警告提示及确认未创建记录。所有操作与断言均符合需求，无任何偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元成功验证了企业B的存在，并获取其年度售粮上限，满足记录初始状态的要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整实现了对目标企业A的配置修改流程，包括点击配置、填写数值、保存并验证成功提示。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元成功验证了刷新后企业B的限额持久化为 500 和 8，同时确认了企业A依然存在。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 37773.81,
+    "input_tokens": 7657,
+    "cached_input_tokens": 3584,
+    "output_tokens": 2521,
+    "reasoning_output_tokens": 0
+  }
+}

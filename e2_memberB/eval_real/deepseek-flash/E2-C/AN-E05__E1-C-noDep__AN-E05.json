@@ -1,0 +1,173 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C-noDep__AN-E05",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.55,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开了配额页并定位 D1 行、点击编辑、断言编辑对话框可见及显示“0 / 6”，但未核对 D1 两个时间段线上合计 6、现场合计 2 及最大车辆配额 11 的完整初始配额，缺少对应断言。 | 片段在弹窗内断言了“0 / 2”和“8 / 11”并读取到两个线上配额输入框，但未展示 D1 两个时间段线上配额合计为 6、现场合计为 2 的完整初始核对，也未明确对应 D1 日期定位。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中出现了对话框可见及包含“超过”文本的断言，可视为配额超限提示的部分证据，但未展示将线上配额改为合计 14 的编辑动作，也未验证 D1 配额未被修改。 | 片段执行了将两个线上配额输入框分别填为 8 和 6（合计 14）并点击确定，但未展示保存被拒绝、出现超限提示或配额未被修改的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 32,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含将两个线上配额输入框分别填为 6 和 2（合计 8）并点击确定、等待对话框隐藏的动作，但未展示保存成功反馈或“无校验错误提示”的断言。 | 片段执行了填写线上配额并点击确定，但填写值为 8 和 6（合计 14），并非 U3 要求的合计 8；且片段内无保存成功或成功反馈的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅包含刷新页面的动作，未展示刷新后对 D1 线上、现场及最大车辆配额的断言。 | 片段读取 D1 行并断言包含 '0 / 8' 和 '0 / 2'，与刷新后线上合计 8、现场合计 2 的预期一致；但未断言最大车辆配额 11，故为部分覆盖。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 48,
+          "role": "state_read"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定位了 D2 行，但未读取或断言 D2 的线上、现场及最大车辆配额与初始值一致。 | 片段读取 D2 行并断言包含 '0 / 5' 和 '0 / 1'，与 D2 初始线上/现场配额一致；但未断言最大车辆配额，故为部分覆盖。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3708.55,
+    "input_tokens": 5138,
+    "cached_input_tokens": 2560,
+    "output_tokens": 2569,
+    "reasoning_output_tokens": 0
+  }
+}

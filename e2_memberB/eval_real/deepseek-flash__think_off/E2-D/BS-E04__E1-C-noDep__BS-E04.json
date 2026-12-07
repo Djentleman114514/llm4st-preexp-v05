@@ -1,0 +1,91 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-C-noDep__BS-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F8：仪表盘 Recent Activity 中定位 Page Template 创建条目，断言操作用户 Admin 与时间戳 20 hours ago，目标对象、强度、时序均正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F9-F11：正确导航至 Page Template 页面并断言 URL 与标题，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F12-F16：展开 Details 面板并断言创建者 Admin 与时间戳 20 hours ago，与仪表盘记录一致，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4668.74,
+    "input_tokens": 6011,
+    "cached_input_tokens": 3712,
+    "output_tokens": 1192,
+    "reasoning_output_tokens": 0
+  }
+}

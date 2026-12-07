@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E04",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"每日放号页相邻日期 D2 的线上/现场配额\", \"role\": \"库点管理员\", \"precondition\": \"库点管理员已登录并进入每日放号页，页面显示日期列表\", \"action\": \"记录相邻日期 D2 行中线上号与现场号的配额值作为初始值\", \"expected_result\": \"成功记录 D2 的线上配额初始值与现场配额初始值\"}, {\"unit_id\": \"U2\", \"object\": \"日期 D3 的放号计划\", \"role\": \"库点管理员\", \"precondition\": \"已记录 D2 初始配额，页面处于每日放号页\", \"action\": \"点击「设置放号」打开弹窗，选择放号日期 D3，将当日最大车辆配额填为 11\", \"expected_result\": \"弹窗中放号日期为 D3，当日最大车辆配额输入框显示 11\"}, {\"unit_id\": \"U3\", \"object\": \"D3 放号计划的上午时间段\", \"role\": \"库点管理员\", \"precondition\": \"设置放号弹窗已打开且放号日期为 D3、当日最大车辆配额为 11\", \"action\": \"在时间段配额中配置上午段 08:00-10:00，线上配额填 5、现场配额填 2\", \"expected_result\": \"时间段表中出现上午段 08:00 至 10:00，线上配额为 5、现场配额为 2\"}, {\"unit_id\": \"U4\", \"object\": \"D3 放号计划的下午时间段\", \"role\": \"库点管理员\", \"precondition\": \"上午段 08:00-10:00 已配置为线上 5、现场 2\", \"action\": \"在时间段配额中配置下午段 14:00-16:00，线上配额填 3、现场配额填 1\", \"expected_result\": \"时间段表中出现下午段 14:00 至 16:00，线上配额为 3、现场配额为 1\"}, {\"unit_id\": \"U5\", \"object\": \"D3 放号计划\", \"role\": \"库点管理员\", \"precondition\": \"D3 已配置上午段与下午段且当日最大车辆配额为 11\", \"action\": \"点击弹窗「确定」保存\", \"expected_result\": \"弹窗关闭且保存成功，无校验错误提示\"}, {\"unit_id\": \"U6\", \"object\": \"D3 的线上配额\", \"role\": \"库点管理员\", \"precondition\": \"D3 放号计划已保存\", \"action\": \"刷新页面后查看 D3 行的线上号配额\", \"expected_result\": \"D3 线上配额严格等于两段之和 8\"}, {\"unit_id\": \"U7\", \"object\": \"D3 的现场配额\", \"role\": \"库点管理员\", \"precondition\": \"D3 放号计划已保存\", \"action\": \"刷新页面后查看 D3 行的现场号配额\", \"expected_result\": \"D3 现场配额等于 3\"}, {\"unit_id\": \"U8\", \"object\": \"D3 的时间段启用数\", \"role\": \"库点管理员\", \"precondition\": \"D3 放号计划已保存\", \"action\": \"刷新页面后查看 D3 行的时间段列\", \"expected_result\": \"D3 时间段显示为 2 / 2 段启用\"}, {\"unit_id\": \"U9\", \"object\": \"D3 的当日最大配额\", \"role\": \"库点管理员\", \"precondition\": \"D3 放号计划已保存\", \"action\": \"刷新页面后查看 D3 行的当日最大配额列\", \"expected_result\": \"D3 当日最大配额为 11\"}, {\"unit_id\": \"U10\", \"object\": \"相邻日期 D2 的线上/现场配额\", \"role\": \"库点管理员\", \"precondition\": \"D3 放号计划已保存并刷新页面，已记录 D2 初始配额\", \"action\": \"查看 D2 行的线上号与现场号配额\", \"expected_result\": \"D2 的线上配额与现场配额均保持初始值不变\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 9161,
+    "completion_tokens": 927,
+    "total_tokens": 10088,
+    "prompt_tokens_details": {
+      "cached_tokens": 4608
+    },
+    "prompt_cache_hit_tokens": 4608,
+    "prompt_cache_miss_tokens": 4553
+  }
+}

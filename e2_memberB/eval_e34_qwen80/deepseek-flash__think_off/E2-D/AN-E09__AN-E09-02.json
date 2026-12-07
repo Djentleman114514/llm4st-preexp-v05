@@ -1,0 +1,117 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4/F5/F6/F7，基线读取在动作前完成，目标实体与常量正确，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F8/F9，叫号动作与已叫号断言均针对 V1，时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 命中 F10/F11/F12/F13，刷新时序正确，但 L25 使用 toContain(\"1 / 3\") 且未引用 v1InitialOverdueCount 做 +1 严格比较，断言被弱化。修复建议：解析过号次数为数值，断言 expect(afterCount).toBe(v1InitialCount + 1) 或 expect(v1OverdueCountAfter).toBe(\"1 / 3\") 精确相等。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 29,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F14/F15/F16/F17，刷新后对 V2 状态与过号次数做严格相等断言，保持不变性验证完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5547.07,
+    "input_tokens": 5659,
+    "cached_input_tokens": 3072,
+    "output_tokens": 1693,
+    "reasoning_output_tokens": 0
+  }
+}

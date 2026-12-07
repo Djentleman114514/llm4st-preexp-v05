@@ -1,0 +1,108 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-B__AN-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 20,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本定位 D2（2026-12-08）行并读取线上/现场配额初始值，同时断言初始格式，符合记录相邻日期 D2 初始值的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 64,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击设置放号，选择 D3（2026-12-09），填写当日最大配额 11，并配置上午 08:00-10:00 线上 5/现场 2、下午 14:00-16:00 线上 3/现场 1 两个时间段，操作完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 68,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 75,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "保存后关闭弹窗并刷新页面，时序正确（先保存再刷新再断言持久化）。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 77,
+          "end_line": 83,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言 D3 线上配额为 8（两段之和）、现场为 3、时间段 2/2 段启用、当日最大配额 11，断言强度与需求一致。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 85,
+          "end_line": 88,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新读取 D2 行并断言线上/现场配额等于初始值，验证对照对象未被修改，符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2246.97,
+    "input_tokens": 4598,
+    "cached_input_tokens": 2816,
+    "output_tokens": 596,
+    "reasoning_output_tokens": 0
+  }
+}

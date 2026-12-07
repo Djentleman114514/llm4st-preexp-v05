@@ -1,0 +1,79 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-A__AN-E05",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 66,
+          "role": "state_read"
+        },
+        {
+          "start_line": 70,
+          "end_line": 78,
+          "role": "action"
+        },
+        {
+          "start_line": 79,
+          "end_line": 84,
+          "role": "assertion"
+        },
+        {
+          "start_line": 85,
+          "end_line": 92,
+          "role": "action"
+        },
+        {
+          "start_line": 93,
+          "end_line": 97,
+          "role": "action"
+        },
+        {
+          "start_line": 98,
+          "end_line": 101,
+          "role": "assertion"
+        },
+        {
+          "start_line": 103,
+          "end_line": 121,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证D1初始配额状态、编辑时的配额展示与校验逻辑、超限保存被拒、改回后保存成功及刷新持久化。脚本完整覆盖上述所有步骤，包括初始值读取、编辑对话框打开、配额修改、保存失败提示、恢复配额、保存成功、刷新后验证等，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5777.79,
+    "input_tokens": 5730,
+    "cached_input_tokens": 0,
+    "output_tokens": 461,
+    "reasoning_output_tokens": 0
+  }
+}

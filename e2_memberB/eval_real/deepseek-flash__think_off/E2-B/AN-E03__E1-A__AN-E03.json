@@ -1,0 +1,87 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-A__AN-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 53,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "以 depot_admin 打开员工页，点击新增员工，填写 11 位手机号、真实姓名并选择现场岗位，收储点只读展示，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 56,
+          "end_line": 64,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "保存后对话框关闭、总数由 3 增至 4，并校验新行包含姓名、岗位、收储点，提交结果验证完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 67,
+          "end_line": 71,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后仍为 4 条且按手机号定位到唯一持久化行并校验姓名，持久化验证到位。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 85,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按手机号搜索后仅 1 行，并校验手机号、姓名、岗位、收储点均准确展示，同时确认其他手机号不出现，符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1766.77,
+    "input_tokens": 4805,
+    "cached_input_tokens": 640,
+    "output_tokens": 447,
+    "reasoning_output_tokens": 0
+  }
+}

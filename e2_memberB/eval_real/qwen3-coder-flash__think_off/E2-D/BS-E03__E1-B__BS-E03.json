@@ -1,0 +1,190 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-B__BS-E03",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "state_read"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功定位并验证了打开用户主页、读取 Created Content 区域及其中 Pages 数字的过程。所有步骤符合预期，未发现偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 43,
+          "end_line": 46,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 48,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "state_read"
+        },
+        {
+          "start_line": 51,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "state_read"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "state_read"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "已成功定位并验证了通过搜索获取用户创建的所有页面列表，并确认其数量与主页统计一致。所有步骤符合预期，未发现偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 28755.67,
+    "input_tokens": 7659,
+    "cached_input_tokens": 1792,
+    "output_tokens": 2183,
+    "reasoning_output_tokens": 0
+  }
+}

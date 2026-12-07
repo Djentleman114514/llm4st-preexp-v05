@@ -1,0 +1,98 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C-noDep__AN-E05",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "定位 D1 行并打开编辑弹窗，验证弹窗可见及初始配额（线上 6、现场 2、最大 11），符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 29,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上合计改为 14（8+6）后保存，断言弹窗仍可见且出现超限提示，验证被拒绝，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 35,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上合计改为 8（6+2）后保存，断言弹窗关闭，验证保存成功，符合需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 43,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言 D1 线上为 8、现场仍为 2，验证持久化，符合需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 45,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言相邻日期 D2 保持初始值（线上 5、现场 1），验证对照对象不变，符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1776.97,
+    "input_tokens": 4042,
+    "cached_input_tokens": 3072,
+    "output_tokens": 505,
+    "reasoning_output_tokens": 0
+  }
+}

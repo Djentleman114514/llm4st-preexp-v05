@@ -1,0 +1,126 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "assertion"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段 F1-F6 成功验证了登录后仪表盘中 Recent Activity 卡片的存在性和条目数量（6 条）。所有操作和断言都针对正确的元素，时序合理，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段 F7-F11 成功提取并验证了至少两个不同的时间文本，确保活动条目具有可区分的时间属性。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 62,
+          "role": "state_read"
+        },
+        {
+          "start_line": 64,
+          "end_line": 69,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段 F12-F15 成功验证了活动条目按照时间从新到旧排序，且条目内容与预期一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 20426.55,
+    "input_tokens": 6037,
+    "cached_input_tokens": 3840,
+    "output_tokens": 1371,
+    "reasoning_output_tokens": 0
+  }
+}

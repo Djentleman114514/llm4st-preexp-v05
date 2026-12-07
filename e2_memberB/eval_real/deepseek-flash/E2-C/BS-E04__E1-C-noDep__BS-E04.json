@@ -1,0 +1,125 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-C-noDep__BS-E04",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.125,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 9,
+          "end_line": 10,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位了 Recent Activity 卡片并确认可见，且获取了活动列表项，但未定位「Page Template」具体记录，也未提取操作用户与时间戳。 | 片段定位了 Recent Activity 中针对 Page Template 的活动记录，并断言存在一条记录、操作用户为 Admin、时间戳为 '20 hours ago'，但未提取或验证时间戳格式可识别性，仅部分覆盖意图。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 24,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开了 Page Template 页面并点击 Toggle Details，但未断言 Details 区域展示创建者与创建时间戳，也未读取两者。 | 片段读取了 #details 并断言其可见、包含 Admin 链接和 '20 hours ago' 文本，可视为对 Details 创建者与创建时间戳的局部验证，但未明确断言两者非空或完整展示。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3296.68,
+    "input_tokens": 4237,
+    "cached_input_tokens": 1152,
+    "output_tokens": 1735,
+    "reasoning_output_tokens": 0
+  }
+}

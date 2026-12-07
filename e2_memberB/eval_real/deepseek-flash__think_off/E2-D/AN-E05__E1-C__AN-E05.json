@@ -1,0 +1,143 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C__AN-E05",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：登录会话 F1、D1 行定位 F3、基线断言 F5/F8/F9/F10/F11 与弹窗汇总 F20-F22、输入初值 F25-F26，均在编辑动作前读取，精确匹配需求基线（线上6/现场2/最大11/两段）。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：F27/F28 填入 10+4=14，F29 保存，F30 弹窗仍可见 + F31 提示元素可见，验证拒绝与提示，对象与时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：F32/F33 填入 6+2=8，F34 保存，F35 弹窗隐藏 + F36 行内 '0 / 8' 精确断言，保存成功验证充分。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：F37 reload 后 F40/F41 精确断言 D1 线上 8、现场 2，持久化验证时序与强度均正确。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 65,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中：F13-F15 记录 D2 初始值，F37 reload 后 F45-F47 精确断言 D2 保持 11、0/5、0/1 不变，对照对象与时序正确。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8145.25,
+    "input_tokens": 10651,
+    "cached_input_tokens": 4096,
+    "output_tokens": 2258,
+    "reasoning_output_tokens": 0
+  }
+}

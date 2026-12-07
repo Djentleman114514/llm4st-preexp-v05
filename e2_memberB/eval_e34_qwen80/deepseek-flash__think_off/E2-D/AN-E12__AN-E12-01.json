@@ -1,0 +1,137 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "AN-E12-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中：会话以 depot_admin 打开公告管理页，A/B 标题常量正确，A 初始正文经编辑窗读取、B 初始正文经列表文本读取，均在修改动作之前，基线读取完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：newContentA 常量正确，fill 作用于 A 编辑窗正文输入框，随后点击保存，未修改 B。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：刷新后重新打开 A 编辑窗读取正文，expect(updatedContentA).toBe(newContentA) 精确验证持久化更新，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中：B 初始正文在修改前读取，刷新后重新打开 B 编辑窗读取正文并以 toBe 精确比较，验证 B 未被改动，四维均满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6158.88,
+    "input_tokens": 6428,
+    "cached_input_tokens": 6272,
+    "output_tokens": 1718,
+    "reasoning_output_tokens": 0
+  }
+}

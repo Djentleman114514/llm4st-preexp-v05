@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C__AN-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 14,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F8，D2 基线线上/现场配额在 D3 新建前读取，时序与对象均正确。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 37,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 54,
+          "end_line": 68,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F9-F45，D3 新建计划各字段精确填写并断言，保存后弹窗关闭，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 71,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 74,
+          "end_line": 75,
+          "role": "state_read"
+        },
+        {
+          "start_line": 78,
+          "end_line": 91,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F46-F57，刷新后 D3 四项指标均严格精确断言，时序正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 94,
+          "end_line": 97,
+          "role": "state_read"
+        },
+        {
+          "start_line": 98,
+          "end_line": 99,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F58-F63 与基线 F6/F7，D2 刷新后配额与初始值严格相等，对照不变性验证完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6420.89,
+    "input_tokens": 12562,
+    "cached_input_tokens": 3840,
+    "output_tokens": 1780,
+    "reasoning_output_tokens": 0
+  }
+}

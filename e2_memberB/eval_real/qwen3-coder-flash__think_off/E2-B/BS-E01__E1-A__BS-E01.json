@@ -1,0 +1,64 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-A__BS-E01",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 5,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 32,
+          "role": "state_read"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：登录并打开 Page Template 页面，记录初始评论树结构；发表新评论并刷新页面；验证评论树在新增后严格等于初始树且恰好新增一条目标评论。脚本通过 collectTree 函数提取评论节点及其深度，使用 reload 刷新页面后再次收集评论树，并通过过滤和比较确保新增评论唯一且原有评论结构完整保留。所有步骤均符合需求，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4443.06,
+    "input_tokens": 3520,
+    "cached_input_tokens": 768,
+    "output_tokens": 376,
+    "reasoning_output_tokens": 0
+  }
+}

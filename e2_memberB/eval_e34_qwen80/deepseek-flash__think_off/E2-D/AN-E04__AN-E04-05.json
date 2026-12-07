@@ -1,0 +1,138 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "AN-E04-05",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F10-F12，正确在设置放号前读取 D2 线上/现场初始配额作为对照基线，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 29,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F13-F27，D3 计划创建参数与需求完全一致，保存动作完整，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "action"
+        },
+        {
+          "start_line": 56,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 62,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F28-F33，刷新后严格校验 D3 线上=8、现场=3，时序与强度均满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 65,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 70,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F34-F37，刷新后校验时间段 2/2 段启用与最大配额 11，满足需求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "state_read"
+        },
+        {
+          "start_line": 73,
+          "end_line": 76,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F11-F12 与 F38-F41，D2 线上/现场配额前后严格相等，时序正确，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6253.11,
+    "input_tokens": 9155,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1765,
+    "reasoning_output_tokens": 0
+  }
+}

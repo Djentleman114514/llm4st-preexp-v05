@@ -1,0 +1,60 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-A__AN-E14",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图1：验证创建人提交审核后，自身会话中公告状态为'待审核'且不显示'通过/驳回'按钮。脚本通过点击'提交审核'并刷新后，验证了公告状态变为'待审核'，并确认'通过/驳回'按钮不存在，符合预期。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图2：跨角色审批后，公告状态应变为'已发布'，且两个会话中均能正确显示该状态。脚本在另一个会话中点击'通过'，并分别验证了两个会话中的公告状态均为'已发布'，满足要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4204.73,
+    "input_tokens": 4862,
+    "cached_input_tokens": 0,
+    "output_tokens": 391,
+    "reasoning_output_tokens": 0
+  }
+}

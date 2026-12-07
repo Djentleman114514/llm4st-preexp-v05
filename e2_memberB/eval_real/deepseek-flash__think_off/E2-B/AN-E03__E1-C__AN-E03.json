@@ -1,0 +1,139 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C__AN-E03",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "打开新增员工弹窗并校验关键字段（姓名、手机号、岗位、收储点只读且为东昌府区运河粮库）可见，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "填写 11 位手机号、真实姓名并选择现场岗位，且回读校验输入值与所选岗位，符合需求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击确定保存，断言弹窗关闭且列表条数变为 4，体现新增成功。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新页面后断言 URL 与列表条数仍为 4，验证持久化。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按手机号搜索，断言结果唯一且包含该手机号，符合需求。"
+    },
+    {
+      "unit_id": "U6",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对搜索结果行断言真实姓名、岗位、所属收储点均准确展示，完整覆盖需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1953.61,
+    "input_tokens": 4053,
+    "cached_input_tokens": 3072,
+    "output_tokens": 557,
+    "reasoning_output_tokens": 0
+  }
+}

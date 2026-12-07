@@ -1,0 +1,121 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_03_assertion_missing",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.75,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了V1的状态并断言其为'排队中'，符合U1的部分要求，但未涉及V2或过号次数。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含了对V1状态变为‘已叫号’的两个断言，符合U2的预期检查。 | 片段执行了对V1点击'叫号'按钮的操作，但没有后续断言验证其状态是否变为'已叫号'。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中执行了对V1点击‘过号’按钮的操作，但没有后续断言验证过号次数是否增加或状态是否恢复为排队中。 | 该片段读取了V1状态并断言其passCount增加了1，符合U3中对V1过号次数增加的验证要求。 | 该片段完整地模拟了对V1点击「过号」按钮并刷新页面的过程，并通过断言确认了过号提示可见，符合U3的意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "missing",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [],
+      "unit_score": 0.0,
+      "diagnostic_text": "所有单片段均未覆盖该意图单元。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7142.04,
+    "input_tokens": 4069,
+    "cached_input_tokens": 1792,
+    "output_tokens": 1900,
+    "reasoning_output_tokens": 0
+  }
+}

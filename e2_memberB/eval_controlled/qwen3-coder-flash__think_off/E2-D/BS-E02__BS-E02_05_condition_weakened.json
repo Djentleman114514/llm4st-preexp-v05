@@ -1,0 +1,64 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_05_condition_weakened",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该单元完整覆盖了需求中关于读取 Recent Activity 条目、验证条目数量不少于2条、解析时间标签并确保其为有效数字、以及验证时间从新到旧排列的要求。所有断言均准确匹配目标对象和语义强度，时序也符合要求。无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7983.08,
+    "input_tokens": 4893,
+    "cached_input_tokens": 4096,
+    "output_tokens": 794,
+    "reasoning_output_tokens": 0
+  }
+}

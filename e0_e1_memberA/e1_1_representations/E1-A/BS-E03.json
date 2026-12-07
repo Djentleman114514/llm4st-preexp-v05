@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-E03",
+  "group": "E1-A",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "测试计划：验证 BookStack 用户个人主页 Pages 统计与实际创建页面总数一致\n\n1. 前置条件：数据库与会话已复位，处于未登录状态。\n   操作：以管理员角色登录 BookStack。\n   预期结果：登录成功，页面顶部导航显示当前用户为 Admin。\n\n2. 前置条件：已以管理员角色登录。\n   操作：打开当前用户个人主页 /user/admin。\n   预期结果：页面加载成功，标题为「Admin | BookStack」，页面中存在「Created Content」区域并包含 Pages 统计项。\n\n3. 前置条件：位于 /user/admin 个人主页。\n   操作：在「Created Content」区域读取 Pages 统计数字，并记录为基准值 N。\n   预期结果：成功读取到一个明确的 Pages 统计数字 N，且 N 为非负整数。\n\n4. 前置条件：已记录基准值 N。\n   操作：进入搜索页，使用查询条件 {created_by:admin} {type:page} 查询该用户实际创建的全部页面。\n   预期结果：搜索页加载成功，标题为「Search for {created_by:admin} {type:page} | BookStack」，Content Type 中仅 Page 处于勾选状态，搜索结果区域显示结果总数。\n\n5. 前置条件：已执行上述搜索。\n   操作：读取搜索结果区域显示的结果总数，记录为 M。\n   预期结果：成功读取到结果总数 M，且 M 为非负整数。\n\n6. 前置条件：已获得 M。\n   操作：统计搜索结果列表中实际渲染的页面条目数量，记录为 K。\n   预期结果：K 与 M 相等，即列表条目数与结果总数一致。\n\n7. 前置条件：已获得基准值 N 与列表条目数 K。\n   操作：将个人主页 Pages 统计数字 N 与实际页面条目总数 K 进行严格相等比较。\n   预期结果：N 严格等于 K，验证通过；若 N 不等于 K，则判定为失败并记录 N 与 K 的具体数值。\n\n8. 前置条件：已完成比较。\n   操作：核对搜索结果中每个页面条目的归属，确认均为 Admin 创建且类型为 Page，排除章节、书籍、书架等非页面对象。\n   预期结果：搜索结果中不存在章节、书籍、书架条目，所有条目均为页面类型，确保比较对象为同一业务对象集合。",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5584,
+    "completion_tokens": 496,
+    "total_tokens": 6080,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 208
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "task": "AN-E06",
+    "name": "AN-E06-reference",
+    "path": "frozen/tasks/AN-E06/reference.spec.mjs",
+    "repeat": 2
+  },
+  {
+    "task": "AN-E12",
+    "name": "AN-E12-reference",
+    "path": "frozen/tasks/AN-E12/reference.spec.mjs",
+    "repeat": 2
+  },
+  {
+    "task": "BS-E01",
+    "name": "BS-E01-reference",
+    "path": "frozen/tasks/BS-E01/reference.spec.mjs",
+    "repeat": 2
+  },
+  {
+    "task": "AN-E08",
+    "name": "AN-E08-reference",
+    "path": "frozen/tasks/AN-E08/reference.spec.mjs",
+    "repeat": 2
+  },
+  {
+    "task": "AN-E12",
+    "name": "AN-E12-03",
+    "path": "e3_memberC/e3_4_rl_feasibility/qwen-candidates/AN-E12-03.spec.mjs",
+    "variants": [
+      "reward"
+    ]
+  }
+]

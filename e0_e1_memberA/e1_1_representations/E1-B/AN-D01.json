@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D01",
+  "group": "E1-B",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"steps\": [{\"step\": 1, \"precondition\": \"浏览器会话已复位，当前位于 /#/login 登录页\", \"action\": \"在“用户名”输入框输入有效手机号，保持“密码”输入框为空，点击“登录”按钮\", \"expected\": \"页面停留在 /#/login（URL 仍为 http://127.0.0.1:4176/#/login）；密码输入框所在表单项显示必填校验提示（提示文案包含“密码”必填含义）；未发生页面跳转，登录按钮仍可见\"}, {\"step\": 2, \"precondition\": \"承接步骤 1，仍位于 /#/login 登录页\", \"action\": \"在“密码”输入框输入错误密码，点击“登录”按钮\", \"expected\": \"页面停留在 /#/login（URL 仍为 http://127.0.0.1:4176/#/login）；页面出现登录失败的错误提示（可见错误消息）；未写入有效登录态，即刷新或重新访问 /#/login 后仍显示登录表单（“用户名”“密码”输入框与“登录”按钮可见），未进入后台页面\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1467,
+    "completion_tokens": 254,
+    "total_tokens": 1721,
+    "prompt_tokens_details": {
+      "cached_tokens": 1280
+    },
+    "prompt_cache_hit_tokens": 1280,
+    "prompt_cache_miss_tokens": 187
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-C-noDep__BS-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅通过 openSession 打开 /user/admin，未展示 URL、标题或 'Recent Activity' 的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段定位 Created Content 下 Pages 统计并读取文本、正则提取数字，但未断言数值为非负整数。 | 片段中出现了 pagesCount 的断言，但未展示读取「Created Content」下 Pages 统计数值的动作，无法确认其来源与非负整数校验。 | 片段包含从 statMatch 解析 pagesCount 并断言其为非负整数的逻辑，但未展示 statMatch 的来源（是否来自「Created Content」下 Pages 统计），因此仅提供部分证据。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅定位了页面条目列表的 locator，未统计条目总数，也未展示后续计数逻辑。 | 片段读取了 pageItems.count() 得到 itemCount，但未展示获取用户创建页面列表的查询动作，无法确认条目总数统计的完整性。 | 片段执行了跳转到搜索页（按 created_by:admin 和 type:page 过滤）的动作，但未展示后续获取页面列表或统计条目总数的逻辑与断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "state_read"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段使用 expect(pagesCount).toBe(itemCount) 严格断言个人主页 Pages 统计数字与实际页面条目总数相等，符合单元要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3362.62,
+    "input_tokens": 4057,
+    "cached_input_tokens": 1152,
+    "output_tokens": 1783,
+    "reasoning_output_tokens": 0
+  }
+}

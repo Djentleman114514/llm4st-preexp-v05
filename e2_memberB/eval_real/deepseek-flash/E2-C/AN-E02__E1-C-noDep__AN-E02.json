@@ -1,0 +1,183 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C-noDep__AN-E02",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        },
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅断言车牌列单元格数量为1，未验证该单元格文本等于目标车牌号，也未验证列表中无其他车牌记录，证据不足。 | 片段执行了登录进入承运单管理页、按车牌号查询并断言结果行数为1，但未断言结果列表中所有记录的车牌号均等于目标车牌号，缺少对车牌号内容的校验。 | 片段仅断言第一条车牌为鲁P12345且总条数为1条，未遍历验证所有记录车牌均等于目标车牌，也未展示查询动作，证据不完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 16,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 36,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段对首行断言包含目标车牌和农户姓名，但未验证每条记录的车牌与农户姓名均正确对应，证据不足。 | 片段断言了partyCard包含车牌号'鲁P12345'和农户姓名'张农场'，但未展示列表多条记录的遍历或与种子单据的比对，无法确认每条记录精准展示且无错位。 | 仅断言第一条车牌号，未验证农户姓名与种子单据一致，缺少农户姓名相关断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言partyCard包含车牌号'鲁P12345'，但未明确该断言位于明细页，也未展示点击进入明细页的动作或与列表车牌号的比对。 | 片段执行了点击进入明细页并断言URL和单号可见，但未断言明细页车牌号与列表或种子单据一致。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 35,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言partyCard包含农户姓名'张农场'，但未明确该断言位于明细页，也未展示与列表及种子单据的比对。 | 片段仅定位当事人卡片，未读取或断言农户姓名，缺少姓名一致性验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段断言workCard包含'净重（kg）'且strong元素文本为'18560.00'，但未明确该断言位于明细页，也未展示与列表及种子单据净重的比对。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3709.22,
+    "input_tokens": 4929,
+    "cached_input_tokens": 1920,
+    "output_tokens": 2425,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "AN-E12-06",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "基线读取存在两处缺陷：1) L10/L11 用 td:nth-child(3) 取到的是类型/品种列而非正文，应改为读取正文列或打开编辑窗读取 textarea inputValue；2) L14 用 first() 打开的是首行 B 的编辑窗，应使用 hasText('南仓小麦样品复核安排') 定位 A 行再点编辑；3) L17 initialContentA 读取后无断言使用，应纳入后续比较。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L14 的 first() 定位到首行 B 的编辑按钮，导致 L21 填充与 L24 保存作用于 B。应改为 page.locator('tr:has-text(\"南仓小麦样品复核安排\")').getByRole('button',{name:'编辑'}).click() 后再 fill 与保存。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "L30 的 first() 定位到首行 B 的编辑按钮，导致 L31 读取的是 B 的正文。应改为按 hasText('南仓小麦样品复核安排') 定位 A 行再点编辑，读取 A 的正文后与 newContentA 精确比较。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "L11 基线取自类型列而非正文；L38 的 nth(1) 打开的是 A 行编辑窗，L39 读取的是 A 的正文，却与 B 的基线比较。应改为按 hasText('北仓粮情巡查安排') 定位 B 行读取正文基线，并在刷新后同样按 B 行打开编辑窗读取正文，再与 B_before 精确比较。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 8199.7,
+    "input_tokens": 6088,
+    "cached_input_tokens": 3968,
+    "output_tokens": 2057,
+    "reasoning_output_tokens": 0
+  }
+}

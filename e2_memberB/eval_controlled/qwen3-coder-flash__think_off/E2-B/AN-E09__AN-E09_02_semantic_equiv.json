@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录初始状态与过号次数，并对V1进行叫号和过号操作后验证其过号次数增加1。脚本通过inspectQueueRow函数获取初始状态和过号次数，执行叫号和过号动作并确认弹窗，刷新页面后再次获取数据，最终断言V1的过号次数比初始值多1，且V2的状态与过号次数未变。行为完全符合预期，无任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3565.86,
+    "input_tokens": 2946,
+    "cached_input_tokens": 2304,
+    "output_tokens": 299,
+    "reasoning_output_tokens": 0
+  }
+}

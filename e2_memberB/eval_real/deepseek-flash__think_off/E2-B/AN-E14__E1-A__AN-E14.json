@@ -1,0 +1,76 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-A__AN-E14",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1以创建人身份定位草稿公告并点击提交审核、确认，刷新后断言状态为待审核、显示「待他人审核」，且「通过」「驳回」按钮数量为0，完整覆盖创建人不能自审的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 47,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 59,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "独立会话2以另一审核员登录，定位该公告确认待审核状态并点击通过确认，刷新后断言状态为已发布，覆盖跨角色审批意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "审批后刷新会话1，断言该公告状态变为已发布且不再显示「待他人审核」及通过/驳回按钮，验证跨会话状态同步。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1584.69,
+    "input_tokens": 4482,
+    "cached_input_tokens": 640,
+    "output_tokens": 385,
+    "reasoning_output_tokens": 0
+  }
+}

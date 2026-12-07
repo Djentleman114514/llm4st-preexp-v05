@@ -1,0 +1,213 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-C__AN-E05",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 38,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段打开配额页，定位 D1 行并断言存在，核对最大车辆配额 11、线上配额 0/6、现场配额 0/2 及两个时间段启用，符合 U1 初始配额核对要求。 | 片段仅断言两个线上输入框初始值为4和2（合计6），未涉及现场配额合计2及最大车辆配额11的核对。 | 片段包含点击D1编辑按钮并打开编辑对话框，以及对话框内对线上配额合计6、现场配额合计2、最大车辆配额11的断言，但未展示登录后进入每日放号页及定位D1行的过程，且D1行定位依赖未展示的d1Row，证据不完整。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上配额改为10和4（合计14）后点击确定，断言对话框仍可见且出现提示消息，表明保存被拒绝并给出提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将线上配额改为6和2（合计8）后点击确定，断言对话框隐藏，表明保存成功。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "action"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言D1行第5列文本为'0 / 8'，可能表示线上配额合计8，但未涉及刷新操作及现场配额合计2的验证。 | 片段执行了页面刷新，并断言 D1 行存在，线上配额显示为 0 / 8（合计 8），现场配额显示为 0 / 2（合计 2），符合预期。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 65,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "state_read"
+        },
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段定位了 D2 行并断言其存在，但未对 D2 的线上、现场及最大车辆配额进行任何断言，无法验证其保持初始值不变。 | 片段断言 D2 行存在，最大车辆配额为 11，线上配额为 0 / 5（合计 5），现场配额为 0 / 1（合计 1），与初始值一致。 | 片段包含对D2单元格的断言（最大车辆配额11、线上0/5、现场0/1），但未展示编辑前初始值或编辑后对比，无法确认D2配额在编辑后保持不变。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3740.65,
+    "input_tokens": 5711,
+    "cached_input_tokens": 2048,
+    "output_tokens": 2616,
+    "reasoning_output_tokens": 0
+  }
+}

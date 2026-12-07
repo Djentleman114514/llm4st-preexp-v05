@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-B__AN-E14",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 10,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 51,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 51,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图1：验证创建人不能审核自己创建的公告。脚本通过在创建人会话中提交审核并刷新后，断言公告状态为“待审核”且不显示“通过/驳回”按钮，符合预期。测试意图2：跨角色审批后公告状态变为已发布。脚本在另一个会话中对公告进行“通过”操作，并验证两个会话中的公告状态均变为“已发布”，符合预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3104.46,
+    "input_tokens": 4377,
+    "cached_input_tokens": 0,
+    "output_tokens": 296,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "task_id": "BS-E03",
+  "script_id": "E1-C__BS-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段打开 /user/admin 并断言 #recent-user-activity 可见，但未验证 URL、页面标题或指向 /user/admin 的 Admin 链接，未覆盖 U1 的完整检查。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段从 totalText 中提取数字并断言非空，可能对应 Pages 统计数字的读取，但未展示该数字来自「Created Content」区域的 Pages 统计项，上下文不足。 | 片段读取并解析了 pagesStat 数字，且断言其为非负整数，但未展示该数字来自「Created Content」区域的 Pages 统计项，也未验证具体基准值，证据不完整。 | 片段在 L53 引用了 pagesStat 变量并用于断言，但未展示其读取过程（Created Content 区域定位与数字读取），无法确认统计数字获取是否正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 41,
+          "role": "state_read"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 50,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段通过 locator 统计页面条目数量，可能对应实际页面列表统计，但未展示查询条件（如由 Admin 创建）及列表内容一致性验证。 | 片段执行了按 created_by:admin 且 type:page 的搜索并读取 total results 文本，但未统计实际页面条目总数，也未与 Recent Activity 记录比对，证据不完整。 | 片段读取非页面条目（chapter/book/bookshelf）并断言其数量为 0，暗示存在页面条目统计 itemCount，但未展示页面列表查询与总数统计过程，也未验证列表内容与 Recent Activity 一致。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "assertion"
+        },
+        {
+          "start_line": 53,
+          "end_line": 53,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段使用 expect(itemCount).toBe(totalResults) 严格断言实际条目总数等于统计数字，符合严格相等要求。 | L53 使用 expect(pagesStat).toBe(itemCount) 对统计数字与实际条目数做严格相等断言，符合严格相等要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3808.6,
+    "input_tokens": 4545,
+    "cached_input_tokens": 2176,
+    "output_tokens": 2106,
+    "reasoning_output_tokens": 0
+  }
+}

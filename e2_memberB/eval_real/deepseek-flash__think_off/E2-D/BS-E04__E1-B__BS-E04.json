@@ -1,0 +1,96 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-B__BS-E04",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 6,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 26,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1-F12：仪表盘活动记录定位、用户/时间戳断言与基线读取均完整，时序在导航前，满足需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 40,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F14-F17：导航动作与页面身份断言完整且对象正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 53,
+          "role": "state_read"
+        },
+        {
+          "start_line": 56,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F18-F27：Details 创建者与时间戳均与仪表盘记录严格相等比对，对象、强度、时序全部满足。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4791.38,
+    "input_tokens": 7932,
+    "cached_input_tokens": 3584,
+    "output_tokens": 1213,
+    "reasoning_output_tokens": 0
+  }
+}

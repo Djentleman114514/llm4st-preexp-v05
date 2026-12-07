@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-E01",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"登录页登录表单（用户名/密码输入框与登录按钮）\", \"role\": \"已停用账号（is_active=False）\", \"precondition\": \"浏览器会话未登录，当前位于 /#/login，数据库已复位\", \"action\": \"在用户名输入框填入已停用账号，在密码输入框填入该账号的原正确密码，点击“登录”按钮\", \"expected_result\": \"登录请求被拒绝：页面不跳转到任何后台页面，URL 仍为 /#/login，且页面出现登录失败提示（错误提示文案可见）\"}, {\"unit_id\": \"U2\", \"object\": \"受保护路由 /#/booking/order 的路由守卫\", \"role\": \"已停用账号（is_active=False）\", \"precondition\": \"U1 执行后仍处于未登录状态，当前位于 /#/login\", \"action\": \"直接在地址栏导航至 /#/booking/order\", \"expected_result\": \"路由守卫拦截该访问，最终 URL 被重定向回 /#/login，且 /#/booking/order 的页面内容未被渲染（登录表单仍可见）\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"U2 必须在 U1 登录被拒绝、会话仍未建立的前提下执行；若 U1 意外登录成功，U2 的重定向断言不成立\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"temporal_order\", \"constraint\": \"先完成 U1 的失败登录与提示校验，再执行 U2 的直接导航\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"object_consistency\", \"constraint\": \"U1 与 U2 使用的是同一个已停用账号（is_active=False），不得在 U2 前切换为其他账号或建立任何登录态\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 2640,
+    "completion_tokens": 470,
+    "total_tokens": 3110,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 1232
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "task_id": "AN-E07",
+  "script_id": "AN-E07_05_temporal_order_error",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.825,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击新增企业，填入企业名与非法长度信用代码（12345），保存后断言出现前端警告文案，并断言列表中未出现该企业，满足拦截建档意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "state_read"
+        },
+        {
+          "start_line": 9,
+          "end_line": 21,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在修改企业 A 之前先读取并记录企业 B 的年度售粮上限与每日预约车次上限初始值，时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 48,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对企业 A 点击查看及配置，将年度售粮上限改为 500、每日预约车次上限改为 8 并保存，断言保存成功提示与弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error",
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 50,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求要求刷新页面后核对企业 A 两项限额精确持久化为 500/8 且企业 B 保持初始值；脚本在刷新前即读取并断言 A、B 限额，刷新（line 58）后未做任何断言，持久化验证时序错误且刷新后断言缺失。应在 page.reload() 之后重新读取并断言 A 为 500/8、B 等于 beforeB。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2109.96,
+    "input_tokens": 3431,
+    "cached_input_tokens": 2560,
+    "output_tokens": 511,
+    "reasoning_output_tokens": 0
+  }
+}

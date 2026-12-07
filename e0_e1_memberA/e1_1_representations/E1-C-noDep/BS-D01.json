@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-D01",
+  "group": "E1-C-noDep",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"最近浏览列表中的非目标书架条目\", \"role\": \"Admin\", \"precondition\": \"已登录 BookStack 并处于仪表盘首页，My Recently Viewed 列表中存在非目标书架条目\", \"action\": \"在 My Recently Viewed 列表中点击一个非目标书架条目打开其详情页，然后返回仪表盘首页\", \"expected_result\": \"成功打开该非目标书架详情页，并回到仪表盘首页且 My Recently Viewed 卡片可见\"}, {\"unit_id\": \"U2\", \"object\": \"仪表盘 My Recently Viewed 有序列表\", \"role\": \"Admin\", \"precondition\": \"已回到仪表盘首页，My Recently Viewed 卡片可见\", \"action\": \"记录 My Recently Viewed 列表中各条目的名称及其顺序\", \"expected_result\": \"获得一份有序的条目名称列表作为初始基线，且列表中包含目标书架「Shelf」\"}, {\"unit_id\": \"U3\", \"object\": \"目标书架「Shelf」\", \"role\": \"Admin\", \"precondition\": \"已记录 My Recently Viewed 初始有序列表\", \"action\": \"进入「Shelves」页面并点击目标书架「Shelf」进入其详情页浏览，然后返回仪表盘首页\", \"expected_result\": \"成功进入「Shelf」详情页（标题为 Shelf），并回到仪表盘首页且 My Recently Viewed 卡片可见\"}, {\"unit_id\": \"U4\", \"object\": \"仪表盘 My Recently Viewed 有序列表中的目标书架「Shelf」\", \"role\": \"Admin\", \"precondition\": \"已浏览目标书架「Shelf」并返回仪表盘首页\", \"action\": \"读取 My Recently Viewed 列表的第一项\", \"expected_result\": \"My Recently Viewed 列表第一项为「Shelf」\"}, {\"unit_id\": \"U5\", \"object\": \"仪表盘 My Recently Viewed 有序列表中的其余原有条目\", \"role\": \"Admin\", \"precondition\": \"已浏览目标书架「Shelf」并返回仪表盘首页，且已记录初始有序列表\", \"action\": \"将当前 My Recently Viewed 列表中除「Shelf」外的条目顺序与初始基线中除「Shelf」外的条目顺序进行比对\", \"expected_result\": \"其余原有条目的相对顺序与初始基线完全一致，未发生改变\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5519,
+    "completion_tokens": 502,
+    "total_tokens": 6021,
+    "prompt_tokens_details": {
+      "cached_tokens": 5376
+    },
+    "prompt_cache_hit_tokens": 5376,
+    "prompt_cache_miss_tokens": 143
+  }
+}

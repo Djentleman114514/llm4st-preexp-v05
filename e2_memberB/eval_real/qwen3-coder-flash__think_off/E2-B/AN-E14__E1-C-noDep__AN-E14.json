@@ -1,0 +1,98 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C-noDep__AN-E14",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：会话 1 以创建人账号将自己创建的草稿公告点击「提交审核」。脚本实际行为：使用 locator 定位到公告行并点击其「提交审核」按钮，断言状态变为“待审核”。语义一致，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 32,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新后创建人视角不出现「通过」「驳回」按钮，显示「待他人审核」。脚本实际行为：刷新页面后重新定位公告行，验证其文本内容为“待审核”，且不再包含“通过”和“驳回”按钮。语义一致，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 49,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：在独立会话 2 以另一审核员账号登录，对该公告点击「通过」确认。脚本实际行为：打开新会话并定位到公告行，点击“通过”按钮，并处理确认弹窗。语义一致，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 55,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：审核员刷新后公告状态为「已发布」。脚本实际行为：刷新页面后再次定位公告行并验证其文本为“已发布”。语义一致，无偏差。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 57,
+          "end_line": 62,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：创建人会话刷新后状态变为「已发布」。脚本实际行为：切换回原会话并刷新，再次验证公告状态为“已发布”。语义一致，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7919.7,
+    "input_tokens": 4488,
+    "cached_input_tokens": 3584,
+    "output_tokens": 733,
+    "reasoning_output_tokens": 0
+  }
+}

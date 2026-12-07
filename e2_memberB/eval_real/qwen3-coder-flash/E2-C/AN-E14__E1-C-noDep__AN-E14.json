@@ -1,0 +1,166 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-C-noDep__AN-E14",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "assertion"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "action"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含了对U1的所有关键断言：公告状态为'待他人审核'，且通过和驳回按钮不存在。 | 该片段完整展示了创建人提交草稿公告并刷新页面后，公告状态变为“待审核”的过程，并验证了公告状态及页面元素的存在性，符合U1的预期检查要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 49,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "state_read"
+        },
+        {
+          "start_line": 37,
+          "end_line": 37,
+          "role": "state_read"
+        },
+        {
+          "start_line": 38,
+          "end_line": 38,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段展示了审核员点击“通过”按钮，并验证公告状态变为“已发布”，符合 U2 的预期检查。 | 片段开始引入了审核员会话并读取了公告行，但尚未执行任何关于点击'通过'按钮或确认状态变为'已发布'的操作。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "state_read"
+        },
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "assertion"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "action"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段验证了在会话1中刷新页面后公告状态为“已发布”，符合U3关于状态一致性要求。 | 该片段验证了在审核员操作后重新加载页面并确认公告存在，但未明确验证公告状态是否为“已发布”，因此仅部分满足 U3 要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10946.57,
+    "input_tokens": 4881,
+    "cached_input_tokens": 2816,
+    "output_tokens": 1868,
+    "reasoning_output_tokens": 0
+  }
+}

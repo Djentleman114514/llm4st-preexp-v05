@@ -1,0 +1,237 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-A__AN-E14",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 6,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 31,
+          "end_line": 31,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段展示了创建人打开公告页、定位草稿公告、验证草稿状态及提交审核按钮可见，并点击提交审核、确认弹窗出现；但未包含刷新后待审核状态、无通过/驳回按钮、显示待他人审核等关键断言，证据不完整。 | 片段包含确认提交、创建人刷新、定位公告行，并断言状态为待审核、显示待他人审核、无通过/驳回按钮，完整覆盖U1的预期检查。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 38,
+          "role": "state_read"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "assertion"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "action"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "state_read"
+        },
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段仅打开审核员会话页面，未展示审核员看到待审核公告、点击通过并确认的断言或动作，证据不足。 | 片段中审核员页面定位到目标公告，断言其状态为「待审核」且「通过」按钮可见，随后点击「通过」并确认，符合U2的预期检查。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 57,
+          "role": "state_read"
+        },
+        {
+          "start_line": 58,
+          "end_line": 58,
+          "role": "assertion"
+        },
+        {
+          "start_line": 59,
+          "end_line": 59,
+          "role": "assertion"
+        },
+        {
+          "start_line": 49,
+          "end_line": 51,
+          "role": "state_read"
+        },
+        {
+          "start_line": 52,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含审核员页面刷新、定位公告行并断言状态标签为「已发布」，满足U3的刷新后状态验证要求。 | 片段在点击通过后重新定位公告并断言状态为「已发布」，但未展示刷新页面（reload）动作，缺少U3要求的刷新后验证步骤。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 61,
+          "end_line": 61,
+          "role": "action"
+        },
+        {
+          "start_line": 62,
+          "end_line": 64,
+          "role": "state_read"
+        },
+        {
+          "start_line": 65,
+          "end_line": 65,
+          "role": "assertion"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段包含创建人页面刷新、定位公告行并断言状态为「已发布」且不显示「待他人审核」及审核按钮，满足U4的跨会话状态一致验证。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3803.46,
+    "input_tokens": 5916,
+    "cached_input_tokens": 512,
+    "output_tokens": 2460,
+    "reasoning_output_tokens": 0
+  }
+}

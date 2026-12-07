@@ -1,0 +1,75 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "smoke_BS-E02_ref",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求要求读取 Recent Activity 全部活动条目并确认至少两条可区分时间的活动。脚本 L17 打开会话，L18 定位 #recent-activity .activity-list-item small 时间标签，L19 读取全部文本，L20 断言 labels.length >= 2，覆盖条目数量要求。片段组 G1 完整覆盖该意图，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求要求按页面显示精度验证活动从新到旧排列，并允许时间显示相同的相邻条目，同时确认至少两条可区分时间的活动。脚本 L21 将相对时间标签映射为秒数 ages，L22 断言全部可解析为有限数值，L23 断言不同时间值数量 > 1（至少两条可区分时间），L24 断言 ages 等于其升序排序结果（相对时间越小越新，升序即从新到旧），且使用非严格排序比较，允许相同时间相邻条目。片段组 G2 完整覆盖排序与可区分性要求，语义强度与需求一致，无偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2084.58,
+    "input_tokens": 4284,
+    "cached_input_tokens": 1280,
+    "output_tokens": 476,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C-noDep__AN-E02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 9,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F1/F2/F3/F4：以 depot_admin 打开 /#/booking/order，在占位符「承运单号 / 车牌 / 农户 / 司机」输入「鲁P12345」并点击「查询」。目标车牌与角色会话均精准匹配，无需修复。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 G1/G2/G3：行数精确为 1、车牌列精确文本「鲁P12345」、首行含「张农场」与单号「V05-E02-0001」、总数「共 1 条」可见，完整覆盖精准呈现与不混入其他车牌的双重要求，无需修复。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "assertion"
+        },
+        {
+          "start_line": 33,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 G4/G5：点击「V05-E02-0001」进入 /#/booking/order/1，明细「当事人」卡片校验车牌与农户姓名，与列表及种子单据一致，无需修复。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 G6：「作业记录」卡片断言「净重（kg）」标签与精确值「18560.00」，与种子单据一致，无需修复。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6408.31,
+    "input_tokens": 6950,
+    "cached_input_tokens": 4096,
+    "output_tokens": 1833,
+    "reasoning_output_tokens": 0
+  }
+}

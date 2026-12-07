@@ -1,0 +1,127 @@
+{
+  "task_id": "AN-E13",
+  "script_id": "AN-E13-02",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.85,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "action"
+        },
+        {
+          "start_line": 9,
+          "end_line": 9,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U1 命中 F2/F3/F4，目标对象周景川、按钮「冻结」「仍然冻结」、处置说明填写均正确，时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 13,
+          "end_line": 13,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中 F5/F6/F7，目标对象沈立新、按钮「确认」、处置说明填写均正确，时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中 F8(reload)→F9(切换全部)→F10/F11 断言，刷新后验证持久化状态，目标对象与状态文字精确匹配，时序正确，无偏差。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 命中 F12/F13/F14，页签切换与正负对象断言方向正确，但 F13 仅断言 row 周景川可见，未验证「生效中」状态文本，弱化了需求要求的「生效中的预约限制」。修复建议：在 F13 增加对周景川行内「生效中」状态文本的断言（如 expect(row 周景川).getByText('生效中')).toBeVisible()）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5920.26,
+    "input_tokens": 5786,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1674,
+    "reasoning_output_tokens": 0
+  }
+}

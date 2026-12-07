@@ -1,0 +1,96 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_01_correct_ref",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段仅将 labels 映射为 ages，未展示获取 Recent Activity 全部活动条目及描述与相对时间的完整读取逻辑，也无断言。 | 片段定位了 Recent Activity 列表项并读取了全部 innerTexts，但仅读取 small 元素（可能只是相对时间文本），未展示活动描述与相对时间的完整提取，也无断言验证无遗漏。 | 片段仅断言 ages 数组元素均为有限数值，未展示如何读取 Recent Activity 条目及相对时间文本，无法确认获取全部条目。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "获取了条目文本数组，但片段内未检查条目数 ≥2 或时间文本是否可区分。 | 断言 ages 去重后数量大于 1，暗示至少两个不同时间值，但未直接验证活动条目总数 ≥ 2，且 ages 来源未展示。 | 断言 labels.length >= 2 覆盖了条目总数至少两条，但未验证存在两条相对时间文本不同的条目，且使用 >= 弱化断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该片段将标签解析为时间值，可能为排序验证做准备，但片段内未见非递增顺序断言。 | 读取了时间标签文本，但片段内未进行解析或非递增顺序断言。 | 断言 ages 已按升序排列，但未展示 ages 是否由相对时间文本按页面精度解析而来，也未确认非递增顺序（此处为升序，方向可能相反）。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4221.4,
+    "input_tokens": 3427,
+    "cached_input_tokens": 1792,
+    "output_tokens": 1232,
+    "reasoning_output_tokens": 0
+  }
+}

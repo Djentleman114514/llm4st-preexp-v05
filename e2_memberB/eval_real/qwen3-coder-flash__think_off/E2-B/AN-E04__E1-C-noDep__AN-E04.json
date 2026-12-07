@@ -1,0 +1,44 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 16,
+          "role": "state_read"
+        },
+        {
+          "start_line": 17,
+          "end_line": 74,
+          "role": "action"
+        },
+        {
+          "start_line": 75,
+          "end_line": 102,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录D2的初始配额；设置D3的放号计划并保存；刷新后验证D3配额与状态；验证D2配额未变。脚本完整实现了上述所有意图，包括正确识别D2行、计算D3日期、填写弹窗表单、保存、刷新页面、定位D3行、验证线上/现场配额、时间段数量及最大配额，并确认D2配额未变，无任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6108.89,
+    "input_tokens": 5100,
+    "cached_input_tokens": 0,
+    "output_tokens": 272,
+    "reasoning_output_tokens": 0
+  }
+}

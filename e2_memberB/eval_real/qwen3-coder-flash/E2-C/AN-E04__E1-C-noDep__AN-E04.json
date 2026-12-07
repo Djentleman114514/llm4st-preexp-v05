@@ -1,0 +1,262 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C-noDep__AN-E04",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段读取了D2行数据并验证了其线上和现场配额格式，符合U1意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 19,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 23,
+          "end_line": 30,
+          "role": "state_read"
+        },
+        {
+          "start_line": 31,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 60,
+          "end_line": 60,
+          "role": "action"
+        },
+        {
+          "start_line": 62,
+          "end_line": 62,
+          "role": "action"
+        },
+        {
+          "start_line": 64,
+          "end_line": 64,
+          "role": "action"
+        },
+        {
+          "start_line": 65,
+          "end_line": 65,
+          "role": "action"
+        },
+        {
+          "start_line": 66,
+          "end_line": 66,
+          "role": "assertion"
+        },
+        {
+          "start_line": 67,
+          "end_line": 67,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 72,
+          "end_line": 72,
+          "role": "action"
+        },
+        {
+          "start_line": 73,
+          "end_line": 73,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段启动了设置放号流程并选择了D3日期，但未完成创建及填写配额信息的完整动作，因此无法确认是否满足U2意图。 | 该片段完整地实现了为D3新建放号计划并填写配额信息的操作，包括设置最大配额、配置两个时间段的线上/现场配额等关键步骤，并有相应断言验证。 | 该片段完整地实现了为日期D3新建放号计划并填写配额信息的操作，包括设置时间段和配额，并通过多个断言验证了输入值的正确性。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 47,
+          "end_line": 54,
+          "role": "action"
+        },
+        {
+          "start_line": 84,
+          "end_line": 84,
+          "role": "state_read"
+        },
+        {
+          "start_line": 85,
+          "end_line": 85,
+          "role": "assertion"
+        },
+        {
+          "start_line": 88,
+          "end_line": 88,
+          "role": "state_read"
+        },
+        {
+          "start_line": 89,
+          "end_line": 89,
+          "role": "assertion"
+        },
+        {
+          "start_line": 92,
+          "end_line": 92,
+          "role": "assertion"
+        },
+        {
+          "start_line": 95,
+          "end_line": 95,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 68,
+          "end_line": 68,
+          "role": "assertion"
+        },
+        {
+          "start_line": 69,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中设置了最大配额为11且配置了两个时间段，但未明确验证线上配额等于8、现场配额等于3及时间段显示为2/2段启用等具体预期结果。 | 该片段通过读取并验证D3行的线上配额、现场配额、时间段及最大配额，完全满足U3的预期检查要求。 | 片段中包含了对D3时间段配额的验证，但未提供关于总线上配额等于8、现场配额等于3、时间段显示为2/2段启用及当日最大配额为11等全部预期检查项的证据。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 98,
+          "end_line": 98,
+          "role": "state_read"
+        },
+        {
+          "start_line": 99,
+          "end_line": 99,
+          "role": "assertion"
+        },
+        {
+          "start_line": 100,
+          "end_line": 100,
+          "role": "assertion"
+        },
+        {
+          "start_line": 101,
+          "end_line": 101,
+          "role": "assertion"
+        },
+        {
+          "start_line": 76,
+          "end_line": 76,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "该片段通过比对D2行在刷新后的线上和现场配额与初始值，验证了其未被修改，符合U4的要求。 | 片段末尾有页面刷新操作，但没有后续断言来验证D2配额值是否保持不变，因此无法确认其是否满足U4的要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10834.88,
+    "input_tokens": 6472,
+    "cached_input_tokens": 1280,
+    "output_tokens": 2628,
+    "reasoning_output_tokens": 0
+  }
+}

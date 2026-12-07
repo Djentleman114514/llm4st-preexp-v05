@@ -1,0 +1,101 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-A__AN-E01",
+  "method": "E2-C",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "action"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中包含对登录失败提示可见性（.el-message--error）和URL保持在/login的断言，符合U1意图。 | 片段设置了已停用账号的用户名和密码，但未包含登录操作及结果断言，无法验证登录是否被拒绝或提示信息。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 10,
+          "role": "assertion"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过断言验证了当前页面 URL 匹配 '/#/login'，符合 U2 中关于页面停留在 /login 路由的要求。 | 片段中包含对URL保持在/#/login的断言，直接满足U2意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段中通过访问 /booking/order 并验证页面 URL 匹配 /#\\/login 来确认路由守卫生效，符合 U3 的预期检查。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 9032.12,
+    "input_tokens": 3921,
+    "cached_input_tokens": 256,
+    "output_tokens": 1486,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "task_id": "AN-E14",
+  "script_id": "E1-B__AN-E14",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 18,
+          "role": "action"
+        },
+        {
+          "start_line": 20,
+          "end_line": 28,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1创建人提交审核后刷新，验证状态为待审核、显示「待他人审核」，且「通过/驳回」按钮数量为0，完整覆盖创建人不能审自己的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "独立会话2以另一审核员登录，确认待审核状态后点击通过并处理确认框，刷新后验证状态变为已发布，符合跨角色审批意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 50,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1刷新后验证同一公告状态变为已发布且「待他人审核」消失，满足两会话状态同步的持久化验证要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1490.19,
+    "input_tokens": 4014,
+    "cached_input_tokens": 3072,
+    "output_tokens": 371,
+    "reasoning_output_tokens": 0
+  }
+}

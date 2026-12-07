@@ -1,0 +1,64 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-A__BS-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 31,
+          "role": "state_read"
+        },
+        {
+          "start_line": 33,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 43,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 51,
+          "end_line": 56,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证仪表盘 Recent Activity 中 Page Template 的操作记录与详情页 Details 元数据一致。脚本完整实现了从定位活动记录、提取用户和时间戳，到跳转页面并展开 Details 面板，再到比对创建者和时间戳的全流程，且断言语义强于需求，符合预期。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6600.74,
+    "input_tokens": 3660,
+    "cached_input_tokens": 0,
+    "output_tokens": 361,
+    "reasoning_output_tokens": 0
+  }
+}

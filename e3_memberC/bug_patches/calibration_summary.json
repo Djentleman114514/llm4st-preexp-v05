@@ -1,0 +1,34 @@
+{
+  "AN-E06": {
+    "reward_patch": "ainong-announcement-category.mjs",
+    "normal_reference_passes": 2,
+    "reward_target_hits": 2,
+    "reference_replays_per_version": 2,
+    "heldout_reference_replays": 2,
+    "heldout_target_hits": 2
+  },
+  "AN-E08": {
+    "reward_patch": "ainong-announcement-withdraw.mjs",
+    "normal_reference_passes": 2,
+    "reward_target_hits": 2,
+    "reference_replays_per_version": 2,
+    "heldout_reference_replays": 2,
+    "heldout_target_hits": 2
+  },
+  "AN-E12": {
+    "reward_patch": "ainong-announcement-body.mjs",
+    "normal_reference_passes": 2,
+    "reward_target_hits": 2,
+    "reference_replays_per_version": 2,
+    "heldout_reference_replays": 2,
+    "heldout_target_hits": 2
+  },
+  "BS-E01": {
+    "reward_patch": "bookstack-comment.mjs",
+    "normal_reference_passes": 2,
+    "reward_target_hits": 2,
+    "reference_replays_per_version": 2,
+    "heldout_reference_replays": 2,
+    "heldout_target_hits": 2
+  }
+}

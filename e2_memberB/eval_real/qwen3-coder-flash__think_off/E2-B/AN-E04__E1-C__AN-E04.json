@@ -1,0 +1,60 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C__AN-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 15,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 69,
+          "role": "action"
+        },
+        {
+          "start_line": 70,
+          "end_line": 100,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：记录D2配额初始值并设置D3新计划。脚本通过定位表格行、提取日期及配额信息、填写日期和配额、配置时间段并保存，完整实现了该意图。偏差根因：无。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 70,
+          "end_line": 100,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新后验证D3配额汇总与D2配额不变。脚本通过重新加载页面、定位D3行、校验线上/现场配额、时间段数量、最大配额，并对比D2前后配额，完整满足验证要求。偏差根因：无。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4864.16,
+    "input_tokens": 5030,
+    "cached_input_tokens": 3072,
+    "output_tokens": 380,
+    "reasoning_output_tokens": 0
+  }
+}

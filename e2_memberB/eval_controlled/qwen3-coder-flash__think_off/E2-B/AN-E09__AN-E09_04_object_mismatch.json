@@ -1,0 +1,50 @@
+{
+  "task_id": "AN-E09",
+  "script_id": "AN-E09_04_object_mismatch",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.3,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 45,
+          "end_line": 46,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：验证 V1 过号次数严格等于初始值+1。脚本实际行为：仅断言了 V2 的过号次数正确增加，但未对 V1 的过号次数进行断言。偏差根因：遗漏了对 V1 过号次数的验证，导致无法确认其是否符合预期。修复方向：应添加对 v1After.passCount === v1Before.passCount + 1 的断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 41,
+          "end_line": 47,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求子意图：验证 V2 的状态与过号次数保持不变。脚本实际行为：虽然刷新后读取了 V2 的状态和过号次数，但没有明确断言其与初始值一致。偏差根因：缺少对 V2 状态和过号次数未变的显式验证。修复方向：应添加 expect(v2After.status).toBe(v2Before.status) 和 expect(v2After.passCount).toBe(v2Before.passCount)。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4495.14,
+    "input_tokens": 3095,
+    "cached_input_tokens": 2560,
+    "output_tokens": 403,
+    "reasoning_output_tokens": 0
+  }
+}

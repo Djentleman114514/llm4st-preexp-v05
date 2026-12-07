@@ -1,0 +1,223 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C__AN-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.55,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段仅通过 openSession 打开 /#/personnel/staff 页面，未断言页面路由、标题或员工管理界面元素可见。 | 片段仅包含刷新后对 URL 的断言（/personnel/staff），未展示页面标题或员工管理界面元素可见性的验证，无法完整覆盖 U1。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "action"
+        },
+        {
+          "start_line": 12,
+          "end_line": 12,
+          "role": "state_read"
+        },
+        {
+          "start_line": 13,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击新增员工按钮后，断言弹窗可见、标题为新增员工，且真实姓名和手机号输入项可见，满足表单打开验证。 | 片段断言了弹窗内岗位下拉框、收储点输入框、初始密码输入框可见，间接表明弹窗已打开，但未直接断言新增员工表单/弹窗本身出现，也未覆盖手机号、真实姓名输入项可见性。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 24,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 29,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含选择岗位、点击确定及弹窗隐藏的断言，但未展示填写手机号、真实姓名的动作，也未验证保存后无错误提示或列表中出现新增记录，证据不完整。 | 片段执行了填写真实姓名和手机号的动作并断言输入值，但未包含选择岗位、点击保存以及保存成功后的断言。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 46,
+          "end_line": 46,
+          "role": "action"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        },
+        {
+          "start_line": 40,
+          "end_line": 40,
+          "role": "action"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "assertion"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段包含点击查询按钮并断言结果行数为1，但未展示刷新页面动作，也未展示搜索输入手机号的动作，无法确认刷新后持久化验证。 | 片段包含刷新页面、URL 断言及按手机号搜索的填充动作，但未展示搜索后结果列表中存在该员工记录的断言，无法确认持久化验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 50,
+          "end_line": 51,
+          "role": "assertion"
+        },
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言结果行包含手机号、真实姓名、岗位名称及收储点文本，覆盖了U5要求的字段展示验证。 | 片段断言了收储点输入框值为“东昌府区运河粮库”以及填写的真实姓名、手机号值，但未涉及搜索结果列表中的展示验证，且收储点值与预期“齐爱农东昌府中心库”不一致。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4403.91,
+    "input_tokens": 5375,
+    "cached_input_tokens": 1408,
+    "output_tokens": 2671,
+    "reasoning_output_tokens": 0
+  }
+}

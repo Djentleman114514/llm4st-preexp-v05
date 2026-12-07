@@ -1,0 +1,76 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C-noDep__AN-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 11,
+          "end_line": 24,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按车牌查询后断言结果行数为1、行内含目标车牌与农户姓名，并通过车牌列计数与文本精确校验排除其他车牌混入，符合精准呈现且不混入其他车牌的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 27,
+          "end_line": 37,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击进入明细页并校验URL，在当事人卡片中确认车牌号与农户姓名与列表一致，满足明细页车牌与农户核对意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在作业记录卡片中校验净重（kg）标签及精确数值18560.00，与种子单据一致，满足净重核对意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1443.79,
+    "input_tokens": 3826,
+    "cached_input_tokens": 2944,
+    "output_tokens": 371,
+    "reasoning_output_tokens": 0
+  }
+}

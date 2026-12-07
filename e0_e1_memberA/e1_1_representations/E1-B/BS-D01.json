@@ -1,0 +1,19 @@
+{
+  "task_id": "BS-D01",
+  "group": "E1-B",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"steps\": [{\"step\": 1, \"precondition\": \"数据库与浏览器会话已复位，处于未登录状态\", \"action\": \"以管理员角色登录 BookStack，登录后停留在首页仪表盘\", \"expected\": \"页面显示首页仪表盘，可见标题为「My Recently Viewed」的卡片\"}, {\"step\": 2, \"precondition\": \"已登录并处于首页仪表盘\", \"action\": \"在「My Recently Viewed」列表中点击一个非目标书架的条目（例如「Page 1」链接 /books/book1/page/page-1），进入该条目详情页\", \"expected\": \"页面跳转到该条目详情页，URL 与所点击条目的链接一致，且页面标题不再是首页仪表盘\"}, {\"step\": 3, \"precondition\": \"已进入非目标书架条目详情页\", \"action\": \"返回首页仪表盘（访问根路径 /）\", \"expected\": \"页面回到首页仪表盘，可见「My Recently Viewed」卡片\"}, {\"step\": 4, \"precondition\": \"已回到首页仪表盘\", \"action\": \"记录「My Recently Viewed」卡片内条目名称的有序列表作为初始列表\", \"expected\": \"初始有序列表可被完整读取，共 12 项，依次为：Shelf、Page 1、Book1、Chapter 2、Page、Book、Page Template、Page 1、Page、Book2、Page 2、Chapter 2\"}, {\"step\": 5, \"precondition\": \"已记录初始有序列表\", \"action\": \"点击顶部导航「Shelves」进入书架列表页\", \"expected\": \"页面跳转到 /shelves，显示标题为「Shelves」的列表，且包含目标书架「Shelf」卡片\"}, {\"step\": 6, \"precondition\": \"处于 /shelves 书架列表页\", \"action\": \"点击目标书架「Shelf」卡片（链接 /shelves/shelf）\", \"expected\": \"页面跳转到 /shelves/shelf，显示一级标题「Shelf」及描述「Shelf Description」，并列出 Book1、Book2 两个书籍卡片\"}, {\"step\": 7, \"precondition\": \"已浏览目标书架「Shelf」详情页\", \"action\": \"返回首页仪表盘（访问根路径 /）\", \"expected\": \"页面回到首页仪表盘，可见「My Recently Viewed」卡片\"}, {\"step\": 8, \"precondition\": \"已返回首页仪表盘\", \"action\": \"读取「My Recently Viewed」卡片内条目名称的有序列表\", \"expected\": \"列表第一项为「Shelf」（链接 /shelves/shelf）\"}, {\"step\": 9, \"precondition\": \"已读取浏览目标书架后的有序列表\", \"action\": \"将浏览后的列表与步骤 4 记录的初始列表进行比对\", \"expected\": \"浏览后列表共 12 项，第一项为「Shelf」；其余 11 项与初始列表中除「Shelf」外的条目名称及相对顺序完全一致，即依次为：Page 1、Book1、Chapter 2、Page、Book、Page Template、Page 1、Page、Book2、Page 2、Chapter 2\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5488,
+    "completion_tokens": 688,
+    "total_tokens": 6176,
+    "prompt_tokens_details": {
+      "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 240
+  }
+}

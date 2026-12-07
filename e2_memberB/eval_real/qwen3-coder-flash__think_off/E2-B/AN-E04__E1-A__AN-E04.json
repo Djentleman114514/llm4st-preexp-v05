@@ -1,0 +1,99 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-A__AN-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 22,
+          "role": "state_read"
+        },
+        {
+          "start_line": 24,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 38,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 43,
+          "end_line": 63,
+          "role": "action"
+        },
+        {
+          "start_line": 65,
+          "end_line": 83,
+          "role": "action"
+        },
+        {
+          "start_line": 85,
+          "end_line": 87,
+          "role": "assertion"
+        },
+        {
+          "start_line": 88,
+          "end_line": 90,
+          "role": "action"
+        },
+        {
+          "start_line": 94,
+          "end_line": 97,
+          "role": "action"
+        },
+        {
+          "start_line": 101,
+          "end_line": 103,
+          "role": "assertion"
+        },
+        {
+          "start_line": 105,
+          "end_line": 107,
+          "role": "assertion"
+        },
+        {
+          "start_line": 109,
+          "end_line": 110,
+          "role": "assertion"
+        },
+        {
+          "start_line": 112,
+          "end_line": 113,
+          "role": "assertion"
+        },
+        {
+          "start_line": 115,
+          "end_line": 121,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：记录D2初始配额并验证其在操作后不变；设置D3放号计划并验证配额汇总、启用时段数及最大配额；刷新页面后再次验证上述内容。脚本完整实现了所有子意图，包括正确的对象定位、操作顺序、断言强度与时序控制，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6641.93,
+    "input_tokens": 5344,
+    "cached_input_tokens": 0,
+    "output_tokens": 577,
+    "reasoning_output_tokens": 0
+  }
+}

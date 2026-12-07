@@ -1,0 +1,59 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_03_assertion_missing",
+  "method": "E2-D",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 0.25,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 17,
+          "role": "state_read"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "该单元命中了读取 Recent Activity 条目数量和时间标签格式的片段，但缺少对活动时间排序的验证。需补充逻辑以确保时间标签从新到旧排列，允许相同时间的相邻条目。建议添加排序判断，例如通过比较时间戳或直接比对时间文本顺序来验证排序正确性。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7244.6,
+    "input_tokens": 4782,
+    "cached_input_tokens": 1792,
+    "output_tokens": 703,
+    "reasoning_output_tokens": 0
+  }
+}

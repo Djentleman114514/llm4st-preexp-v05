@@ -1,0 +1,852 @@
+{
+  "dataset": "e3_4_qwen_80",
+  "evaluator": {
+    "method": "E2-D",
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "thinking_mode": "off"
+  },
+  "total_scripts": 80,
+  "schema_valid": 80,
+  "run_record_rows": 80,
+  "has_deviation_total": 34,
+  "slicing_missed_warnings": 0,
+  "nonzero_variance_tasks": "9/10",
+  "crosstab_clean_vs_e2d": {
+    "clean_pass_no_dev": 7,
+    "clean_pass_has_dev": 1,
+    "clean_fail_no_dev": 39,
+    "clean_fail_has_dev": 33
+  },
+  "usage_totals": {
+    "input_tokens": 522372,
+    "cached_input_tokens": 301568,
+    "output_tokens": 141468,
+    "mean_wall_ms": 6151.6,
+    "cost_cny": 0.328641
+  },
+  "per_task": {
+    "AN-E04": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 0,
+      "mean_score": 1.0,
+      "std_score": 0.0,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "nonzero_variance": false
+    },
+    "AN-E05": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 8,
+      "mean_score": 0.6225,
+      "std_score": 0.0689,
+      "min_score": 0.5,
+      "max_score": 0.72,
+      "nonzero_variance": true
+    },
+    "AN-E06": {
+      "n": 8,
+      "clean_pass_count": 6,
+      "has_deviation_count": 2,
+      "mean_score": 0.965,
+      "std_score": 0.0606,
+      "min_score": 0.86,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E07": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 2,
+      "mean_score": 0.915,
+      "std_score": 0.178,
+      "min_score": 0.46,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E08": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 3,
+      "mean_score": 0.9275,
+      "std_score": 0.1049,
+      "min_score": 0.7,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E09": {
+      "n": 8,
+      "clean_pass_count": 1,
+      "has_deviation_count": 3,
+      "mean_score": 0.9406,
+      "std_score": 0.077,
+      "min_score": 0.825,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E11": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 6,
+      "mean_score": 0.8875,
+      "std_score": 0.065,
+      "min_score": 0.85,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E12": {
+      "n": 8,
+      "clean_pass_count": 1,
+      "has_deviation_count": 3,
+      "mean_score": 0.7562,
+      "std_score": 0.3295,
+      "min_score": 0.225,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "AN-E13": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 5,
+      "mean_score": 0.6937,
+      "std_score": 0.3233,
+      "min_score": 0.275,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    },
+    "BS-E01": {
+      "n": 8,
+      "clean_pass_count": 0,
+      "has_deviation_count": 2,
+      "mean_score": 0.9625,
+      "std_score": 0.065,
+      "min_score": 0.85,
+      "max_score": 1.0,
+      "nonzero_variance": true
+    }
+  },
+  "per_script": [
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-01.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-02.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-03.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-04.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-05.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-06.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-07.json"
+    },
+    {
+      "task_id": "AN-E04",
+      "script_id": "AN-E04-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E04__AN-E04-08.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.64,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-01.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.72,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-02.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.58,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-03.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.62,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-04.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.62,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-05.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.72,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-06.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.5,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-07.json"
+    },
+    {
+      "task_id": "AN-E05",
+      "script_id": "AN-E05-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.58,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E05__AN-E05-08.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.86,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-01.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.86,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-02.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-03",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-03.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-04",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-04.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-05",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-05.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-06",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-06.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-07",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-07.json"
+    },
+    {
+      "task_id": "AN-E06",
+      "script_id": "AN-E06-08",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E06__AN-E06-08.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.46,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-01.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-02.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-03.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-04.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-05.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-06.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-07.json"
+    },
+    {
+      "task_id": "AN-E07",
+      "script_id": "AN-E07-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.86,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E07__AN-E07-08.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-01.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.84,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-02.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.7,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-03.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.88,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-04.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-05.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-06.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-07.json"
+    },
+    {
+      "task_id": "AN-E08",
+      "script_id": "AN-E08-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E08__AN-E08-08.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-01",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 0.825,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-01.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-02.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-03.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-04.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-05.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-06.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-07.json"
+    },
+    {
+      "task_id": "AN-E09",
+      "script_id": "AN-E09-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E09__AN-E09-08.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-01.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-02.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-03.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-04.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-05.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-06.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-07.json"
+    },
+    {
+      "task_id": "AN-E11",
+      "script_id": "AN-E11-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E11__AN-E11-08.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-01.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.575,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-02.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-03",
+      "replay_clean_pass": true,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-03.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.225,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-04.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-05.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.25,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-06.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-07.json"
+    },
+    {
+      "task_id": "AN-E12",
+      "script_id": "AN-E12-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E12__AN-E12-08.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-01.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-02.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.3,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-03.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-04.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-05.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.275,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-06.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.275,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-07.json"
+    },
+    {
+      "task_id": "AN-E13",
+      "script_id": "AN-E13-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/AN-E13__AN-E13-08.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-01",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-01.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-02",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-02.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-03",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 0.85,
+      "e2d_deepseek_has_deviation": true,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-03.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-04",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-04.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-05",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-05.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-06",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-06.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-07",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-07.json"
+    },
+    {
+      "task_id": "BS-E01",
+      "script_id": "BS-E01-08",
+      "replay_clean_pass": false,
+      "e2d_deepseek_score": 1.0,
+      "e2d_deepseek_has_deviation": false,
+      "slicing_missed_warning": false,
+      "output_path": "e2_memberB/eval_e34_qwen80/deepseek-flash__think_off/E2-D/BS-E01__BS-E01-08.json"
+    }
+  ]
+}

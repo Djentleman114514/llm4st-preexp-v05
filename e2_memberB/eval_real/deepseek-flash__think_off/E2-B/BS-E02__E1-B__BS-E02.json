@@ -1,0 +1,87 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 16,
+          "end_line": 28,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本定位 Recent Activity 卡片并逐条读取全部 6 个活动条目的相对时间与链接文本，满足“读取全部活动条目及其相对时间”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 37,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "断言每条均有非空相对时间，且不同时间显示值数量 >= 2，满足“至少两条可区分时间的活动”的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 40,
+          "end_line": 52,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "将相对时间映射为小时/天/年等级并断言相邻条目等级不递减，允许相同时间相邻，符合“按页面显示精度从新到旧排列”的意图。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 55,
+          "end_line": 69,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "逐条核对活动描述与目标对象链接文本，与页面上下文一致，未引入错误对象或弱化条件。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1875.47,
+    "input_tokens": 3517,
+    "cached_input_tokens": 2432,
+    "output_tokens": 380,
+    "reasoning_output_tokens": 0
+  }
+}

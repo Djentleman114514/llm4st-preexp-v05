@@ -1,0 +1,99 @@
+{
+  "task_id": "AN-E08",
+  "script_id": "AN-E08_04_object_mismatch",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.58,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 14,
+          "end_line": 16,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话1登录进入公告管理页，定位目标公告行并断言初始状态为「草稿」，符合需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "提交审核并刷新后断言了「待审核」，但需求要求同时验证编辑/撤回按钮均不可见，脚本缺少对这两个按钮隐藏的断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 29,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "会话2以审核员登录，定位待审核公告点击「通过」并确认发布，符合需求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 31,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "回到会话1刷新后，脚本断言的是 PUBLISHED_TITLE（V05夏粮小麦集中收购公告）这一无关对照行，而非目标公告 TARGET_TITLE，业务对象错配；应断言目标公告行变为「已发布」、编辑隐藏、撤回可见。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch",
+        "temporal_order_error"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 37,
+          "end_line": 45,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.2,
+      "diagnostic_text": "撤回操作使用了 creatorRow（目标行）但刷新后断言的是 DRAFT_TITLE 无关草稿行，而非目标公告；且撤回后应验证目标公告回到「草稿」并恢复编辑/提交审核按钮，脚本对象错配导致状态机闭环验证失效。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2085.49,
+    "input_tokens": 3426,
+    "cached_input_tokens": 2432,
+    "output_tokens": 569,
+    "reasoning_output_tokens": 0
+  }
+}

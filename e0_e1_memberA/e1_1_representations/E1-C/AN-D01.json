@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D01",
+  "group": "E1-C",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"intent_units\": [{\"unit_id\": \"U1\", \"object\": \"登录表单-密码字段\", \"role\": \"管理员\", \"precondition\": \"处于 /#/login 登录页，用户名与密码均为空\", \"action\": \"在用户名输入框填入有效手机号，密码输入框保持为空，点击登录按钮\", \"expected_result\": \"提交被拦截，页面出现密码必填的校验提示（密码表单项处于错误状态并显示必填提示文案），页面 URL 仍为 /#/login\"}, {\"unit_id\": \"U2\", \"object\": \"登录表单-错误密码\", \"role\": \"管理员\", \"precondition\": \"处于 /#/login 登录页，且 U1 已执行完毕仍停留在登录页\", \"action\": \"在用户名输入框填入与 U1 相同的有效手机号，密码输入框填入错误密码，点击登录按钮\", \"expected_result\": \"登录失败，页面出现登录错误提示（错误消息可见），页面 URL 仍为 /#/login，且未写入有效登录态（浏览器会话中不存在有效登录凭证/令牌，未跳转到后台页面）\"}], \"dependencies\": [{\"dep_id\": \"D1\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"temporal_order\", \"constraint\": \"U1 的密码留空拦截验证必须先于 U2 的错误密码登录尝试执行\"}, {\"dep_id\": \"D2\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"object_consistency\", \"constraint\": \"U2 使用的手机号必须与 U1 中填入的有效手机号完全一致，确保仅密码不同\"}, {\"dep_id\": \"D3\", \"from_unit\": \"U1\", \"to_unit\": \"U2\", \"type\": \"state_dependency\", \"constraint\": \"U2 开始时页面必须仍处于 U1 结束后的 /#/login 未登录状态，不得已产生登录态或跳转\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 1589,
+    "completion_tokens": 441,
+    "total_tokens": 2030,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 181
+  }
+}

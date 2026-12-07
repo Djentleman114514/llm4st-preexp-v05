@@ -1,0 +1,66 @@
+{
+  "task_id": "AN-E01",
+  "script_id": "E1-A__AN-E01",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证停用账号登录被拒并给出失败提示。脚本通过填入停用账号凭据、点击登录按钮后断言错误消息可见及URL仍为/login，准确实现了该意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证登录失败后页面停留在登录页且表单可见。脚本在登录失败后再次检查登录相关元素是否可见，符合要求。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 39,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证直接访问受保护页面时被路由守卫重定向回登录页。脚本通过goto跳转到/order页面并验证URL和页面元素，满足此意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 5784.77,
+    "input_tokens": 2492,
+    "cached_input_tokens": 0,
+    "output_tokens": 412,
+    "reasoning_output_tokens": 0
+  }
+}

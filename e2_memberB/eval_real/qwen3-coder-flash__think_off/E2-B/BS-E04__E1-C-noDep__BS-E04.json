@@ -1,0 +1,50 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-C-noDep__BS-E04",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 20,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U1要求验证仪表盘「Recent Activity」中「Page Template」的创建活动记录。脚本通过定位#recent-activity容器、筛选包含\"created page\"文本和链接名为\"Page Template\"的活动项，并验证其创建者为\"Admin\"及时间戳为\"20 hours ago\"，完全符合要求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 32,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图U2要求打开「Page Template」页面并验证右侧Details元数据中的创建者与时间戳与仪表盘一致。脚本通过导航至页面、点击Toggle Details按钮、定位#details区域并验证其中的创建者链接和时间戳文本，实现了该意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3995.78,
+    "input_tokens": 3322,
+    "cached_input_tokens": 2816,
+    "output_tokens": 335,
+    "reasoning_output_tokens": 0
+  }
+}

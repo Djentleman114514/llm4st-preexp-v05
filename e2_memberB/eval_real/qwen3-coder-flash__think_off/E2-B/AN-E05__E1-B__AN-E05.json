@@ -1,0 +1,54 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "E1-B__AN-E05",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 12,
+          "end_line": 25,
+          "role": "state_read"
+        },
+        {
+          "start_line": 27,
+          "end_line": 50,
+          "role": "action"
+        },
+        {
+          "start_line": 51,
+          "end_line": 58,
+          "role": "action"
+        },
+        {
+          "start_line": 59,
+          "end_line": 67,
+          "role": "action"
+        },
+        {
+          "start_line": 70,
+          "end_line": 88,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图1：定位D1放号计划并验证初始状态。脚本通过rowOf函数定位D1和D2行，并校验其配额字段符合预期，满足要求。需求子意图2：编辑时将线上配额改为14导致保存被拒。脚本中将线上配额设置为14（实际代码中为8+6=14），点击保存后验证了提示信息，满足要求。需求子意图3：修改回线上配额合计8后成功保存。脚本中将线上配额调整为5+3=8，点击保存后确认对话框关闭，满足要求。需求子意图4：刷新后验证D1线上配额为8、现场配额为2，D2配额不变。脚本通过reload后重新定位D1和D2行，验证了D1的线上配额为8、现场配额为2，D2配额未变，满足要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6068.22,
+    "input_tokens": 5075,
+    "cached_input_tokens": 768,
+    "output_tokens": 434,
+    "reasoning_output_tokens": 0
+  }
+}

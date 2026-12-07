@@ -1,0 +1,114 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-C__AN-E03",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 22,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：打开新增员工弹窗。脚本通过点击“新增员工”按钮并验证弹窗及其各控件可见性，完整实现了该意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 23,
+          "end_line": 33,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：填写新的 11 位手机号、真实姓名并选择现场岗位。脚本正确填入手机号和姓名，并选择岗位，且进行了输入值验证。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 37,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：保存新增员工信息。脚本点击“确定”按钮并验证弹窗隐藏及表格条目数量变化，符合预期。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 43,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：刷新页面后验证新员工持久存在。脚本执行页面刷新并验证 URL 和表格条目数，确保数据未丢失。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 47,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：按手机号搜索新员工。脚本使用搜索框输入手机号并点击查询按钮，成功定位到唯一一行记录。"
+    },
+    {
+      "unit_id": "U6",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 53,
+          "end_line": 57,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：验证手机号、真实姓名、岗位与所属收储点展示准确。脚本通过断言确认行内包含手机号、姓名、岗位名称和收储点名称，满足全部要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 10775.07,
+    "input_tokens": 4432,
+    "cached_input_tokens": 3328,
+    "output_tokens": 770,
+    "reasoning_output_tokens": 0
+  }
+}

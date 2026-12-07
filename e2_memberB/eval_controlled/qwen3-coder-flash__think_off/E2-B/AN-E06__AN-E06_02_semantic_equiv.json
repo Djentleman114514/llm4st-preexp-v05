@@ -1,0 +1,49 @@
+{
+  "task_id": "AN-E06",
+  "script_id": "AN-E06_02_semantic_equiv",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 10,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 14,
+          "end_line": 14,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 27,
+          "end_line": 30,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证筛选条件（状态=已发布、类型=收购公告、关键字=夏粮）能精准展示目标公告并排除干扰项。脚本通过点击下拉框选择状态和类型、填写关键词进行筛选，并断言结果数量为1且内容符合所有筛选条件，同时验证了干扰项未出现在结果中，完全满足需求语义。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3189.12,
+    "input_tokens": 3281,
+    "cached_input_tokens": 2560,
+    "output_tokens": 278,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,41 @@
+group,task,passed,category,error
+E1-A,AN-E01,False,其他,TypeError: Cannot read properties of undefined (reading 'username')
+E1-A,AN-E02,True,,
+E1-A,AN-E03,False,超时,"TimeoutError: locator.click: Timeout 10000ms exceeded. Call log: [2m  - waiting for getByRole('dialog', { name: '新增员工' }).getByRole('combobox', { name: '* 岗位' })[22m [2m    - locator resolved to <i"
+E1-A,AN-E04,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: '设置放号' }).locator('.el-table__body-wrapper tbody tr')"
+E1-A,AN-E05,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: getByRole('dialog', { name: '编辑 2026-12-08 的放号' }).locator('.el-table__body tr')"
+E1-A,AN-E14,True,,
+E1-A,BS-E01,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-A,BS-E02,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-A,BS-E03,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-A,BS-E04,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-B,AN-E01,True,,
+E1-B,AN-E02,False,选择器歧义,Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed  Locator: getByText('已完成') Expected: visible Error: strict mode violation: getByText('已完成') resolved to 2 elem
+E1-B,AN-E03,False,超时,"TimeoutError: locator.click: Timeout 10000ms exceeded. Call log: [2m  - waiting for getByRole('dialog', { name: '新增员工' }).getByRole('combobox', { name: '* 岗位' })[22m [2m    - locator resolved to <i"
+E1-B,AN-E04,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: '设置放号' }).locator('.el-table__body-wrapper tbody tr')"
+E1-B,AN-E05,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed  Locator: getByRole('dialog', { name: '编辑 2026-12-08 的放号' }).getByText('8 / 11') Expected: visible Error: stri"
+E1-B,AN-E14,False,断言未通过,Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: locator('.el-table__body-wrapper tbody tr').filter({ hasText: 'V05-E14 测试公告' }) 
+E1-B,BS-E01,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-B,BS-E02,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-B,BS-E03,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-B,BS-E04,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C,AN-E01,True,,
+E1-C,AN-E02,False,选择器歧义,Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed  Locator: getByText('已完成') Expected: visible Error: strict mode violation: getByText('已完成') resolved to 2 elem
+E1-C,AN-E03,False,超时,"TimeoutError: locator.click: Timeout 10000ms exceeded. Call log: [2m  - waiting for getByRole('dialog', { name: '新增员工' }).getByRole('combobox', { name: '* 岗位' })[22m [2m    - locator resolved to <i"
+E1-C,AN-E04,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: '设置放号' }).locator('.el-table__body-wrapper tbody tr')"
+E1-C,AN-E05,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: getByRole('dialog', { name: '编辑 2026-12-08 的放号' }).locator('.el-table__body tr')"
+E1-C,AN-E14,False,断言未通过,Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: locator('.el-table__body-wrapper tbody tr').filter({ hasText: 'V05-E14 测试公告' }) 
+E1-C,BS-E01,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C,BS-E02,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C,BS-E03,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C,BS-E04,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C-noDep,AN-E01,True,,
+E1-C-noDep,AN-E02,True,,
+E1-C-noDep,AN-E03,False,超时,"TimeoutError: locator.click: Timeout 10000ms exceeded. Call log: [2m  - waiting for getByRole('dialog', { name: '新增员工' }).getByRole('combobox', { name: '* 岗位' })[22m [2m    - locator resolved to <i"
+E1-C-noDep,AN-E04,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed  Locator:  getByRole('dialog', { name: '设置放号' }).locator('.el-table__body-wrapper tbody tr')"
+E1-C-noDep,AN-E05,False,断言未通过,"Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed  Locator: getByRole('dialog', { name: '编辑 2026-12-08 的放号' }).getByText(/超过/) Expected: visible Error: strict m"
+E1-C-noDep,AN-E14,False,断言未通过,Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed  Locator: locator('.el-table__body-wrapper tbody tr').filter({ hasText: 'V05-E14 测试公告' }) 
+E1-C-noDep,BS-E01,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C-noDep,BS-E02,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C-noDep,BS-E03,False,其他,Error: Command failed: bash shared/bookstack_reset.sh
+E1-C-noDep,BS-E04,False,其他,Error: Command failed: bash shared/bookstack_reset.sh

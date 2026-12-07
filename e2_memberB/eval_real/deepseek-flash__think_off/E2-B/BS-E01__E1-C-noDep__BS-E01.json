@@ -1,0 +1,66 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "E1-C-noDep__BS-E01",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 16,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本打开 Page Template 页面并记录初始评论树（数量与各节点文本），符合记录初始完整评论树结构的需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 18,
+          "end_line": 23,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "填写「I like this template」并点击保存评论，随后 reload 刷新，操作与刷新时序正确。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 39,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言评论数恰为初始+1、目标评论恰好出现一次、其余节点文本与初始列表完全相等，完整覆盖原有节点保留、不重复、不丢失及恰好新增一条的意图。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1364.79,
+    "input_tokens": 3171,
+    "cached_input_tokens": 2432,
+    "output_tokens": 318,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "task_id": "AN-E05",
+  "script_id": "AN-E05-05",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.62,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "state_read"
+        },
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "U1 命中 F1/F2/F3：登录与 D1 行定位正确，但缺少对初始线上合计 6、现场合计 2、最大配额 11 的数值断言。建议在 L8 后增加对 D1 行内线上/现场配额文本（如 \"0 / 6\"、\"0 / 2\"）及最大配额 11 的 expect 断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 12,
+          "role": "action"
+        },
+        {
+          "start_line": 15,
+          "end_line": 15,
+          "role": "assertion"
+        },
+        {
+          "start_line": 18,
+          "end_line": 19,
+          "role": "action"
+        },
+        {
+          "start_line": 22,
+          "end_line": 23,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U2 命中 F4-F12：编辑弹窗打开与保存失败提示断言正确，但 L18-L19 将 14 填入「当日最大车辆配额」而非两个时间段的线上配额输入框。应改为分别定位两个时间段线上配额输入框并填入合计 14（如 8+6），再点击确定并断言拒绝提示。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 33,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 36,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U3 命中 F13-F15：保存成功以弹窗关闭断言，但 L30 修改的是「当日最大车辆配额」而非两个时间段线上配额。应改为将两个时间段线上配额分别改为合计 8（如 5+3），保存后断言弹窗关闭。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 42,
+          "end_line": 42,
+          "role": "state_read"
+        },
+        {
+          "start_line": 43,
+          "end_line": 44,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U4 命中 F16-F19：reload 后断言 D1 线上 8、现场 2，时序与对象正确。建议保留，但需修复 U3 的字段定位以确保该断言真正反映线上配额修改结果。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 47,
+          "end_line": 47,
+          "role": "state_read"
+        },
+        {
+          "start_line": 48,
+          "end_line": 49,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U5 命中 F20-F22：D2 行线上 5、现场 1 断言正确，时序在 reload 之后，满足需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7923.23,
+    "input_tokens": 7179,
+    "cached_input_tokens": 4480,
+    "output_tokens": 2253,
+    "reasoning_output_tokens": 0
+  }
+}

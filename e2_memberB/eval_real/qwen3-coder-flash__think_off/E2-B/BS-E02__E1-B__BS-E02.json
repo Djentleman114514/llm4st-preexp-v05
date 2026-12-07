@@ -1,0 +1,34 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "E1-B__BS-E02",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 5,
+          "end_line": 70,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：登录后读取仪表盘「Recent Activity」中显示的全部活动条目及其相对时间；确认至少有两条可区分时间的活动，并按页面显示精度验证活动从新到旧排列。脚本通过定位#recent-activity卡片、获取6条活动项、提取时间文本并进行排序验证（使用rankOf函数确保时间等级不递增）、同时核对活动描述与目标链接文本，完整覆盖了所有需求点，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3686.93,
+    "input_tokens": 3767,
+    "cached_input_tokens": 2816,
+    "output_tokens": 212,
+    "reasoning_output_tokens": 0
+  }
+}

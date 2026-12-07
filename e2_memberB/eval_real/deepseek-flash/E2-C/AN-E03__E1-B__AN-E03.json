@@ -1,0 +1,152 @@
+{
+  "task_id": "AN-E03",
+  "script_id": "E1-B__AN-E03",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4375,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段以 depot_admin 打开 /#/personnel/staff 并点击“新增员工”按钮，但未断言页面加载成功或按钮可点击，缺少对页面可访问性的验证。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 19,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "role": "assertion"
+        },
+        {
+          "start_line": 29,
+          "end_line": 30,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "action"
+        },
+        {
+          "start_line": 8,
+          "end_line": 13,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段展示了填写姓名、手机号、选择岗位并点击确定，且断言表单值正确和对话框隐藏，但未展示保存成功提示或列表刷新断言，证据不完整。 | 片段点击新增员工并断言弹窗及姓名、手机号、岗位字段可见，但未填写 11 位手机号、真实姓名、选择岗位，也未提交保存或验证成功提示。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 50,
+          "end_line": 50,
+          "role": "assertion"
+        },
+        {
+          "start_line": 39,
+          "end_line": 39,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 45,
+          "role": "action"
+        },
+        {
+          "start_line": 47,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段中有对目标行包含手机号 13900000007 的断言，但未展示刷新页面或搜索动作，无法确认持久化验证的完整上下文。 | 片段包含刷新页面、按手机号搜索并断言结果行数为1，但未展示搜索后结果行内容是否包含该员工记录，无法确认持久化验证完整。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 54,
+          "role": "assertion"
+        },
+        {
+          "start_line": 55,
+          "end_line": 55,
+          "role": "assertion"
+        },
+        {
+          "start_line": 56,
+          "end_line": 56,
+          "role": "assertion"
+        },
+        {
+          "start_line": 57,
+          "end_line": 57,
+          "role": "assertion"
+        },
+        {
+          "start_line": 14,
+          "end_line": 16,
+          "role": "assertion"
+        },
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "assertion"
+        },
+        {
+          "start_line": 47,
+          "end_line": 49,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "片段断言了目标行单元格依次包含真实姓名、手机号、岗位和所属收储点，覆盖了 U4 要求的字段展示验证。 | 片段断言收储点输入框禁用且值为“东昌府区运河粮库”，与预期所属收储点“齐爱农东昌府中心库”不一致，且未验证搜索结果中手机号、姓名、岗位的展示。 | 片段仅断言新行存在且包含真实姓名，未验证手机号、岗位和所属收储点是否准确展示，缺少对应断言。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 3780.05,
+    "input_tokens": 5516,
+    "cached_input_tokens": 1920,
+    "output_tokens": 2041,
+    "reasoning_output_tokens": 0
+  }
+}

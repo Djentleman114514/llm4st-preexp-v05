@@ -1,0 +1,108 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-C__AN-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 6,
+          "end_line": 14,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在列表第二行读取 D2 日期及线上/现场配额初始值，并校验日期格式，符合“先记录相邻日期 D2 初始值”的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 17,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 36,
+          "end_line": 64,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "打开设置放号弹窗，以 D2 次日作为 D3 日期，填写当日最大配额 11，并配置上午 08:00-10:00 线上 5/现场 2、下午 14:00-16:00 线上 3/现场 1，两段均启用，操作与需求一致。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 67,
+          "end_line": 68,
+          "role": "action"
+        },
+        {
+          "start_line": 71,
+          "end_line": 72,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击确定保存并等待弹窗关闭，随后刷新页面再断言，时序正确，满足持久化验证前提。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 74,
+          "end_line": 91,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后定位 D3 行，严格断言线上配额为 0 / 8（两段之和）、现场配额为 0 / 3、时间段为 2 / 2 段启用、当日最大配额为 11，断言强度与需求精确相等一致。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 94,
+          "end_line": 99,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后重新定位 D2 行，断言其线上/现场配额与初始记录值完全相等，正确验证对照对象未被修改。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2167.32,
+    "input_tokens": 4727,
+    "cached_input_tokens": 2688,
+    "output_tokens": 623,
+    "reasoning_output_tokens": 0
+  }
+}

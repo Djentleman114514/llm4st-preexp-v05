@@ -1,0 +1,55 @@
+{
+  "task_id": "BS-E04",
+  "script_id": "E1-C-noDep__BS-E04",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 8,
+          "end_line": 19,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本在仪表盘 Recent Activity 中定位到「created page」+「Page Template」的活动项，并断言其操作用户为 Admin、时间戳为 20 hours ago，完整覆盖了记录 Page Template 操作用户与时间戳的意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 31,
+          "role": "action"
+        },
+        {
+          "start_line": 23,
+          "end_line": 31,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本打开 Page Template 页面，展开 Details 面板，并断言创建者 Admin 与时间戳 20 hours ago 与仪表盘活动记录一致，符合需求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 1240.22,
+    "input_tokens": 3127,
+    "cached_input_tokens": 2432,
+    "output_tokens": 267,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "task_id": "BS-E02",
+  "script_id": "BS-E02_05_condition_weakened",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 16,
+          "end_line": 24,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        },
+        {
+          "start_line": 19,
+          "end_line": 19,
+          "role": "state_read"
+        },
+        {
+          "start_line": 20,
+          "end_line": 20,
+          "role": "assertion"
+        },
+        {
+          "start_line": 21,
+          "end_line": 21,
+          "role": "state_read"
+        },
+        {
+          "start_line": 22,
+          "end_line": 22,
+          "role": "assertion"
+        },
+        {
+          "start_line": 23,
+          "end_line": 23,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "需求子意图：登录后读取仪表盘「Recent Activity」中的活动条目并验证其时间顺序。脚本通过定位活动项、提取时间标签、解析时间戳并验证至少两条记录且时间从新到旧排列，完全满足该意图，未发现任何偏差。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4141.68,
+    "input_tokens": 3224,
+    "cached_input_tokens": 2816,
+    "output_tokens": 351,
+    "reasoning_output_tokens": 0
+  }
+}

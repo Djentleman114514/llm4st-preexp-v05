@@ -1,0 +1,142 @@
+{
+  "task_id": "AN-E12",
+  "script_id": "Qwen__AN-E12-01",
+  "method": "E2-D",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "state_read"
+        },
+        {
+          "start_line": 7,
+          "end_line": 8,
+          "role": "state_read"
+        },
+        {
+          "start_line": 10,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 14,
+          "end_line": 15,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 18,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U1 部分命中：A 初始正文读取正确（F8）。缺陷在 F5(L11)：B 的初始正文用 A 正文文本定位器 nth(1) 在列表页读取，对象错配且时点错误。修复建议：先点击 B 标题→编辑，在 B 编辑窗内用 getByPlaceholder('请输入公告正文，支持换行').inputValue() 读取 B_before，再关闭对话框。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U2 命中：F9-F11 正确对 A 填充新正文并保存，无偏差。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 28,
+          "end_line": 28,
+          "role": "action"
+        },
+        {
+          "start_line": 31,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 34,
+          "end_line": 34,
+          "role": "state_read"
+        },
+        {
+          "start_line": 35,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "U3 命中：F12 reload 后 F15 读取 A 正文，F16 严格相等断言，持久化验证正确。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "violated",
+      "deviation_types": [
+        "object_mismatch"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 11,
+          "end_line": 11,
+          "role": "state_read"
+        },
+        {
+          "start_line": 41,
+          "end_line": 42,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 44,
+          "role": "state_read"
+        },
+        {
+          "start_line": 45,
+          "end_line": 45,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.4,
+      "diagnostic_text": "U4 断言与 B_after 读取正确，但 B_before 基线来自 F5(L11) 的错误定位器（A 正文文本 nth(1)），对象错配。修复建议：在 U1 阶段于 B 编辑窗内读取 B_before，再用于 F21 比较。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 6291.14,
+    "input_tokens": 6428,
+    "cached_input_tokens": 1664,
+    "output_tokens": 1862,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "task_id": "BS-E01",
+  "script_id": "BS-E01_03_assertion_missing",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.4333,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 22,
+          "end_line": 24,
+          "role": "state_read"
+        }
+      ],
+      "unit_score": 0.3,
+      "diagnostic_text": "需求要求先记录页面当前完整评论树结构（已有评论文本与层级）。脚本通过 commentTree 采集了 id/parent/text 结构，方向正确，但仅用 expect(original.length).toBeGreaterThan(1) 弱校验初始树非空，未对初始树结构做任何完整性断言，条件被弱化。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 26,
+          "end_line": 32,
+          "role": "action"
+        },
+        {
+          "start_line": 32,
+          "end_line": 32,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本点击 Add Comment、在富文本 iframe 中输入「I like this template」并点击 Save Comment，随后断言该评论文本可见，正确实现了发表目标评论的意图。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing",
+        "condition_weakened"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 33,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.0,
+      "diagnostic_text": "需求要求刷新后验证评论树严格等于初始评论树且恰好新增该条目标评论（原有节点完整保留、不重复、不丢失）。脚本刷新后仅断言新评论文本可见，未重新采集刷新后的评论树，未与 original 做严格相等比较，也未验证原有评论节点保留与无重复，核心业务断言缺失且条件严重弱化。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2245.88,
+    "input_tokens": 3165,
+    "cached_input_tokens": 2432,
+    "output_tokens": 435,
+    "reasoning_output_tokens": 0
+  }
+}

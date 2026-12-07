@@ -1,0 +1,173 @@
+{
+  "task_id": "AN-E04",
+  "script_id": "E1-A__AN-E04",
+  "method": "E2-C",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 0.7,
+  "has_deviation": true,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 4,
+          "end_line": 4,
+          "role": "action"
+        },
+        {
+          "start_line": 7,
+          "end_line": 7,
+          "role": "assertion"
+        },
+        {
+          "start_line": 13,
+          "end_line": 20,
+          "role": "state_read"
+        },
+        {
+          "start_line": 21,
+          "end_line": 22,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段执行了登录进入每日放号页并读取 D2 行线上/现场配额文本，但仅断言非空，未验证页面成功加载每日放号页的完整状态，也未记录初始值作为后续比对基准。 | 仅检测到局部动作/读取片段，单片段视图下未确认满足断言。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "violated",
+      "deviation_types": [
+        "assertion_missing"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 34,
+          "end_line": 36,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 44,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 59,
+          "role": "action"
+        },
+        {
+          "start_line": 66,
+          "end_line": 83,
+          "role": "action"
+        },
+        {
+          "start_line": 25,
+          "end_line": 25,
+          "role": "action"
+        },
+        {
+          "start_line": 26,
+          "end_line": 27,
+          "role": "assertion"
+        },
+        {
+          "start_line": 32,
+          "end_line": 33,
+          "role": "action"
+        },
+        {
+          "start_line": 86,
+          "end_line": 86,
+          "role": "assertion"
+        },
+        {
+          "start_line": 89,
+          "end_line": 89,
+          "role": "action"
+        },
+        {
+          "start_line": 90,
+          "end_line": 90,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 0.25,
+      "diagnostic_text": "片段展示了填写日期、最大配额 11、配置第一行时间段 08:00-10:00 及线上 5/现场 2 的部分动作，但未包含第二时间段配置、保存动作及保存成功断言，证据不完整。 | 片段展示了为第二时间段填写 14:00-16:00、线上 3、现场 1 并断言其值，但未包含点击「设置放号」、填写当日最大车辆配额 11、保存操作及保存成功断言，也未覆盖上午时间段配置。 | 片段仅点击「设置放号」并打开对话框、点击日期输入框，未填写最大车辆配额 11、两个时间段及各自线上/现场配额，也未保存或断言保存成功。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 102,
+          "end_line": 103,
+          "role": "assertion"
+        },
+        {
+          "start_line": 106,
+          "end_line": 107,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后读取 D3 线上/现场配额文本，并分别严格断言等于 8 和 3，符合 U3 要求。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 110,
+          "end_line": 110,
+          "role": "assertion"
+        },
+        {
+          "start_line": 113,
+          "end_line": 113,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后断言 D3 时间段显示“2 / 2 段启用”且当日最大配额单元格文本为“11”，符合 U4 要求。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 118,
+          "end_line": 121,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "刷新后读取 D2 线上/现场配额，并严格断言等于之前记录的 d2OnlineQuota 和 d2OfflineQuota，符合 U5 要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 4523.17,
+    "input_tokens": 7536,
+    "cached_input_tokens": 512,
+    "output_tokens": 2599,
+    "reasoning_output_tokens": 0
+  }
+}

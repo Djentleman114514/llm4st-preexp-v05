@@ -1,0 +1,100 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-A__AN-E02",
+  "method": "E2-B",
+  "model": "qwen3-coder-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 1,
+          "end_line": 13,
+          "role": "state_read"
+        },
+        {
+          "start_line": 30,
+          "end_line": 34,
+          "role": "action"
+        },
+        {
+          "start_line": 35,
+          "end_line": 45,
+          "role": "assertion"
+        },
+        {
+          "start_line": 46,
+          "end_line": 52,
+          "role": "assertion"
+        },
+        {
+          "start_line": 54,
+          "end_line": 57,
+          "role": "action"
+        },
+        {
+          "start_line": 58,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 87,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：验证按车牌查询承运单后列表显示正确且无其他车牌混入。脚本通过输入车牌、点击查询、校验单条记录及所有车牌列内容一致，满足需求。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 54,
+          "end_line": 57,
+          "role": "action"
+        },
+        {
+          "start_line": 58,
+          "end_line": 60,
+          "role": "assertion"
+        },
+        {
+          "start_line": 61,
+          "end_line": 69,
+          "role": "assertion"
+        },
+        {
+          "start_line": 71,
+          "end_line": 87,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "测试意图：进入明细页后验证其展示的车牌号、农户姓名与净重与列表及种子单据一致。脚本完整执行了跳转、断言明细页字段，并计算净重验证逻辑，符合要求。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 7373.13,
+    "input_tokens": 5173,
+    "cached_input_tokens": 768,
+    "output_tokens": 593,
+    "reasoning_output_tokens": 0
+  }
+}

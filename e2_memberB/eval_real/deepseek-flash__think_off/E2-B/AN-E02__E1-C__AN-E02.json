@@ -1,0 +1,140 @@
+{
+  "task_id": "AN-E02",
+  "script_id": "E1-C__AN-E02",
+  "method": "E2-B",
+  "model": "deepseek-flash",
+  "overall_semantic_score": 1.0,
+  "has_deviation": false,
+  "slicing_missed_warning": false,
+  "unit_results": [
+    {
+      "unit_id": "U1",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 7,
+          "end_line": 12,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "脚本验证了查询输入框、查询/重置按钮及车牌号、农户列头可见，符合承运单管理页基础元素意图。"
+    },
+    {
+      "unit_id": "U2",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 15,
+          "end_line": 21,
+          "role": "action"
+        },
+        {
+          "start_line": 18,
+          "end_line": 21,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "按目标车牌鲁P12345填写并点击查询，断言共1条且结果行数为1，精准查询意图完整。"
+    },
+    {
+      "unit_id": "U3",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 24,
+          "end_line": 27,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "对目标行断言单号按钮、车牌号鲁P12345与农户张农场，字段呈现意图满足。"
+    },
+    {
+      "unit_id": "U4",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 30,
+          "end_line": 35,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "遍历所有结果行车牌列并逐条断言等于鲁P12345，确保不混入其他车牌，语义强度充分。"
+    },
+    {
+      "unit_id": "U5",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 38,
+          "end_line": 41,
+          "role": "action"
+        },
+        {
+          "start_line": 39,
+          "end_line": 41,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "点击单号进入明细页并断言URL与单号、状态，进入明细页意图满足。"
+    },
+    {
+      "unit_id": "U6",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 44,
+          "end_line": 48,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在当事人卡片内断言车牌鲁P12345与农户张农场，与列表一致，满足明细页当事人信息核对。"
+    },
+    {
+      "unit_id": "U7",
+      "status": "satisfied",
+      "deviation_types": [
+        "none"
+      ],
+      "fragment_spans": [
+        {
+          "start_line": 51,
+          "end_line": 55,
+          "role": "assertion"
+        }
+      ],
+      "unit_score": 1.0,
+      "diagnostic_text": "在作业记录卡片内定位净重（kg）行并断言精确值18560.00，净重核对意图完整。"
+    }
+  ],
+  "usage": {
+    "wall_ms": 2449.6,
+    "input_tokens": 4050,
+    "cached_input_tokens": 2944,
+    "output_tokens": 722,
+    "reasoning_output_tokens": 0
+  }
+}

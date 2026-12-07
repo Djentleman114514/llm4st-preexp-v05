@@ -1,0 +1,19 @@
+{
+  "task_id": "AN-D02",
+  "group": "E1-B",
+  "model": "deepseek-flash",
+  "thinking_mode": "off",
+  "attempt": 0,
+  "representation": "{\"steps\":[{\"step\":1,\"precondition\":\"以省级管理员身份登录系统，处于初始状态\",\"action\":\"进入收购网点管理页，等待列表加载完成\",\"expected\":\"页面路由为 /#/config/station，页面标题显示「齐爱农后台管理系统」，网点列表可见并显示网点总数\"},{\"step\":2,\"precondition\":\"已进入收购网点管理页且列表加载完成\",\"action\":\"读取并记录当前网点列表显示的网点总数\",\"expected\":\"记录到一个可判定的初始网点总数（正整数），作为后续重置校验的基准值\"},{\"step\":3,\"precondition\":\"已记录初始网点总数\",\"action\":\"在城市筛选项中选择「聊城市」，在区县筛选项中选择「东昌府区」，在关键字输入框中输入目标关键字，点击查询\",\"expected\":\"列表刷新，返回的网点数量小于或等于初始网点总数，且列表结果可见\"},{\"step\":4,\"precondition\":\"已按城市「聊城市」、区县「东昌府区」及目标关键字完成联合查询\",\"action\":\"逐条检查返回的网点记录\",\"expected\":\"返回的每一条网点记录的城市字段均为「聊城市」、区县字段均为「东昌府区」，且名称或相关字段包含目标关键字；不满足三项条件中任意一项的干扰网点均不出现在结果中\"},{\"step\":5,\"precondition\":\"联合查询结果已展示\",\"action\":\"点击重置按钮\",\"expected\":\"城市、区县、关键字筛选项均被清空（城市与区县恢复为未选择状态，关键字输入框为空）\"},{\"step\":6,\"precondition\":\"已点击重置按钮\",\"action\":\"读取重置后网点列表显示的网点总数\",\"expected\":\"重置后的网点总数与步骤 2 记录的初始网点总数相等\"}]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 5485,
+    "completion_tokens": 371,
+    "total_tokens": 5856,
+    "prompt_tokens_details": {
+      "cached_tokens": 5248
+    },
+    "prompt_cache_hit_tokens": 5248,
+    "prompt_cache_miss_tokens": 237
+  }
+}
